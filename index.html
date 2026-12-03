@@ -169,6 +169,12 @@ h3{font-size:1.125rem;font-weight:600}
 }
 .dl__menu a:hover{background:var(--teal-50);color:var(--teal-800)}
 .dl__menu small{color:var(--ink-45);font-weight:400;font-size:.8125rem}
+.dl__menu a.dl__help{
+  margin-top:4px;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px;
+  font-size:.8125rem;color:var(--teal-700);font-weight:500;
+}
+.hero__note--win{margin-top:8px}
+.hero__note--win a{color:var(--teal-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .dl__caret{transition:transform .2s var(--ease)}
 .dl[open] .dl__caret{transform:rotate(180deg)}
 
@@ -554,6 +560,10 @@ h3{font-size:1.125rem;font-weight:600}
             <small class="ar">طرفية موبايل <span class="dl-apk-version">1.8.0</span></small>
             <small class="en">phone till <span class="dl-apk-version">1.8.0</span></small>
           </a>
+          <a class="dl__help" href="./tutorials/install-windows.html">
+            <span class="ar">ظهرت شاشة زرقاء من ويندوز؟ هيك بتكمّل ←</span>
+            <span class="en">Blue Windows warning? Here's how to continue →</span>
+          </a>
         </div>
       </details>
 
@@ -613,6 +623,14 @@ h3{font-size:1.125rem;font-weight:600}
         </p>
         <p class="hero__note en">
           Download it and open it — the trial starts itself on first run, with nobody to contact.
+        </p>
+        <p class="hero__note hero__note--win ar">
+          إذا طلعتلك شاشة ويندوز الزرقا «تمكّن Windows من حماية جهاز الكمبيوتر»، اضغط «مزيد من المعلومات» وبعدين «تشغيل على أي حال» — البرنامج آمن.
+          <a href="./tutorials/install-windows.html">ليش بتطلع؟</a>
+        </p>
+        <p class="hero__note hero__note--win en">
+          If Windows shows a blue "Windows protected your PC" screen, click "More info" then "Run anyway" — the app is safe.
+          <a href="./tutorials/install-windows.html?lang=en">Why does it appear?</a>
         </p>
 
         <ul class="hero__trust">
