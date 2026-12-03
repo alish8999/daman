@@ -169,6 +169,12 @@ h3{font-size:1.125rem;font-weight:600}
 }
 .dl__menu a:hover{background:var(--teal-50);color:var(--teal-800)}
 .dl__menu small{color:var(--ink-45);font-weight:400;font-size:.8125rem}
+.dl__menu a.dl__help{
+  margin-top:4px;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px;
+  font-size:.8125rem;color:var(--teal-700);font-weight:500;
+}
+.hero__note--win{margin-top:8px}
+.hero__note--win a{color:var(--teal-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .dl__caret{transition:transform .2s var(--ease)}
 .dl[open] .dl__caret{transform:rotate(180deg)}
 
@@ -299,6 +305,56 @@ h3{font-size:1.125rem;font-weight:600}
 .panel[data-active]{display:block;animation:fade .4s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .panel__cap{text-align:center;color:var(--ink-45);font-size:.875rem;margin-top:18px}
+
+/* Auto-advance: a thin bar fills inside the active tab until the next screen */
+.tab{position:relative;overflow:hidden}
+.tab__prog{
+  position:absolute;inset-inline-start:0;bottom:0;height:3px;width:100%;
+  background:var(--sand-500);transform:scaleX(0);transform-origin:left;pointer-events:none;
+}
+html[dir="rtl"] .tab__prog{transform-origin:right}
+.tabs.is-playing .tab[aria-selected="true"] .tab__prog{animation:tabprog var(--slide-ms,6000ms) linear forwards}
+@keyframes tabprog{to{transform:scaleX(1)}}
+.panel .shot img,.hero .shot img{cursor:zoom-in}
+.panel__hint{text-align:center;color:var(--ink-45);font-size:.75rem;margin-top:6px;opacity:.8}
+
+/* ── Screenshot viewer (enlarge + zoom) ────────────────────── */
+.lb{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(6,20,26,.96);color:#fff;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  flex-direction:column;
+}
+.lb.is-open{display:flex;animation:fade .25s var(--ease)}
+.lb__top{display:flex;align-items:center;gap:10px;padding:12px 16px;flex:none}
+.lb__title{flex:1;font-size:.9375rem;font-weight:500;opacity:.9;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb__btn{
+  font-family:inherit;display:grid;place-items:center;flex:none;
+  width:42px;height:42px;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+  font-size:1.25rem;line-height:1;transition:background .15s;
+}
+.lb__btn:hover{background:rgba(255,255,255,.24)}
+.lb__stage{
+  flex:1;min-height:0;overflow:auto;display:flex;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+.lb__stage img{
+  margin:auto;display:block;max-width:calc(100% - 32px);max-height:100%;
+  border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff;
+  cursor:zoom-in;user-select:none;-webkit-user-drag:none;
+}
+.lb.is-zoomed .lb__stage img{max-width:none;max-height:none;cursor:zoom-out;border-radius:0}
+.lb.is-zoomed .lb__stage{cursor:grab}
+.lb.is-zoomed .lb__stage.is-drag{cursor:grabbing}
+.lb__nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb__nav--prev{inset-inline-start:14px}
+.lb__nav--next{inset-inline-end:14px}
+.lb.is-zoomed .lb__nav{display:none}
+.lb__nav[hidden]{display:none}
+html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
+.lb__cap{flex:none;text-align:center;font-size:.875rem;opacity:.8;padding:10px 16px 16px;max-width:60em;margin:0 auto}
+@media (max-width:760px){.lb__nav{top:auto;bottom:12px;transform:none}.lb__cap{padding-inline:66px;min-height:66px}}
 
 /* ── Add-ons ───────────────────────────────────────────────── */
 .addons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -554,6 +610,10 @@ h3{font-size:1.125rem;font-weight:600}
             <small class="ar">طرفية موبايل <span class="dl-apk-version">1.8.0</span></small>
             <small class="en">phone till <span class="dl-apk-version">1.8.0</span></small>
           </a>
+          <a class="dl__help" href="./tutorials/install-windows.html">
+            <span class="ar">ظهرت شاشة زرقاء من ويندوز؟ هيك بتكمّل ←</span>
+            <span class="en">Blue Windows warning? Here's how to continue →</span>
+          </a>
         </div>
       </details>
 
@@ -613,6 +673,14 @@ h3{font-size:1.125rem;font-weight:600}
         </p>
         <p class="hero__note en">
           Download it and open it — the trial starts itself on first run, with nobody to contact.
+        </p>
+        <p class="hero__note hero__note--win ar">
+          إذا طلعتلك شاشة ويندوز الزرقا «تمكّن Windows من حماية جهاز الكمبيوتر»، اضغط «مزيد من المعلومات» وبعدين «تشغيل على أي حال» — البرنامج آمن.
+          <a href="./tutorials/install-windows.html">ليش بتطلع؟</a>
+        </p>
+        <p class="hero__note hero__note--win en">
+          If Windows shows a blue "Windows protected your PC" screen, click "More info" then "Run anyway" — the app is safe.
+          <a href="./tutorials/install-windows.html?lang=en">Why does it appear?</a>
         </p>
 
         <ul class="hero__trust">
@@ -740,28 +808,28 @@ h3{font-size:1.125rem;font-weight:600}
 
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="dashboard">
-        <span class="ar">لوحة التحكم</span><span class="en">Dashboard</span>
+        <span class="ar">لوحة التحكم</span><span class="en">Dashboard</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="quick-sale">
-        <span class="ar">البيع السريع</span><span class="en">Quick sale</span>
+        <span class="ar">البيع السريع</span><span class="en">Quick sale</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="sales">
-        <span class="ar">المبيعات</span><span class="en">Sales</span>
+        <span class="ar">المبيعات</span><span class="en">Sales</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="clients">
-        <span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span>
+        <span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="reports">
-        <span class="ar">التقارير</span><span class="en">Reports</span>
+        <span class="ar">التقارير</span><span class="en">Reports</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="statement">
-        <span class="ar">كشف الحساب</span><span class="en">Account statement</span>
+        <span class="ar">كشف الحساب</span><span class="en">Account statement</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="barcode">
-        <span class="ar">الباركود</span><span class="en">Barcode</span>
+        <span class="ar">الباركود</span><span class="en">Barcode</span><i class="tab__prog"></i>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="login">
-        <span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span>
+        <span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span><i class="tab__prog"></i>
       </button>
     </div>
 
@@ -821,8 +889,25 @@ h3{font-size:1.125rem;font-weight:600}
       <p class="panel__cap ar">مستخدم لكل موظف، صلاحيات مفصّلة، ورمز مشرف على العمليات الحساسة.</p>
       <p class="panel__cap en">A user per employee, detailed permissions, and a supervisor PIN on sensitive actions.</p>
     </div>
+    <p class="panel__hint ar">اضغط على الصورة لتكبيرها</p>
+    <p class="panel__hint en">Click a screenshot to enlarge it</p>
   </div>
 </section>
+
+<!-- Screenshot viewer: opened by clicking any app screenshot -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
+  <div class="lb__top">
+    <span class="lb__title" id="lbTitle"></span>
+    <button class="lb__btn" id="lbZoom" type="button" aria-label="Zoom">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+    </button>
+    <button class="lb__btn" id="lbClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="lb__stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <button class="lb__btn lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="Previous"><span class="lb__chev">&#8249;</span></button>
+  <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Next"><span class="lb__chev">&#8250;</span></button>
+  <p class="lb__cap" id="lbCap"></p>
+</div>
 
 <!-- ══ ADD-ONS ══════════════════════════════════════════════ -->
 <section class="section" id="addons">
@@ -1119,17 +1204,195 @@ document.addEventListener('click',function(e){
   });
 });
 
-/* Screenshot tabs. */
-document.querySelectorAll('.tab').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected','false')});
-    btn.setAttribute('aria-selected','true');
-    document.querySelectorAll('.panel').forEach(function(p){
-      if(p.dataset.panel===btn.dataset.tab) p.setAttribute('data-active','');
-      else p.removeAttribute('data-active');
-    });
+/* Screenshot tabs: auto-advance while the section is on screen, pause while the
+   visitor hovers / touches it, and give way for a while after they pick a tab. */
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+var panels=[].slice.call(document.querySelectorAll('.panel'));
+var tabBar=document.querySelector('.tabs');
+var screensEl=document.getElementById('screens');
+var SLIDE_MS=6000, RESUME_MS=20000;
+var cur=0, timer=null, inView=false, hovering=false, lbOpen=false, holdUntil=0;
+var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+tabBar.style.setProperty('--slide-ms',SLIDE_MS+'ms');
+
+function showTab(i){
+  cur=(i+tabs.length)%tabs.length;
+  tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===cur?'true':'false')});
+  panels.forEach(function(p){
+    if(p.dataset.panel===tabs[cur].dataset.tab) p.setAttribute('data-active','');
+    else p.removeAttribute('data-active');
   });
+}
+function canPlay(){return !reduceMotion&&inView&&!hovering&&!lbOpen&&!document.hidden&&Date.now()>=holdUntil}
+function schedule(){
+  clearTimeout(timer);timer=null;
+  // restart the progress bar animation on the active tab
+  tabBar.classList.remove('is-playing');
+  if(!canPlay()){
+    if(Date.now()<holdUntil) timer=setTimeout(schedule,holdUntil-Date.now()+50);
+    return;
+  }
+  void tabBar.offsetWidth;
+  tabBar.classList.add('is-playing');
+  timer=setTimeout(function(){showTab(cur+1);schedule()},SLIDE_MS);
+}
+tabs.forEach(function(btn,i){
+  btn.addEventListener('click',function(){showTab(i);holdUntil=Date.now()+RESUME_MS;schedule()});
 });
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){inView=es[0].isIntersecting;schedule()},{threshold:.35}).observe(screensEl);
+}
+screensEl.addEventListener('mouseenter',function(){hovering=true;schedule()});
+screensEl.addEventListener('mouseleave',function(){hovering=false;schedule()});
+document.addEventListener('visibilitychange',schedule);
+
+/* Swipe between screens on phones. */
+(function(){
+  var x0=null,y0=0;
+  screensEl.addEventListener('touchstart',function(e){
+    if(!e.target.closest('.panel'))return;
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;
+  },{passive:true});
+  screensEl.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    var rtl=document.documentElement.dir==='rtl';
+    // swipe toward the reading direction's start = next screen
+    showTab(cur+((dx<0)!==rtl?1:-1));
+    holdUntil=Date.now()+RESUME_MS;schedule();
+  },{passive:true});
+})();
+
+/* Screenshot viewer: click to enlarge, click again (or the + button) to zoom
+   to full size and drag / scroll around, arrows or swipe for the next one. */
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbImg'),
+      stage=document.getElementById('lbStage'), cap=document.getElementById('lbCap'),
+      title=document.getElementById('lbTitle');
+  var list=[], idx=0, lastFocus=null;
+
+  function lang(){return document.documentElement.getAttribute('lang')}
+  function capOf(holder){
+    if(!holder)return '';
+    var c=holder.querySelector('.panel__cap.'+lang());
+    return c?c.textContent.trim():'';
+  }
+  function load(i){
+    idx=(i+list.length)%list.length;
+    var it=list[idx];
+    setZoom(false);
+    img.src=it.src;img.alt=it.alt;
+    title.textContent=it.title;cap.textContent=capOf(it.panel);
+    if(it.panel){showTab(panels.indexOf(it.panel))}
+  }
+  function open(el){
+    var shots=[].slice.call(document.querySelectorAll('.panel .shot img'));
+    list=shots.map(function(im){
+      var panel=im.closest('.panel');
+      var tab=tabs[panels.indexOf(panel)];
+      var t=tab?tab.querySelector('.'+lang()):null;
+      return {src:im.getAttribute('src'),alt:im.alt,title:t?t.textContent.trim():'',panel:panel};
+    });
+    var at=shots.indexOf(el);
+    if(at<0){ // the hero screenshot: show it on its own
+      list=[{src:el.getAttribute('src'),alt:el.alt,title:el.alt,panel:null}];at=0;
+    }
+    document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=list.length<2;
+    lastFocus=document.activeElement;
+    lb.hidden=false;lb.classList.add('is-open');document.body.style.overflow='hidden';
+    lbOpen=true;schedule();
+    load(at);
+    document.getElementById('lbClose').focus();
+  }
+  function close(){
+    lb.classList.remove('is-open');lb.hidden=true;document.body.style.overflow='';
+    lbOpen=false;holdUntil=Date.now()+RESUME_MS;schedule();
+    if(lastFocus)lastFocus.focus();
+  }
+  function setZoom(on,cx,cy){
+    if(on===lb.classList.contains('is-zoomed'))return;
+    var r=img.getBoundingClientRect();
+    var fx=cx!=null?(cx-r.left)/r.width:.5, fy=cy!=null?(cy-r.top)/r.height:.5;
+    lb.classList.toggle('is-zoomed',on);
+    if(on){
+      // full resolution, but always at least twice the fitted size
+      var w=Math.max(img.naturalWidth||1600,r.width*2);
+      img.style.width=w+'px';
+      var nr=img.getBoundingClientRect();
+      stage.scrollLeft+= (nr.left+fx*nr.width)-(stage.clientWidth/2);
+      stage.scrollTop += (nr.top+fy*nr.height)-(stage.clientHeight/2+stage.getBoundingClientRect().top);
+    } else img.style.width='';
+  }
+
+  document.querySelectorAll('.panel .shot img, .hero .shot img').forEach(function(im){
+    im.setAttribute('tabindex','0');im.setAttribute('role','button');
+    im.addEventListener('click',function(){open(im)});
+    im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im)}});
+  });
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbZoom').addEventListener('click',function(){setZoom(!lb.classList.contains('is-zoomed'))});
+  document.getElementById('lbPrev').addEventListener('click',function(){load(idx-1)});
+  document.getElementById('lbNext').addEventListener('click',function(){load(idx+1)});
+
+  // drag to pan when zoomed; a click without dragging toggles zoom
+  var drag=null;
+  stage.addEventListener('mousedown',function(e){
+    if(e.button!==0)return;
+    drag={x:e.clientX,y:e.clientY,sl:stage.scrollLeft,st:stage.scrollTop,moved:false};
+    e.preventDefault();
+  });
+  addEventListener('mousemove',function(e){
+    if(!drag)return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
+    if(drag.moved&&lb.classList.contains('is-zoomed')){
+      stage.classList.add('is-drag');
+      stage.scrollLeft=drag.sl-dx;stage.scrollTop=drag.st-dy;
+    }
+  });
+  addEventListener('mouseup',function(e){
+    if(!drag)return;
+    var d=drag;drag=null;stage.classList.remove('is-drag');
+    if(d.moved)return;
+    if(e.target===img) setZoom(!lb.classList.contains('is-zoomed'),e.clientX,e.clientY);
+    else if(!lb.classList.contains('is-zoomed')) close(); // click on the dark backdrop
+  });
+  // touch: double-tap zooms, swipe changes screenshot when not zoomed
+  var tx=null,ty=0,lastTap=0;
+  stage.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tx=null;return}
+    tx=e.touches[0].clientX;ty=e.touches[0].clientY;
+  },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(tx===null)return;
+    var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty; tx=null;
+    if(Math.abs(dx)<10&&Math.abs(dy)<10){
+      var now=Date.now();
+      if(now-lastTap<320&&e.target===img){setZoom(!lb.classList.contains('is-zoomed'),t.clientX,t.clientY);lastTap=0;e.preventDefault()}
+      else lastTap=now;
+      return;
+    }
+    if(lb.classList.contains('is-zoomed')||list.length<2)return;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    var rtl=document.documentElement.dir==='rtl';
+    load(idx+((dx<0)!==rtl?1:-1));
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(!lbOpen)return;
+    var rtl=document.documentElement.dir==='rtl';
+    if(e.key==='Escape'){lb.classList.contains('is-zoomed')?setZoom(false):close()}
+    else if(e.key==='ArrowRight'&&list.length>1)load(idx+(rtl?-1:1));
+    else if(e.key==='ArrowLeft'&&list.length>1)load(idx+(rtl?1:-1));
+    else if(e.key==='Tab'){ // keep focus inside the viewer
+      var f=[].slice.call(lb.querySelectorAll('button:not([hidden])'));
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+    }
+  });
+})();
 
 /* Fade sections in as they arrive. Everything is visible without JS. */
 if('IntersectionObserver' in window){

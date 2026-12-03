@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تثبيت ضمان على ويندوز — رسالة «تمكّن Windows من حماية جهاز الكمبيوتر» | Daman</title>
+    <meta name="description" content="ظهرت لك شاشة زرقاء «تمكّن Windows من حماية جهاز الكمبيوتر الخاص بك» عند تثبيت ضمان؟ هذا طبيعي. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال». نشرح لماذا تظهر ولماذا البرنامج آمن.">
+    <link rel="icon" type="image/x-icon" href="../icon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0A4D68; --secondary-blue: #088395; --light-blue: #EBF8FF;
+            --dark-text: #2D3748; --white: #FFFFFF; --accent-gold: #F59E0B;
+            --line: rgba(10,77,104,0.14);
+            --win-blue: #0063B1; --win-blue-dark: #004E8C;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--light-blue); color: var(--dark-text); line-height: 1.75; }
+        html[lang="ar"] .lang-en { display: none !important; }
+        html[lang="en"] .lang-ar { display: none !important; }
+
+        header {
+            background-color: var(--white); box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .brand-logo { height: 46px; width: auto; object-fit: contain; }
+        .lang-btn {
+            background-color: var(--light-blue); color: var(--primary-blue);
+            border: 1px solid var(--secondary-blue); padding: 8px 16px; border-radius: 8px;
+            cursor: pointer; font-weight: bold; font-size: 1rem;
+        }
+        .lang-btn:hover { background-color: var(--primary-blue); color: var(--white); }
+
+        main { max-width: 760px; margin: 0 auto; padding: 0 5% 5rem; }
+
+        .breadcrumb { padding: 1.5rem 0 0; font-size: 0.88rem; }
+        .breadcrumb a { color: var(--secondary-blue); text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .doc-head { padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--line); }
+        .eyebrow {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+            color: var(--secondary-blue); background: rgba(8,131,149,0.1);
+            padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem;
+        }
+        h1 { font-size: 2rem; color: var(--primary-blue); margin-bottom: 0.6rem; line-height: 1.4; }
+        .doc-sub { font-size: 1.05rem; color: #4A5568; max-width: 62ch; margin-bottom: 1.1rem; }
+
+        .safe-chip {
+            display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+            background: #E6F4EA; border: 1px solid rgba(26,122,60,0.3);
+            color: #1A7A3C; font-size: 0.9rem; font-weight: 700;
+            padding: 0.45rem 0.9rem; border-radius: 999px;
+        }
+
+        section.block { padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+        section.block:last-of-type { border-bottom: none; }
+        h2 { font-size: 1.35rem; color: var(--primary-blue); margin: 0 0 0.6rem; }
+        .block-hint { color: #4A5568; font-size: 0.96rem; margin-bottom: 1.2rem; }
+        .block p { margin-bottom: 0.6rem; }
+
+        ol.steps { list-style: none; counter-reset: step; }
+        ol.steps > li {
+            counter-increment: step;
+            display: grid; grid-template-columns: 2.15rem 1fr; gap: 0.9rem;
+            padding: 1.2rem 0; border-top: 1px dashed var(--line);
+        }
+        ol.steps > li:first-child { border-top: none; }
+        ol.steps > li::before {
+            content: counter(step);
+            font-weight: 800; font-size: 0.95rem; color: var(--white); background: var(--secondary-blue);
+            width: 2.15rem; height: 2.15rem; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .step-body { font-size: 0.98rem; min-width: 0; }
+        .ui-label {
+            font-weight: 700; background: var(--white); border: 1px solid var(--line);
+            border-radius: 5px; padding: 0.05rem 0.4rem; font-size: 0.92em; color: var(--primary-blue);
+            white-space: nowrap;
+        }
+        .step-note { color: #4A5568; font-size: 0.88rem; margin-top: 0.35rem; }
+
+        /* ── Mock-up of the Windows SmartScreen dialog ─────────────── */
+        .win {
+            margin-top: 0.9rem; background: var(--win-blue); color: #fff;
+            border-radius: 6px; overflow: hidden;
+            box-shadow: 0 10px 28px rgba(0,40,90,0.28);
+            font-family: 'Segoe UI', 'Tajawal', system-ui, sans-serif;
+            font-size: 0.86rem; line-height: 1.55;
+        }
+        .win * { font-family: inherit; }
+        .win-body { padding: 1.3rem 1.4rem 1rem; }
+        .win-title { font-size: 1.35rem; font-weight: 300; margin-bottom: 0.7rem; line-height: 1.35; }
+        .win-text { opacity: 0.95; margin-bottom: 0.7rem; }
+        .win-link { text-decoration: underline; font-weight: 600; display: inline-block; }
+        .win-meta { margin-top: 0.2rem; }
+        .win-meta div { margin-bottom: 0.15rem; }
+        .win-meta b { font-weight: 600; }
+        .win-bar {
+            background: var(--win-blue-dark); padding: 0.7rem 1.4rem;
+            display: flex; gap: 0.6rem; justify-content: flex-end; flex-wrap: wrap;
+        }
+        .win-btn {
+            display: inline-block; border: 2px solid rgba(255,255,255,0.75);
+            padding: 0.3rem 1.1rem; min-width: 7.5rem; text-align: center;
+            font-weight: 600; font-size: 0.85rem;
+        }
+        .win-file { direction: ltr; unicode-bidi: isolate; }
+
+        /* the thing to click: gold ring that gently pulses */
+        .hit {
+            position: relative; outline: 3px solid var(--accent-gold); outline-offset: 3px;
+            border-radius: 3px; animation: pulse 1.6s ease-in-out infinite;
+        }
+        .hit::after {
+            content: attr(data-tap);
+            position: absolute; top: -0.95rem; inset-inline-end: -0.95rem;
+            width: 1.6rem; height: 1.6rem; border-radius: 50%;
+            background: var(--accent-gold); color: #3B2300; font-weight: 800; font-size: 0.85rem;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Tajawal', sans-serif; text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+        @keyframes pulse {
+            0%, 100% { outline-color: var(--accent-gold); }
+            50% { outline-color: rgba(245,158,11,0.35); }
+        }
+        @media (prefers-reduced-motion: reduce) { .hit { animation: none; } }
+
+        .callout {
+            margin-top: 1rem; border-radius: 12px; padding: 1rem 1.2rem; font-size: 0.94rem;
+        }
+        .callout.good { background: #E6F4EA; border: 1px solid rgba(26,122,60,0.3); color: #1F4D2E; }
+        .callout.warn { background: #FEF3E2; border: 1px solid rgba(245,158,11,0.35); color: #7C4A03; }
+        .callout strong { color: var(--dark-text); }
+        .callout ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; }
+        .callout li { margin-bottom: 0.25rem; }
+
+        details.faq {
+            background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+            padding: 0.85rem 1.1rem; margin-bottom: 0.7rem;
+        }
+        details.faq summary { cursor: pointer; font-weight: 700; color: var(--primary-blue); }
+        details.faq[open] summary { margin-bottom: 0.4rem; }
+        details.faq p { font-size: 0.94rem; color: #4A5568; margin-bottom: 0.3rem; }
+
+        .next-box {
+            margin-top: 2.5rem; background: #FEF3E2; border: 1px solid rgba(245,158,11,0.35);
+            border-radius: 12px; padding: 1.1rem 1.4rem; display: flex; align-items: center;
+            justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+        }
+        .next-box a { color: #92400E; font-weight: 800; text-decoration: none; white-space: nowrap; }
+        .next-box a:hover { text-decoration: underline; }
+
+        footer { background-color: #052a3a; color: rgba(255,255,255,0.6); text-align: center; padding: 1.5rem; font-size: 0.95rem; }
+
+        @media (max-width: 520px) {
+            h1 { font-size: 1.6rem; }
+            ol.steps > li { grid-template-columns: 1fr; gap: 0.5rem; }
+            .win-body { padding: 1.1rem 1rem 0.9rem; }
+            .win-bar { padding: 0.7rem 1rem; }
+            .win-title { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="../index.html" class="logo-container">
+        <img src="../logo-dark.png" alt="Daman Logo" class="brand-logo">
+    </a>
+    <button class="lang-btn" onclick="toggleLanguage()">
+        <span class="lang-ar">English</span>
+        <span class="lang-en">العربية</span>
+    </button>
+</header>
+
+<main>
+    <p class="breadcrumb">
+        <a href="index.html" class="lang-ar">← كل الأدلة</a>
+        <a href="index.html" class="lang-en">← All tutorials</a>
+    </p>
+
+    <div class="doc-head">
+        <span class="eyebrow lang-ar">التثبيت</span>
+        <span class="eyebrow lang-en">Installation</span>
+        <h1 class="lang-ar">ظهرت لك شاشة زرقاء عند تثبيت ضمان؟ هذا طبيعي</h1>
+        <h1 class="lang-en">A blue warning when installing Daman? That's normal</h1>
+        <p class="doc-sub lang-ar">عند فتح ملف التثبيت لأول مرة قد يعرض ويندوز رسالة <strong>«تمكّن Windows من حماية جهاز الكمبيوتر الخاص بك»</strong>. هذه ليست رسالة فيروس، بل تنبيه عام يظهر لأي برنامج جديد لا يعرفه ويندوز بعد. للمتابعة يكفي ضغطتان: <span class="ui-label">مزيد من المعلومات</span> ثم <span class="ui-label">تشغيل على أي حال</span>.</p>
+        <p class="doc-sub lang-en">The first time you open the installer, Windows may show <strong>"Windows protected your PC"</strong>. This is not a virus alert — it's a general notice Windows shows for any new program it doesn't know yet. Two clicks get you past it: <span class="ui-label">More info</span>, then <span class="ui-label">Run anyway</span>.</p>
+        <span class="safe-chip"><span class="lang-ar">✓ ضمان آمن ولا يحتوي أي برامج ضارة</span><span class="lang-en">✓ Daman is safe and contains no malware</span></span>
+    </div>
+
+    <section class="block" id="steps">
+        <h2 class="lang-ar">خطوات المتابعة</h2>
+        <h2 class="lang-en">How to continue</h2>
+        <ol class="steps">
+            <li><div class="step-body">
+                <p class="lang-ar">بعد فتح ملف التثبيت تظهر هذه الشاشة الزرقاء. <strong>لا تضغط «عدم التشغيل»</strong> — اضغط على الرابط <span class="ui-label">مزيد من المعلومات</span>.</p>
+                <p class="lang-en">After you open the installer this blue screen appears. <strong>Don't click "Don't run"</strong> — click the <span class="ui-label">More info</span> link.</p>
+
+                <div class="win lang-ar" dir="rtl" role="img" aria-label="شاشة ويندوز: تمكّن Windows من حماية جهاز الكمبيوتر الخاص بك، مع رابط مزيد من المعلومات">
+                    <div class="win-body">
+                        <div class="win-title">تمكّن Windows من حماية جهاز الكمبيوتر الخاص بك</div>
+                        <div class="win-text">منع Microsoft Defender SmartScreen تطبيقاً غير معروف من البدء. قد يؤدي تشغيل هذا التطبيق إلى تعريض جهاز الكمبيوتر للخطر.</div>
+                        <span class="win-link hit" data-tap="1">مزيد من المعلومات</span>
+                    </div>
+                    <div class="win-bar"><span class="win-btn">عدم التشغيل</span></div>
+                </div>
+                <div class="win lang-en" dir="ltr" role="img" aria-label="Windows screen: Windows protected your PC, with a More info link">
+                    <div class="win-body">
+                        <div class="win-title">Windows protected your PC</div>
+                        <div class="win-text">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+                        <span class="win-link hit" data-tap="1">More info</span>
+                    </div>
+                    <div class="win-bar"><span class="win-btn">Don't run</span></div>
+                </div>
+            </div></li>
+
+            <li><div class="step-body">
+                <p class="lang-ar">ستظهر تحت النص معلومات الملف وزر جديد. تأكد أن اسم التطبيق يبدأ بـ <span class="ui-label win-file">Daman_</span>، ثم اضغط <span class="ui-label">تشغيل على أي حال</span>.</p>
+                <p class="lang-en">The file details and a new button appear. Check that the app name starts with <span class="ui-label win-file">Daman_</span>, then click <span class="ui-label">Run anyway</span>.</p>
+
+                <div class="win lang-ar" dir="rtl" role="img" aria-label="شاشة ويندوز بعد الضغط على مزيد من المعلومات، مع زر تشغيل على أي حال">
+                    <div class="win-body">
+                        <div class="win-title">تمكّن Windows من حماية جهاز الكمبيوتر الخاص بك</div>
+                        <div class="win-text">منع Microsoft Defender SmartScreen تطبيقاً غير معروف من البدء. قد يؤدي تشغيل هذا التطبيق إلى تعريض جهاز الكمبيوتر للخطر.</div>
+                        <div class="win-meta">
+                            <div><b>التطبيق:</b> <span class="win-file">Daman_1.8.0_generic.exe</span></div>
+                            <div><b>الناشر:</b> ناشر غير معروف</div>
+                        </div>
+                    </div>
+                    <div class="win-bar">
+                        <span class="win-btn hit" data-tap="2">تشغيل على أي حال</span>
+                        <span class="win-btn">عدم التشغيل</span>
+                    </div>
+                </div>
+                <div class="win lang-en" dir="ltr" role="img" aria-label="Windows screen after More info, with a Run anyway button">
+                    <div class="win-body">
+                        <div class="win-title">Windows protected your PC</div>
+                        <div class="win-text">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+                        <div class="win-meta">
+                            <div><b>App:</b> <span class="win-file">Daman_1.8.0_generic.exe</span></div>
+                            <div><b>Publisher:</b> Unknown publisher</div>
+                        </div>
+                    </div>
+                    <div class="win-bar">
+                        <span class="win-btn hit" data-tap="2">Run anyway</span>
+                        <span class="win-btn">Don't run</span>
+                    </div>
+                </div>
+                <p class="step-note lang-ar">رقم الإصدار في اسم الملف قد يختلف حسب النسخة التي نزّلتها، وعلى الأجهزة القديمة (32 بت) يبدأ الاسم بـ <span class="win-file">32-Daman_</span>.</p>
+                <p class="step-note lang-en">The version number in the file name may differ depending on what you downloaded; on older 32-bit PCs the name starts with <span class="win-file">32-Daman_</span>.</p>
+            </div></li>
+
+            <li><div class="step-body">
+                <p class="lang-ar">قد يسألك ويندوز بعدها <strong>«هل تريد السماح لهذا التطبيق بإجراء تغييرات على جهازك؟»</strong> — اضغط <span class="ui-label">نعم</span>. يكتمل التثبيت ويفتح ضمان، وتبدأ الفترة التجريبية تلقائياً.</p>
+                <p class="lang-en">Windows may then ask <strong>"Do you want to allow this app to make changes to your device?"</strong> — click <span class="ui-label">Yes</span>. Installation finishes, Daman opens, and the free trial starts on its own.</p>
+                <p class="step-note lang-ar">تظهر هذه الشاشة مرة واحدة فقط عند التثبيت. التحديثات اللاحقة تنزل من داخل البرنامج ولا تُظهرها.</p>
+                <p class="step-note lang-en">You only see this once, at install time. Later updates are downloaded from inside the app and don't show it.</p>
+            </div></li>
+        </ol>
+    </section>
+
+    <section class="block" id="why">
+        <h2 class="lang-ar">لماذا تظهر هذه الرسالة؟</h2>
+        <h2 class="lang-en">Why does this message appear?</h2>
+        <p class="lang-ar">ويندوز لا يفحص البرنامج هنا بحثاً عن فيروسات — هذه الرسالة تعني فقط أن الملف <strong>جديد ولم يُنزَّل بعد من عدد كبير من الأجهزة</strong>، وأنه غير موقّع بشهادة توقيع رقمي مدفوعة. يظهر هذا التنبيه لمعظم البرامج الجديدة أو التي تصدر من شركات صغيرة، ويختفي تدريجياً مع ازدياد عدد مستخدمي البرنامج.</p>
+        <p class="lang-en">Windows isn't scanning the program for viruses here — the message only means the file is <strong>new and hasn't been downloaded by many PCs yet</strong>, and that it isn't signed with a paid code-signing certificate. Most new programs, and most software from small companies, get this notice, and it fades away as more people use the program.</p>
+        <p class="lang-ar">لهذا السبب يكتب ويندوز «ناشر غير معروف»: المقصود أنه لا يعرف الناشر بعد، وليس أن البرنامج خطير.</p>
+        <p class="lang-en">That's also why it says "Unknown publisher": Windows doesn't know the publisher yet — not that the program is dangerous.</p>
+
+        <div class="callout good">
+            <strong class="lang-ar">لماذا يمكنك الاطمئنان:</strong>
+            <strong class="lang-en">Why you can trust it:</strong>
+            <ul class="lang-ar">
+                <li>ضمان برنامج عربي من تطوير فريق ضمان، ويستخدمه أصحاب محلات فعليون يومياً.</li>
+                <li>يعمل على جهاز محلك وبياناتك محفوظة عندك، ويشتغل حتى بدون إنترنت.</li>
+                <li>نوزّعه فقط من موقعنا الرسمي <span class="win-file">damansoft.com</span>.</li>
+            </ul>
+            <ul class="lang-en">
+                <li>Daman is an Arabic program built by the Daman team and used daily by real shop owners.</li>
+                <li>It runs on your shop's own PC, keeps your data with you, and works even without internet.</li>
+                <li>We only distribute it from our official site, <span class="win-file">damansoft.com</span>.</li>
+            </ul>
+        </div>
+
+        <div class="callout warn">
+            <strong class="lang-ar">للأمان: </strong><span class="lang-ar">نزّل ضمان من damansoft.com فقط. إذا كان اسم التطبيق في الشاشة الزرقاء لا يبدأ بـ «Daman» أو وصلك الملف من مصدر آخر، اضغط «عدم التشغيل» وتواصل معنا.</span>
+            <strong class="lang-en">Stay safe: </strong><span class="lang-en">Only download Daman from damansoft.com. If the app name on the blue screen doesn't start with "Daman", or you got the file from somewhere else, click "Don't run" and contact us.</span>
+        </div>
+    </section>
+
+    <section class="block" id="faq">
+        <h2 class="lang-ar">أسئلة شائعة</h2>
+        <h2 class="lang-en">Common questions</h2>
+
+        <details class="faq">
+            <summary><span class="lang-ar">لا أرى زر «تشغيل على أي حال»</span><span class="lang-en">I don't see a "Run anyway" button</span></summary>
+            <p class="lang-ar">الزر لا يظهر إلا بعد الضغط على رابط «مزيد من المعلومات» تحت النص. إذا لم يظهر حتى بعد ذلك، فغالباً جهازك يخضع لإعدادات شركة أو مدرسة تمنع البرامج الجديدة — تواصل معنا وسنساعدك.</p>
+            <p class="lang-en">The button only appears after you click the "More info" link under the text. If it still doesn't appear, your PC is probably managed by a company or school policy that blocks new programs — contact us and we'll help.</p>
+        </details>
+
+        <details class="faq">
+            <summary><span class="lang-ar">المتصفح يقول إن الملف «لا يتم تنزيله عادةً»</span><span class="lang-en">My browser says the file "isn't commonly downloaded"</span></summary>
+            <p class="lang-ar">هذا نفس السبب: الملف جديد. في Edge اضغط على النقاط الثلاث (…) بجانب الملف ثم «الاحتفاظ»، وفي Chrome اختر «الاحتفاظ» أو «تنزيل على أي حال».</p>
+            <p class="lang-en">Same reason: the file is new. In Edge, click the three dots (…) next to the download, then "Keep". In Chrome, choose "Keep" or "Download anyway".</p>
+        </details>
+
+        <details class="faq">
+            <summary><span class="lang-ar">برنامج الحماية (مضاد الفيروسات) أوقف الملف</span><span class="lang-en">My antivirus stopped the file</span></summary>
+            <p class="lang-ar">بعض برامج الحماية تتعامل بحذر زائد مع البرامج الجديدة. تأكد أنك نزّلت الملف من damansoft.com، ثم أضفه إلى الاستثناءات أو تواصل معنا لنرشدك.</p>
+            <p class="lang-en">Some antivirus programs are extra cautious with new software. Make sure you downloaded the file from damansoft.com, then add it to the exceptions, or contact us and we'll walk you through it.</p>
+        </details>
+
+        <div class="next-box">
+            <span class="lang-ar">ثبّتّ البرنامج؟ التالي: أول تسجيل دخول وإضافة أول منتج.</span>
+            <span class="lang-en">Installed? Next: first sign-in and your first product.</span>
+            <a href="getting-started.html"><span class="lang-ar">دليل البداية ←</span><span class="lang-en">Getting Started →</span></a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <span class="lang-ar">&copy; 2026 ضمان لإدارة المبيعات. جميع الحقوق محفوظة.</span>
+    <span class="lang-en">&copy; 2026 Daman Sales Management. All rights reserved.</span>
+</footer>
+
+<script>
+    function toggleLanguage() {
+        const htmlElement = document.documentElement;
+        const currentLang = htmlElement.getAttribute('lang');
+        if (currentLang === 'ar') {
+            htmlElement.setAttribute('lang', 'en');
+            htmlElement.setAttribute('dir', 'ltr');
+        } else {
+            htmlElement.setAttribute('lang', 'ar');
+            htmlElement.setAttribute('dir', 'rtl');
+        }
+    }
+    // Open in English when the visitor came from the English site
+    // (?lang=en, or the language the main site saved for this browser).
+    (function () {
+        var lang = new URLSearchParams(location.search).get('lang');
+        if (!lang) { try { lang = localStorage.getItem('daman-lang'); } catch (e) {} }
+        if (lang === 'en') toggleLanguage();
+    })();
+</script>
+</body>
+</html>
