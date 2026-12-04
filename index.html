@@ -318,6 +318,42 @@ html[dir="rtl"] .tab__prog{transform-origin:right}
 .panel .shot img,.hero .shot img{cursor:zoom-in}
 .panel__hint{text-align:center;color:var(--ink-45);font-size:.75rem;margin-top:6px;opacity:.8}
 
+/* ── What's new: alternating text + screenshot rows ────────── */
+.feats{display:grid;gap:110px}
+.feat{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:center}
+.feat:nth-child(even) .feat__text{order:2}
+.feat__tag{
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;
+  font-size:.75rem;font-weight:600;letter-spacing:.02em;
+  padding:5px 11px;border-radius:100px;
+  background:var(--teal-50);color:var(--teal-700);border:1px solid var(--teal-100);
+}
+.feat h3{font-size:1.5rem;line-height:1.35;margin-bottom:12px}
+.feat p{color:var(--ink-70);font-size:1rem}
+.feat__list{list-style:none;margin-top:18px;display:grid;gap:8px}
+.feat__list li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;color:var(--ink-70)}
+.feat__list svg{flex:none;margin-top:4px;color:var(--teal-700)}
+.feat__media{position:relative}
+.feat .shot img{cursor:zoom-in}
+/* a second, smaller screenshot laid over the main one */
+.shot--float{position:relative;z-index:2;width:50%;margin-top:-14px;margin-inline-start:auto;margin-inline-end:8%}
+.shot--strip{position:relative;z-index:2;width:86%;margin-top:-48px;margin-inline-start:auto;margin-inline-end:-4%}
+.shot--phone{
+  position:absolute;z-index:2;width:23%;inset-inline-end:-4%;bottom:-14%;
+  border:7px solid #0b1a20;border-radius:26px;
+}
+@media (max-width:1000px){
+  .feats{gap:80px}
+  .feat{grid-template-columns:1fr;gap:30px}
+  .feat:nth-child(even) .feat__text{order:0}
+  .feat__media{margin-inline:2%}
+}
+@media (max-width:760px){
+  .shot--phone{border-width:4px;border-radius:16px;bottom:-10%}
+  .shot--strip{width:96%;margin-top:-24px;margin-inline-end:0}
+  .shot--float{width:64%;margin-top:-10px}
+}
+
 /* ── Screenshot viewer (enlarge + zoom) ────────────────────── */
 .lb{
   position:fixed;inset:0;z-index:200;display:none;
@@ -578,6 +614,7 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
     <div class="nav__links">
       <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
       <a href="#screens"><span class="ar">لقطات</span><span class="en">Screens</span></a>
+      <a href="#new"><span class="ar">الجديد</span><span class="en">What's new</span></a>
       <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
       <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
       <a href="./tutorials/index.html"><span class="ar">شروحات</span><span class="en">Guides</span></a>
@@ -624,6 +661,7 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
         <div class="menu__panel">
           <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
           <a href="#screens"><span class="ar">لقطات من البرنامج</span><span class="en">Screens</span></a>
+          <a href="#new"><span class="ar">الجديد بضمان</span><span class="en">What's new</span></a>
           <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
           <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
           <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
@@ -908,6 +946,106 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
   <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Next"><span class="lb__chev">&#8250;</span></button>
   <p class="lb__cap" id="lbCap"></p>
 </div>
+
+<!-- ══ WHAT'S NEW ═══════════════════════════════════════════ -->
+<section class="section" id="new">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2 class="ar">الجديد بضمان</h2>
+      <h2 class="en">New in Daman</h2>
+      <p class="lead ar">إضافات نزلت مؤخراً، بتوفّر عليك ضغطات ووقت — ومجانية لكل المشتركين.</p>
+      <p class="lead en">Recent additions that save you clicks and time — free for everyone.</p>
+    </div>
+
+    <div class="feats">
+      <article class="feat reveal">
+        <div class="feat__text">
+          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
+          <h3 class="ar">الوصول السريع ⚡ — شغلك اليومي بضغطة</h3>
+          <h3 class="en">Quick actions ⚡ — your daily work in one tap</h3>
+          <p class="ar">زر البرق بأعلى أي صفحة بيفتحلك أهم عمليات اليوم، بدون ما تدوّر بالقوائم. وعالموبايل كمان.</p>
+          <p class="en">The lightning button at the top of any page opens the day's main tasks, no digging through menus. On mobile too.</p>
+          <ul class="feat__list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيع جديد، مشترى جديد، ومصروف</span><span class="en">New sale, new purchase and expense</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سحب وإيداع نقدي بالصندوق، وتبديل عملة</span><span class="en">Cash in, cash out and currency exchange</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إضافة عميل أو مادة جديدة فوراً</span><span class="en">Add a client or a product instantly</span></li>
+          </ul>
+        </div>
+        <div class="feat__media">
+      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Quick actions</span></div>
+        <picture><source srcset="./quick-actions.webp" type="image/webp">
+        <img src="./quick-actions.png" alt="نافذة الوصول السريع" width="1600" height="956" loading="lazy" decoding="async"></picture></div>
+      <div class="shot shot--phone"><picture><source srcset="./quick-actions-mobile.webp" type="image/webp">
+        <img src="./quick-actions-mobile.png" alt="الوصول السريع على الموبايل" width="780" height="1600" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat__text">
+          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
+          <h3 class="ar">تصنيفات جاهزة حسب نوع محلك</h3>
+          <h3 class="en">Ready-made categories for your kind of shop</h3>
+          <p class="ar">بدل ما تكتب أقسام محلك وحدة وحدة، ضمان بيقترحلك قائمة جاهزة حسب نوع محلك — سوبر ماركت، هواتف، سيراميك، ألبسة…</p>
+          <p class="en">Instead of typing your shop's sections one by one, Daman suggests a ready list for your kind of shop: supermarket, phones, ceramics, clothing…</p>
+          <ul class="feat__list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">راجع القائمة، عدّل الأسماء أو احذف اللي ما بدك ياه</span><span class="en">Review the list, rename or drop what you don't need</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">وأنشئها كلها بضغطة وحدة</span><span class="en">Then create them all in one click</span></li>
+          </ul>
+        </div>
+        <div class="feat__media">
+      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Categories</span></div>
+        <picture><source srcset="./categories-offer.webp" type="image/webp">
+        <img src="./categories-offer.png" alt="اقتراح تصنيفات جاهزة" width="1600" height="313" loading="lazy" decoding="async"></picture></div>
+      <div class="shot shot--float"><picture><source srcset="./categories-suggest.webp" type="image/webp">
+        <img src="./categories-suggest.png" alt="نافذة التصنيفات المقترحة" width="1040" height="1496" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat__text">
+          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
+          <h3 class="ar">مساعد ضمان — بيدلّك خطوة بخطوة</h3>
+          <h3 class="en">Daman assistant — guides you step by step</h3>
+          <p class="ar">اسأله بكلامك، متل «كيف ابلش؟»، وبيعطيك الخطوات بالترتيب. زر «أرني» بيأشّرلك عالزر المطلوب بالشاشة.</p>
+          <p class="en">Ask in your own words, like “how do I start?”, and it lists the steps in order. The “Show me” button points to the right button on screen.</p>
+          <ul class="feat__list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيشتغل بدون إنترنت</span><span class="en">Works offline</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">مناسب لأول يوم ولموظف جديد</span><span class="en">Ideal for day one and for new staff</span></li>
+          </ul>
+        </div>
+        <div class="feat__media">
+      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Assistant</span></div>
+        <picture><source srcset="./assistant.webp" type="image/webp">
+        <img src="./assistant.png" alt="مساعد ضمان يشرح خطوات البداية" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat__text">
+          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
+          <h3 class="ar">التحديثات بتوصلك لعندك</h3>
+          <h3 class="en">Updates come to you</h3>
+          <p class="ar">لما ينزل إصدار جديد بيطلعلك تنبيه صغير بأعلى البرنامج، وبتنزّله بضغطة.</p>
+          <p class="en">When a new version is out, a small notice appears at the top of the app, and you download it in one click.</p>
+          <ul class="feat__list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نافذة «ما الجديد» بتقلك شو تغيّر، بكلام واضح</span><span class="en">A “What&rsquo;s new” window explains what changed, in plain words</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بتشوف شو جاي بالتحديث القادم وشو بإصدارك الحالي</span><span class="en">See what&rsquo;s coming next and what&rsquo;s in your current version</span></li>
+          </ul>
+        </div>
+        <div class="feat__media">
+      
+      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>What's new</span></div>
+        <picture><source srcset="./whats-new.webp" type="image/webp">
+        <img src="./whats-new.png" alt="نافذة ما الجديد" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+      <div class="shot shot--strip"><picture><source srcset="./update-bubble.webp" type="image/webp">
+        <img src="./update-bubble.png" alt="تنبيه توفر تحديث جديد" width="1600" height="281" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </article>
+    </div>
+    <p class="panel__hint ar">اضغط على الصورة لتكبيرها</p>
+    <p class="panel__hint en">Click a screenshot to enlarge it</p>
+  </div>
+</section>
 
 <!-- ══ ADD-ONS ══════════════════════════════════════════════ -->
 <section class="section" id="addons">
@@ -1283,7 +1421,7 @@ document.addEventListener('visibilitychange',schedule);
     var it=list[idx];
     setZoom(false);
     img.src=it.src;img.alt=it.alt;
-    title.textContent=it.title;cap.textContent=capOf(it.panel);
+    title.textContent=it.title;cap.textContent=it.panel?capOf(it.panel):(it.cap||'');
     if(it.panel){showTab(panels.indexOf(it.panel))}
   }
   function open(el){
@@ -1295,6 +1433,14 @@ document.addEventListener('visibilitychange',schedule);
       return {src:im.getAttribute('src'),alt:im.alt,title:t?t.textContent.trim():'',panel:panel};
     });
     var at=shots.indexOf(el);
+    if(at<0&&el.closest('.feat')){ // a "What's new" screenshot: browse that section
+      shots=[].slice.call(document.querySelectorAll('.feat .shot img'));
+      list=shots.map(function(im){
+        var f=im.closest('.feat'), h=f.querySelector('h3.'+lang()), p=f.querySelector('p.'+lang());
+        return {src:im.getAttribute('src'),alt:im.alt,title:h?h.textContent.trim():im.alt,panel:null,cap:p?p.textContent.trim():''};
+      });
+      at=shots.indexOf(el);
+    }
     if(at<0){ // the hero screenshot: show it on its own
       list=[{src:el.getAttribute('src'),alt:el.alt,title:el.alt,panel:null}];at=0;
     }
@@ -1325,7 +1471,7 @@ document.addEventListener('visibilitychange',schedule);
     } else img.style.width='';
   }
 
-  document.querySelectorAll('.panel .shot img, .hero .shot img').forEach(function(im){
+  document.querySelectorAll('.panel .shot img, .hero .shot img, .feat .shot img').forEach(function(im){
     im.setAttribute('tabindex','0');im.setAttribute('role','button');
     im.addEventListener('click',function(){open(im)});
     im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im)}});
