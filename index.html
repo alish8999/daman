@@ -176,6 +176,8 @@ h3{font-size:1.125rem;font-weight:600}
 .hero__note--win{margin-top:8px}
 .hero__note--win a{color:var(--teal-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .dl__caret{transition:transform .2s var(--ease)}
+.dl__title{margin:4px 13px 6px;font-size:.8125rem;font-weight:600;color:var(--ink-45)}
+.dl--hero .dl__menu{inset-inline-end:auto;inset-inline-start:0}
 .dl[open] .dl__caret{transform:rotate(180deg)}
 
 /* Phone menu — same <details> pattern, shown only where the inline links are not */
@@ -563,7 +565,10 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
   .nav__inner{height:64px;gap:14px}
   .nav__logo img{height:26px}
   .hero__cta .btn{flex:1 1 100%}
-  .dl__menu{position:fixed;inset-inline-end:18px;top:72px;min-width:0;width:min(320px,calc(100vw - 36px))}
+  #dlMenu .dl__menu{position:fixed;inset-inline-end:18px;top:72px;min-width:0;width:min(320px,calc(100vw - 36px))}
+  .dl--hero{flex:1 1 100%}
+  .dl--hero > summary{width:100%}
+  .dl--hero .dl__menu{inset-inline-start:0;inset-inline-end:0;width:auto;min-width:0;max-width:none}
   .foot__top{flex-direction:column}
 }
 </style>
@@ -697,10 +702,33 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
         </p>
 
         <div class="hero__cta">
-          <a href="https://dl.damansoft.com/Daman_2.0.1_generic.exe" class="btn btn--primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg>
-            <span class="ar">جرّبه مجاناً</span><span class="en">Try it free</span>
-          </a>
+          <details class="dl dl--hero" id="heroDl">
+            <summary class="btn btn--primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg>
+              <span class="ar">جرّبه مجاناً</span><span class="en">Try it free</span>
+              <svg class="dl__caret" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chev"/></svg>
+            </summary>
+            <div class="dl__menu">
+              <p class="dl__title"><span class="ar">اختار جهازك:</span><span class="en">Pick your device:</span></p>
+              <a href="https://dl.damansoft.com/Daman_2.0.1_generic.exe">
+                <span class="ar">ويندوز 64 بت</span><span class="en">Windows 64-bit</span>
+                <small class="ar">معظم الأجهزة</small><small class="en">most PCs</small>
+              </a>
+              <a href="https://dl.damansoft.com/32-Daman_2.0.1_generic.exe">
+                <span class="ar">ويندوز 32 بت</span><span class="en">Windows 32-bit</span>
+                <small class="ar">الأجهزة القديمة</small><small class="en">older PCs</small>
+              </a>
+              <a href="https://dl.damansoft.com/Daman_2.0.1_generic.apk">
+                <span class="ar">موبايل أندرويد</span><span class="en">Android phone</span>
+                <small class="ar">طرفية موبايل <span class="dl-apk-version">2.0.1</span></small>
+                <small class="en">phone till <span class="dl-apk-version">2.0.1</span></small>
+              </a>
+              <a class="dl__help" href="./tutorials/install-windows.html">
+                <span class="ar">ظهرت شاشة زرقاء من ويندوز؟ هيك بتكمّل ←</span>
+                <span class="en">Blue Windows warning? Here's how to continue →</span>
+              </a>
+            </div>
+          </details>
           <a href="#screens" class="btn btn--ghost">
             <span class="ar">شوف الشاشات</span><span class="en">See the screens</span>
           </a>
@@ -1336,7 +1364,7 @@ addEventListener('scroll',onScroll,{passive:true});
 
 /* Close either dropdown on an outside click, or after picking something in it. */
 document.addEventListener('click',function(e){
-  [['dlMenu','.dl__menu a'],['navMenu','.menu__panel a']].forEach(function(pair){
+  [['dlMenu','.dl__menu a'],['heroDl','.dl__menu a'],['navMenu','.menu__panel a']].forEach(function(pair){
     var m=document.getElementById(pair[0]);
     if(m&&m.open&&(!m.contains(e.target)||e.target.closest(pair[1]))) m.open=false;
   });
