@@ -262,26 +262,6 @@ h3{font-size:1.125rem;font-weight:600}
 /* ── Fact strip ────────────────────────────────────────────── */
 
 /* ── Feature cards ─────────────────────────────────────────── */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{
-  position:relative;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:30px 28px 32px;
-  box-shadow:var(--shadow-sm);
-  transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease);
-}
-.card:hover{transform:translateY(-3px);border-color:var(--teal-100);box-shadow:var(--shadow)}
-.card__icon{
-  display:grid;place-items:center;
-  width:46px;height:46px;border-radius:13px;
-  background:var(--teal-50);color:var(--teal-700);
-  border:1px solid var(--teal-100);
-  margin-bottom:20px;
-}
-.card h3{margin-bottom:8px}
-.card p{color:var(--ink-70);font-size:.9375rem}
 
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero .shot img{cursor:zoom-in}
@@ -575,7 +555,7 @@ html[lang="en"] .story__quote::before{content:"“"}
 
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width:1000px){
-  .cards,.addons{grid-template-columns:repeat(2,1fr)}
+  .addons{grid-template-columns:repeat(2,1fr)}
   .price-grid{max-width:620px;grid-template-columns:1fr}
   .nav__links{display:none}
   .menu{display:block}
@@ -589,7 +569,7 @@ html[lang="en"] .story__quote::before{content:"“"}
   .pick__q small{display:block;margin:2px 0 0}
   .hero__cta .btn,.hero__cta .dl{flex:1 1 100%}
   .hero__cta .dl summary{width:100%;justify-content:center}
-  .cards,.addons,.price-grid{grid-template-columns:1fr}
+  .addons,.price-grid{grid-template-columns:1fr}
   .foot__nums{grid-template-columns:1fr;flex-basis:100%}
   .all__body{columns:1;padding:20px}
   .dl > summary .dlv{display:none}
@@ -655,7 +635,6 @@ html[lang="en"] .story__quote::before{content:"“"}
 
     <div class="nav__links">
       <a href="#shop"><span class="ar">لمحلك</span><span class="en">Your shop</span></a>
-      <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
       <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
       <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
       <a href="./tutorials/index.html"><span class="ar">شروحات</span><span class="en">Guides</span></a>
@@ -701,7 +680,6 @@ html[lang="en"] .story__quote::before{content:"“"}
         </summary>
         <div class="menu__panel">
           <a href="#shop"><span class="ar">شو نوع محلك؟</span><span class="en">Your type of shop</span></a>
-          <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
           <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
           <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
           <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
@@ -718,21 +696,20 @@ html[lang="en"] .story__quote::before{content:"“"}
     <div class="hero__head">
       <span class="eyebrow">
         <span class="dot"></span>
-        <span class="ar">برنامج سطح مكتب — إصدار <span class="dl-version">2.0.9</span> · شغّال بدون إنترنت</span>
-        <span class="en">Desktop app — version <span class="dl-version">2.0.9</span> · works offline</span>
+        <span class="ar">معمول للسوق السوري · إصدار <span class="dl-version">2.0.9</span></span>
+        <span class="en">Made for the Syrian market · version <span class="dl-version">2.0.9</span></span>
       </span>
 
-      <h1 class="ar"><span class="ar" data-hero-t1>محلّك كله</span> <em>بجهاز واحد</em></h1>
-      <h1 class="en"><span class="en" data-hero-t1>Your whole shop</span> <em>on one machine</em></h1>
+      <h1 class="ar">دولار ولا ليرة،<br><em class="ar" data-hero-t1>أمور محلّك ماشية تمام</em></h1>
+      <h1 class="en">Dollars or lira,<br><em class="en" data-hero-t1>your shop runs just fine</em></h1>
 
       <p class="hero__sub ar">
-        ضمان برنامج نقطة بيع ومحاسبة لسطح المكتب. بيع، شراء، مخزون، ديون عملاء وموردين،
-        ورديات وتقارير أرباح — كله بالعربي، وكله شغّال بدون إنترنت على كمبيوتر المحل.
+        برنامج بيع ومحاسبة معمول للسوق السوري: بيع بالدولار والليرة بنفس الفاتورة، ديون الزباين والموردين،
+        وربحك كل يوم — وكله على جهازك، شغّال حتى لو الكهربا رجعت والنت لسا مقطوع.
       </p>
       <p class="hero__sub en">
-        Daman is a desktop POS and accounting app. Sales, purchases, inventory, client and
-        supplier credit, shifts and profit reports — Arabic-first, and fully working offline
-        on the shop's own PC.
+        A sales and accounting app made for the Syrian market: dollars and lira on the same bill, client and
+        supplier credit, and your profit every day — all on your own PC, working even when the power is back and the internet isn't.
       </p>
     </div>
 
@@ -774,11 +751,15 @@ html[lang="en"] .story__quote::before{content:"“"}
     <ul class="hero__trust">
           <li>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">دفعة واحدة، أو اشتراك سنوي</span><span class="en">One payment, or a yearly plan</span>
+            <span class="ar">يشتغل بدون إنترنت</span><span class="en">Works offline</span>
           </li>
           <li>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">يشتغل بدون إنترنت</span><span class="en">Works offline</span>
+            <span class="ar">بياناتك على جهازك، مو على سيرفر</span><span class="en">Your data stays on your PC</span>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+            <span class="ar">دفعة واحدة، أو اشتراك سنوي</span><span class="en">One payment, or a yearly plan</span>
           </li>
           <li>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
@@ -911,68 +892,6 @@ html[lang="en"] .story__quote::before{content:"“"}
     </div>
     <p class="shopx__other ar">محلك مو بالقائمة؟ ضمان بيشتغل مع أي محل بيبيع — <a href="#contact">احكينا</a> ومنفرجيك.</p>
     <p class="shopx__other en">Your shop isn't listed? Daman works for any shop that sells — <a href="#contact">talk to us</a> and we'll show you.</p>
-  </div>
-</section>
-
-<!-- ══ FEATURES ═════════════════════════════════════════════ -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">ست حاجات بيشتغل عليهن محلك كل يوم</h2>
-      <h2 class="en">Six things your shop runs on every day</h2>
-      <p class="lead ar">هاي الأساسيات — كلها مضمّنة بالسعر، بدون باقات ولا ترقيات.</p>
-      <p class="lead en">These are the basics — all included in the price, no tiers, no upgrades.</p>
-    </div>
-
-    <div class="cards">
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cart"/></svg></div>
-        <h3 class="ar">بيع سريع بالباركود</h3>
-        <h3 class="en">Fast barcode selling</h3>
-        <p class="ar">امسح الباركود، اقبض، واطبع الإيصال. عبوات متعددة للمنتج (قطعة / كرتون) بأسعار مستقلة، ومرتجعات بضغطة.</p>
-        <p class="en">Scan, take the money, print the receipt. Multi-packaging products (unit / carton) with their own prices, and returns in one click.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-box"/></svg></div>
-        <h3 class="ar">مخزون بيعرف كل حبة</h3>
-        <h3 class="en">Inventory that tracks every unit</h3>
-        <p class="ar">سجل حركة لكل صنف، تسوية جرد مجمّعة، تسجيل إتلاف وتوالف، وتنبيه لما يقرب يخلص.</p>
-        <p class="en">A movement ledger per product, batch stocktake, spoilage recording, and a warning before you run out.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div>
-        <h3 class="ar">ديون العملاء والموردين</h3>
-        <h3 class="en">Client &amp; supplier credit</h3>
-        <p class="ar">بيع آجل ودفعات، كشف حساب كامل لكل عميل ومورد، ورصيد واضح ما بيختلف عليه اتنين.</p>
-        <p class="en">Sell on account, record payments, print a full statement per party, and keep one balance nobody argues with.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chart"/></svg></div>
-        <h3 class="ar">أرباحك بالأرقام</h3>
-        <h3 class="en">Your profit, in numbers</h3>
-        <p class="ar">لوحة تحكم بتقلك ربح اليوم وهامش الربح، وتقارير مالية بتصدّرها PDF وقت ما بدك.</p>
-        <p class="en">A dashboard with today's profit and your margin, plus financial reports you can export to PDF any time.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-coins"/></svg></div>
-        <h3 class="ar">دولار وليرة بلا وجع راس</h3>
-        <h3 class="en">Dollar and lira, no headache</h3>
-        <p class="ar">اشتري بعملة وبيع بعملة تانية — التقارير بتبقى مظبوطة، وفي تسعير ثابت بالليرة لبطاقات الاتصالات.</p>
-        <p class="en">Buy in one currency, sell in another — reports stay accurate, with fixed local-currency pricing for telecom cards.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offline"/></svg></div>
-        <h3 class="ar">النت قطع؟ ما بيوقف</h3>
-        <h3 class="en">Internet down? It keeps selling</h3>
-        <p class="ar">البيانات على جهازك، مو على سيرفر. الكهربا رجعت والنت لسا مقطوع — البرنامج شغّال متل ما هو.</p>
-        <p class="en">Your data lives on your PC, not on a server. Power back but still no internet — it just keeps working.</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1227,7 +1146,6 @@ html[lang="en"] .story__quote::before{content:"“"}
         <p class="en">Daman... safety and accuracy — desktop POS and accounting for the Arab and Syrian market.</p>
       </div>
       <nav class="foot__links">
-        <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
         <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
         <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
         <a href="./privacy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy policy</span></a>
@@ -1412,7 +1330,7 @@ function schedule(){}
    panel below. #shop=<key> does the same on arrival, so an ad can link to
    damansoft.com/#shop=barber and land on a page about barber salons. */
 (function(){
-  var HERO={"general": {"t1": ["محلّك كله", "Your whole shop"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["مطعمك كله", "Your whole restaurant"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["صالونك كله", "Your whole salon"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["اختار الحلاق وقت البيع ونسبته بتنحسب لحالها — نسبة عالخدمات ونسبة عالمواد، والسلف بتنخصم من حسابه تلقائياً.", "Pick the barber at the sale and their share works itself out — one rate on services, another on products, with advances taken off their balance."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["ناديك كله", "Your whole gym"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["معرضك كله", "Your whole showroom"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
+  var HERO={"general": {"t1": ["أمور محلّك ماشية تمام", "your shop runs just fine"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["أمور مطعمك ماشية تمام", "your restaurant runs just fine"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["أمور صالونك ماشية تمام", "your salon runs just fine"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["اختار الحلاق وقت البيع ونسبته بتنحسب لحالها — نسبة عالخدمات ونسبة عالمواد، والسلف بتنخصم من حسابه تلقائياً.", "Pick the barber at the sale and their share works itself out — one rate on services, another on products, with advances taken off their balance."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["أمور ناديك ماشية تمام", "your gym runs just fine"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["أمور معرضك ماشية تمام", "your showroom runs just fine"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
   var root=document.getElementById('shop');
   if(!root)return;
   var smooth=function(){return reduceMotion?'auto':'smooth'};
