@@ -293,63 +293,8 @@ h3{font-size:1.125rem;font-weight:600}
 .card h3{margin-bottom:8px}
 .card p{color:var(--ink-70);font-size:.9375rem}
 
-/* ── Screenshot tabs ───────────────────────────────────────── */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:34px}
-.tab{
-  font-family:inherit;font-size:.9375rem;font-weight:500;
-  padding:10px 18px;border-radius:100px;cursor:pointer;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink-70);
-  transition:all .18s var(--ease);
-}
-.tab:hover{border-color:var(--teal-600);color:var(--teal-700)}
-.tab[aria-selected="true"]{background:var(--teal-700);border-color:var(--teal-700);color:#fff}
-.panel{display:none}
-.panel[data-active]{display:block;animation:fade .4s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.panel__cap{text-align:center;color:var(--ink-45);font-size:.875rem;margin-top:18px}
-
-/* Auto-advance: a thin bar fills inside the active tab until the next screen */
-.tab{position:relative;overflow:hidden}
-.tab__prog{
-  position:absolute;inset-inline-start:0;bottom:0;height:3px;width:100%;
-  background:var(--sand-500);transform:scaleX(0);transform-origin:left;pointer-events:none;
-}
-html[dir="rtl"] .tab__prog{transform-origin:right}
-.tabs.is-playing .tab[aria-selected="true"] .tab__prog{animation:tabprog var(--slide-ms,6000ms) linear forwards}
-@keyframes tabprog{to{transform:scaleX(1)}}
-.panel .shot img,.hero .shot img{cursor:zoom-in}
-.panel__hint{text-align:center;color:var(--ink-45);font-size:.75rem;margin-top:6px;opacity:.8}
-
-/* ── What's new: alternating text + screenshot rows ────────── */
-.feats{display:grid;gap:110px}
-.feat{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:center}
-.feat:nth-child(even) .feat__text{order:2}
-.feat__tag{
-  display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;
-  font-size:.75rem;font-weight:600;letter-spacing:.02em;
-  padding:5px 11px;border-radius:100px;
-  background:var(--teal-50);color:var(--teal-700);border:1px solid var(--teal-100);
-}
-.feat h3{font-size:1.5rem;line-height:1.35;margin-bottom:12px}
-.feat p{color:var(--ink-70);font-size:1rem}
-.feat__list{list-style:none;margin-top:18px;display:grid;gap:8px}
-.feat__list li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;color:var(--ink-70)}
-.feat__list svg{flex:none;margin-top:4px;color:var(--teal-700)}
-.feat__media{position:relative}
-.feat .shot img{cursor:zoom-in}
-/* a second, smaller screenshot laid over the main one */
-.shot--float{position:relative;z-index:2;width:50%;margin-top:-14px;margin-inline-start:auto;margin-inline-end:8%}
-.shot--strip{position:relative;z-index:2;width:86%;margin-top:-48px;margin-inline-start:auto;margin-inline-end:-4%}
-.shot--phone{
-  position:absolute;z-index:2;width:23%;inset-inline-end:-4%;bottom:-14%;
-  border:7px solid #0b1a20;border-radius:26px;
-}
-@media (max-width:1000px){
-  .feats{gap:80px}
-  .feat{grid-template-columns:1fr;gap:30px}
-  .feat:nth-child(even) .feat__text{order:0}
-  .feat__media{margin-inline:2%}
-}
+.hero .shot img{cursor:zoom-in}
 @media (max-width:760px){
   .shot--phone{border-width:4px;border-radius:16px;bottom:-10%}
   .shot--strip{width:96%;margin-top:-24px;margin-inline-end:0}
@@ -614,9 +559,10 @@ html[lang="en"] .story__quote::before{content:"“"}
   box-shadow:var(--shadow-lg);border:2px solid var(--c);
 }
 .focus__more{font-size:.8125rem;color:var(--ink-45);margin:20px 0 8px}
-.shopx__thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+/* six per row on wide screens (shop screens + the screens every shop shares); a sideways strip on phones */
+.shopx__thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .shopx__thumbs button{
-  flex:1 0 84px;max-width:160px;font-family:inherit;font-size:.75rem;font-weight:500;color:var(--ink-70);
+  min-width:0;line-height:1.25;font-family:inherit;font-size:.75rem;font-weight:500;color:var(--ink-70);
   background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:5px 5px 6px;cursor:pointer;
   transition:border-color .18s var(--ease);
 }
@@ -638,6 +584,8 @@ html[lang="en"] .story__quote::before{content:"“"}
   .story{padding:24px 20px}
   .story__quote{font-size:1.2rem}
   .story__cta .btn{flex:1 1 100%}
+  .shopx__thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+  .shopx__thumbs button{flex:0 0 104px}
   .shopx__tab{font-size:.875rem;padding:8px 13px}
 }
 
@@ -722,8 +670,6 @@ html[lang="en"] .story__quote::before{content:"“"}
     <div class="nav__links">
       <a href="#shop"><span class="ar">لمحلك</span><span class="en">Your shop</span></a>
       <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
-      <a href="#screens"><span class="ar">لقطات</span><span class="en">Screens</span></a>
-      <a href="#new"><span class="ar">الجديد</span><span class="en">What's new</span></a>
       <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
       <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
       <a href="./tutorials/index.html"><span class="ar">شروحات</span><span class="en">Guides</span></a>
@@ -770,8 +716,6 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="menu__panel">
           <a href="#shop"><span class="ar">شو نوع محلك؟</span><span class="en">Your type of shop</span></a>
           <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
-          <a href="#screens"><span class="ar">لقطات من البرنامج</span><span class="en">Screens</span></a>
-          <a href="#new"><span class="ar">الجديد بضمان</span><span class="en">What's new</span></a>
           <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
           <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
           <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
@@ -923,7 +867,7 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="focus__card"><img src="./shops/focus-general.webp" alt="ديون العملاء" loading="lazy"></div>
         <p class="focus__callout"><span class="ar" data-cap>ديون الزباين: 29,800 ل.س</span><span class="en" data-cap>Client debts: SYP 29,800</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-general.webp" data-cap-ar="ديون الزباين: 29,800 ل.س" data-cap-en="Client debts: SYP 29,800" aria-pressed="true"><img src="./shops/focus-general.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/shop-sale.webp" data-cap-ar="البيع السريع" data-cap-en="Quick sale" aria-pressed="false"><img src="./shops/shop-sale.webp" alt="البيع السريع" loading="lazy"><span class="ar">البيع السريع</span><span class="en">Quick sale</span></button><button type="button" data-src="./shops/shop-newsale.webp" data-cap-ar="فاتورة بالليرة: 3,680 ل.س" data-cap-en="Invoice in lira: SYP 3,680" aria-pressed="false"><img src="./shops/shop-newsale.webp" alt="إنشاء عملية بيع" loading="lazy"><span class="ar">إنشاء عملية بيع</span><span class="en">New sale</span></button><button type="button" data-src="./shops/shop-clients.webp" data-cap-ar="العملاء والذمم" data-cap-en="Clients &amp; debts" aria-pressed="false"><img src="./shops/shop-clients.webp" alt="العملاء والذمم" loading="lazy"><span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span></button><button type="button" data-src="./shops/shop-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/shop-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./shops/shop-products.webp" data-cap-ar="المواد والمخزون" data-cap-en="Products &amp; stock" aria-pressed="false"><img src="./shops/shop-products.webp" alt="المواد والمخزون" loading="lazy"><span class="ar">المواد والمخزون</span><span class="en">Products &amp; stock</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-general.webp" data-cap-ar="ديون الزباين: 29,800 ل.س" data-cap-en="Client debts: SYP 29,800" aria-pressed="true"><img src="./shops/focus-general.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/shop-sale.webp" data-cap-ar="البيع السريع" data-cap-en="Quick sale" aria-pressed="false"><img src="./shops/shop-sale.webp" alt="البيع السريع" loading="lazy"><span class="ar">البيع السريع</span><span class="en">Quick sale</span></button><button type="button" data-src="./shops/shop-newsale.webp" data-cap-ar="فاتورة بالليرة: 3,680 ل.س" data-cap-en="Invoice in lira: SYP 3,680" aria-pressed="false"><img src="./shops/shop-newsale.webp" alt="إنشاء عملية بيع" loading="lazy"><span class="ar">إنشاء عملية بيع</span><span class="en">New sale</span></button><button type="button" data-src="./shops/shop-clients.webp" data-cap-ar="العملاء والذمم" data-cap-en="Clients &amp; debts" aria-pressed="false"><img src="./shops/shop-clients.webp" alt="العملاء والذمم" loading="lazy"><span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span></button><button type="button" data-src="./shops/shop-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/shop-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./shops/shop-products.webp" data-cap-ar="المواد والمخزون" data-cap-en="Products &amp; stock" aria-pressed="false"><img src="./shops/shop-products.webp" alt="المواد والمخزون" loading="lazy"><span class="ar">المواد والمخزون</span><span class="en">Products &amp; stock</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--restaurant" data-shop-panel="restaurant">
@@ -941,7 +885,7 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="focus__card"><img src="./shops/focus-restaurant.webp" alt="الطاولات الفارغة والمشغولة" loading="lazy"></div>
         <p class="focus__callout"><span class="ar" data-cap>فارغة ولا مشغولة، من نظرة وحدة</span><span class="en" data-cap>Free or busy, at a glance</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-restaurant.webp" data-cap-ar="فارغة ولا مشغولة، من نظرة وحدة" data-cap-en="Free or busy, at a glance" aria-pressed="true"><img src="./shops/focus-restaurant.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/rest-tables.webp" data-cap-ar="الطاولات" data-cap-en="Tables" aria-pressed="false"><img src="./shops/rest-tables.webp" alt="الطاولات" loading="lazy"><span class="ar">الطاولات</span><span class="en">Tables</span></button><button type="button" data-src="./shops/rest-table.webp" data-cap-ar="طلبات طاولة 7" data-cap-en="Table 7 order" aria-pressed="false"><img src="./shops/rest-table.webp" alt="طلبات طاولة 7" loading="lazy"><span class="ar">طلبات طاولة 7</span><span class="en">Table 7 order</span></button><button type="button" data-src="./shops/rest-quick.webp" data-cap-ar="بيع سريع (تيك أواي)" data-cap-en="Quick sale (takeaway)" aria-pressed="false"><img src="./shops/rest-quick.webp" alt="بيع سريع (تيك أواي)" loading="lazy"><span class="ar">بيع سريع (تيك أواي)</span><span class="en">Quick sale (takeaway)</span></button><button type="button" data-src="./shops/rest-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/rest-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-restaurant.webp" data-cap-ar="فارغة ولا مشغولة، من نظرة وحدة" data-cap-en="Free or busy, at a glance" aria-pressed="true"><img src="./shops/focus-restaurant.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/rest-tables.webp" data-cap-ar="الطاولات" data-cap-en="Tables" aria-pressed="false"><img src="./shops/rest-tables.webp" alt="الطاولات" loading="lazy"><span class="ar">الطاولات</span><span class="en">Tables</span></button><button type="button" data-src="./shops/rest-table.webp" data-cap-ar="طلبات طاولة 7" data-cap-en="Table 7 order" aria-pressed="false"><img src="./shops/rest-table.webp" alt="طلبات طاولة 7" loading="lazy"><span class="ar">طلبات طاولة 7</span><span class="en">Table 7 order</span></button><button type="button" data-src="./shops/rest-quick.webp" data-cap-ar="بيع سريع (تيك أواي)" data-cap-en="Quick sale (takeaway)" aria-pressed="false"><img src="./shops/rest-quick.webp" alt="بيع سريع (تيك أواي)" loading="lazy"><span class="ar">بيع سريع (تيك أواي)</span><span class="en">Quick sale (takeaway)</span></button><button type="button" data-src="./shops/rest-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/rest-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--barber" data-shop-panel="barber">
@@ -959,7 +903,7 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="focus__card"><img src="./shops/focus-barber.webp" alt="جدول العمال ونسبهم" loading="lazy"></div>
         <p class="focus__callout"><span class="ar" data-cap>نسبة سامر هالشهر: 6,735 ل.س</span><span class="en" data-cap>Samer&#x27;s share this month: SYP 6,735</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-barber.webp" data-cap-ar="نسبة سامر هالشهر: 6,735 ل.س" data-cap-en="Samer&#x27;s share this month: SYP 6,735" aria-pressed="true"><img src="./shops/focus-barber.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/barber-workers.webp" data-cap-ar="العمال ونسبهم" data-cap-en="Workers &amp; rates" aria-pressed="false"><img src="./shops/barber-workers.webp" alt="العمال ونسبهم" loading="lazy"><span class="ar">العمال ونسبهم</span><span class="en">Workers &amp; rates</span></button><button type="button" data-src="./shops/barber-sale.webp" data-cap-ar="البيع مع اختيار الحلاق" data-cap-en="Sale + barber" aria-pressed="false"><img src="./shops/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"><span class="ar">البيع مع اختيار الحلاق</span><span class="en">Sale + barber</span></button><button type="button" data-src="./shops/barber-statement.webp" data-cap-ar="كشف حساب العامل" data-cap-en="Worker statement" aria-pressed="false"><img src="./shops/barber-statement.webp" alt="كشف حساب العامل" loading="lazy"><span class="ar">كشف حساب العامل</span><span class="en">Worker statement</span></button><button type="button" data-src="./shops/barber-sales.webp" data-cap-ar="المبيعات اليومية" data-cap-en="Daily sales" aria-pressed="false"><img src="./shops/barber-sales.webp" alt="المبيعات اليومية" loading="lazy"><span class="ar">المبيعات اليومية</span><span class="en">Daily sales</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-barber.webp" data-cap-ar="نسبة سامر هالشهر: 6,735 ل.س" data-cap-en="Samer&#x27;s share this month: SYP 6,735" aria-pressed="true"><img src="./shops/focus-barber.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/barber-workers.webp" data-cap-ar="العمال ونسبهم" data-cap-en="Workers &amp; rates" aria-pressed="false"><img src="./shops/barber-workers.webp" alt="العمال ونسبهم" loading="lazy"><span class="ar">العمال ونسبهم</span><span class="en">Workers &amp; rates</span></button><button type="button" data-src="./shops/barber-sale.webp" data-cap-ar="البيع مع اختيار الحلاق" data-cap-en="Sale + barber" aria-pressed="false"><img src="./shops/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"><span class="ar">البيع مع اختيار الحلاق</span><span class="en">Sale + barber</span></button><button type="button" data-src="./shops/barber-statement.webp" data-cap-ar="كشف حساب العامل" data-cap-en="Worker statement" aria-pressed="false"><img src="./shops/barber-statement.webp" alt="كشف حساب العامل" loading="lazy"><span class="ar">كشف حساب العامل</span><span class="en">Worker statement</span></button><button type="button" data-src="./shops/barber-sales.webp" data-cap-ar="المبيعات اليومية" data-cap-en="Daily sales" aria-pressed="false"><img src="./shops/barber-sales.webp" alt="المبيعات اليومية" loading="lazy"><span class="ar">المبيعات اليومية</span><span class="en">Daily sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--gym" data-shop-panel="gym">
@@ -977,7 +921,7 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="focus__card"><img src="./shops/focus-gym.webp" alt="تسجيل دخول عضو" loading="lazy"></div>
         <p class="focus__callout"><span class="ar" data-cap>مسموح ✓ — باقيله 29 يوم</span><span class="en" data-cap>Allowed ✓ — 29 days left</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-gym.webp" data-cap-ar="مسموح ✓ — باقيله 29 يوم" data-cap-en="Allowed ✓ — 29 days left" aria-pressed="true"><img src="./shops/focus-gym.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/gym-checkin.webp" data-cap-ar="تسجيل الدخول" data-cap-en="Check-in" aria-pressed="false"><img src="./shops/gym-checkin.webp" alt="تسجيل الدخول" loading="lazy"><span class="ar">تسجيل الدخول</span><span class="en">Check-in</span></button><button type="button" data-src="./shops/gym-member.webp" data-cap-ar="ملف العضو" data-cap-en="Member profile" aria-pressed="false"><img src="./shops/gym-member.webp" alt="ملف العضو" loading="lazy"><span class="ar">ملف العضو</span><span class="en">Member profile</span></button><button type="button" data-src="./shops/gym-dashboard.webp" data-cap-ar="النادي اليوم" data-cap-en="Club today" aria-pressed="false"><img src="./shops/gym-dashboard.webp" alt="النادي اليوم" loading="lazy"><span class="ar">النادي اليوم</span><span class="en">Club today</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-gym.webp" data-cap-ar="مسموح ✓ — باقيله 29 يوم" data-cap-en="Allowed ✓ — 29 days left" aria-pressed="true"><img src="./shops/focus-gym.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/gym-checkin.webp" data-cap-ar="تسجيل الدخول" data-cap-en="Check-in" aria-pressed="false"><img src="./shops/gym-checkin.webp" alt="تسجيل الدخول" loading="lazy"><span class="ar">تسجيل الدخول</span><span class="en">Check-in</span></button><button type="button" data-src="./shops/gym-member.webp" data-cap-ar="ملف العضو" data-cap-en="Member profile" aria-pressed="false"><img src="./shops/gym-member.webp" alt="ملف العضو" loading="lazy"><span class="ar">ملف العضو</span><span class="en">Member profile</span></button><button type="button" data-src="./shops/gym-dashboard.webp" data-cap-ar="النادي اليوم" data-cap-en="Club today" aria-pressed="false"><img src="./shops/gym-dashboard.webp" alt="النادي اليوم" loading="lazy"><span class="ar">النادي اليوم</span><span class="en">Club today</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--ceramic" data-shop-panel="ceramic">
@@ -995,7 +939,7 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="focus__card"><img src="./shops/focus-ceramic.webp" alt="بيان الكلفة" loading="lazy"></div>
         <p class="focus__callout"><span class="ar" data-cap>كلفة البلاطة: 5.20$ مش 4$</span><span class="en" data-cap>Real tile cost: $5.20, not $4</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-ceramic.webp" data-cap-ar="كلفة البلاطة: 5.20$ مش 4$" data-cap-en="Real tile cost: $5.20, not $4" aria-pressed="true"><img src="./shops/focus-ceramic.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/ceramic-cost.webp" data-cap-ar="مشترى مع تكاليف إضافية" data-cap-en="Extra costs" aria-pressed="false"><img src="./shops/ceramic-cost.webp" alt="مشترى مع تكاليف إضافية" loading="lazy"><span class="ar">مشترى مع تكاليف إضافية</span><span class="en">Extra costs</span></button><button type="button" data-src="./shops/ceramic-invoice.webp" data-cap-ar="بيان الكلفة" data-cap-en="Landed cost" aria-pressed="false"><img src="./shops/ceramic-invoice.webp" alt="بيان الكلفة" loading="lazy"><span class="ar">بيان الكلفة</span><span class="en">Landed cost</span></button><button type="button" data-src="./shops/ceramic-guide.webp" data-cap-ar="مساعد البداية" data-cap-en="Setup guide" aria-pressed="false"><img src="./shops/ceramic-guide.webp" alt="مساعد البداية" loading="lazy"><span class="ar">مساعد البداية</span><span class="en">Setup guide</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-ceramic.webp" data-cap-ar="كلفة البلاطة: 5.20$ مش 4$" data-cap-en="Real tile cost: $5.20, not $4" aria-pressed="true"><img src="./shops/focus-ceramic.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/ceramic-cost.webp" data-cap-ar="مشترى مع تكاليف إضافية" data-cap-en="Extra costs" aria-pressed="false"><img src="./shops/ceramic-cost.webp" alt="مشترى مع تكاليف إضافية" loading="lazy"><span class="ar">مشترى مع تكاليف إضافية</span><span class="en">Extra costs</span></button><button type="button" data-src="./shops/ceramic-invoice.webp" data-cap-ar="بيان الكلفة" data-cap-en="Landed cost" aria-pressed="false"><img src="./shops/ceramic-invoice.webp" alt="بيان الكلفة" loading="lazy"><span class="ar">بيان الكلفة</span><span class="en">Landed cost</span></button><button type="button" data-src="./shops/ceramic-guide.webp" data-cap-ar="مساعد البداية" data-cap-en="Setup guide" aria-pressed="false"><img src="./shops/ceramic-guide.webp" alt="مساعد البداية" loading="lazy"><span class="ar">مساعد البداية</span><span class="en">Setup guide</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <p class="shopx__other ar">محلك مو بالقائمة؟ ضمان بيشتغل مع أي محل بيبيع — <a href="#contact">احكينا</a> ومنفرجيك.</p>
@@ -1089,104 +1033,6 @@ html[lang="en"] .story__quote::before{content:"“"}
   </div>
 </section>
 
-<!-- ══ SCREENS ══════════════════════════════════════════════ -->
-<section class="section section--tight" id="screens" style="background:var(--surface);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">شوفه قبل ما تنزّله</h2>
-      <h2 class="en">See it before you download it</h2>
-      <p class="lead ar">لقطات حقيقية من البرنامج، مو رسومات.</p>
-      <p class="lead en">Real screenshots from the app, not illustrations.</p>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-tab="dashboard">
-        <span class="ar">لوحة التحكم</span><span class="en">Dashboard</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="quick-sale">
-        <span class="ar">البيع السريع</span><span class="en">Quick sale</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="sales">
-        <span class="ar">المبيعات</span><span class="en">Sales</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="clients">
-        <span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="reports">
-        <span class="ar">التقارير</span><span class="en">Reports</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="statement">
-        <span class="ar">كشف الحساب</span><span class="en">Account statement</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="barcode">
-        <span class="ar">الباركود</span><span class="en">Barcode</span><i class="tab__prog"></i>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="login">
-        <span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span><i class="tab__prog"></i>
-      </button>
-    </div>
-
-    <div class="panel" data-panel="dashboard" data-active>
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Dashboard</span></div>
-        <picture><source srcset="./dashboard.webp" type="image/webp">
-        <img src="./dashboard.png" alt="لوحة التحكم" width="1600" height="787" loading="lazy"></picture></div>
-      <p class="panel__cap ar">ربح اليوم، هامش الربح، تنبيهات المخزون، وآخر الحركات — بشاشة وحدة.</p>
-      <p class="panel__cap en">Today's profit, your margin, stock alerts and the latest activity — on one screen.</p>
-    </div>
-    <div class="panel" data-panel="quick-sale">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Quick sale</span></div>
-        <picture><source srcset="./quick-sale.webp" type="image/webp">
-        <img src="./quick-sale.png" alt="شاشة البيع السريع" width="1600" height="788" loading="lazy"></picture></div>
-      <p class="panel__cap ar">شاشة لمس بصور المواد وأسعارها — اضغط على المادة وبتنضاف عالفاتورة فوراً.</p>
-      <p class="panel__cap en">A touch screen of your items and their prices — tap one and it lands on the bill.</p>
-    </div>
-    <div class="panel" data-panel="sales">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Sales</span></div>
-        <picture><source srcset="./sales.webp" type="image/webp">
-        <img src="./sales.png" alt="شاشة المبيعات" width="1600" height="827" loading="lazy"></picture></div>
-      <p class="panel__cap ar">كل مبيعاتك بمكان واحد، مع الربح والتكلفة لكل فاتورة — وفاتورة PDF باسم محلك وشعارك.</p>
-      <p class="panel__cap en">Every sale in one place, with the profit and cost of each — plus a PDF invoice carrying your own shop name and logo.</p>
-    </div>
-    <div class="panel" data-panel="clients">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Clients</span></div>
-        <picture><source srcset="./clients.webp" type="image/webp">
-        <img src="./clients.png" alt="العملاء والذمم" width="1600" height="691" loading="lazy"></picture></div>
-      <p class="panel__cap ar">ذمم كل عميل بالدولار أو بالليرة، وتصدير واستيراد Excel.</p>
-      <p class="panel__cap en">What every client owes you, in dollars or lira, with Excel import and export.</p>
-    </div>
-    <div class="panel" data-panel="reports">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Reports</span></div>
-        <picture><source srcset="./reports.webp" type="image/webp">
-        <img src="./reports.png" alt="التقارير المالية" width="1600" height="800" loading="lazy"></picture></div>
-      <p class="panel__cap ar">إيرادات، تكلفة بضاعة، مصروفات، وصافي ربح — لأي فترة بتختارها، وبتصدّرها PDF.</p>
-      <p class="panel__cap en">Revenue, cost of goods, expenses and net profit — for any period you pick, exportable to PDF.</p>
-    </div>
-    <div class="panel" data-panel="statement">
-      <div class="shot shot--doc"><div class="shot__bar"><i></i><i></i><i></i><span>Statement</span></div>
-        <picture><source srcset="./statement.webp" type="image/webp">
-        <img src="./statement.png" alt="كشف حساب عميل" width="777" height="730" loading="lazy"></picture></div>
-      <p class="panel__cap ar">كشف حساب لكل عميل ومورد، باسم محلك — للطباعة أو PDF.</p>
-      <p class="panel__cap en">A statement for every client and supplier, under your own shop name — print it or save it as PDF.</p>
-    </div>
-    <div class="panel" data-panel="barcode">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Barcode</span></div>
-        <picture><source srcset="./barcode.webp" type="image/webp">
-        <img src="./barcode.png" alt="الباركود وطباعة الملصقات" width="1600" height="679" loading="lazy"></picture></div>
-      <p class="panel__cap ar">أي قارئ باركود USB بيشتغل، وفي طباعة ملصقات لمنتجاتك الخاصة.</p>
-      <p class="panel__cap en">Any USB barcode scanner works, and you can print labels for your own products.</p>
-    </div>
-    <div class="panel" data-panel="login">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Login</span></div>
-        <picture><source srcset="./login.webp" type="image/webp">
-        <img src="./login.png" alt="تسجيل الدخول" width="1586" height="790" loading="lazy"></picture></div>
-      <p class="panel__cap ar">مستخدم لكل موظف، صلاحيات مفصّلة، ورمز مشرف على العمليات الحساسة.</p>
-      <p class="panel__cap en">A user per employee, detailed permissions, and a supervisor PIN on sensitive actions.</p>
-    </div>
-    <p class="panel__hint ar">اضغط على الصورة لتكبيرها</p>
-    <p class="panel__hint en">Click a screenshot to enlarge it</p>
-  </div>
-</section>
-
 <!-- Screenshot viewer: opened by clicking any app screenshot -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
   <div class="lb__top">
@@ -1201,106 +1047,6 @@ html[lang="en"] .story__quote::before{content:"“"}
   <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Next"><span class="lb__chev">&#8250;</span></button>
   <p class="lb__cap" id="lbCap"></p>
 </div>
-
-<!-- ══ WHAT'S NEW ═══════════════════════════════════════════ -->
-<section class="section" id="new">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">الجديد بضمان</h2>
-      <h2 class="en">New in Daman</h2>
-      <p class="lead ar">إضافات نزلت مؤخراً، بتوفّر عليك ضغطات ووقت — ومجانية لكل المشتركين.</p>
-      <p class="lead en">Recent additions that save you clicks and time — free for everyone.</p>
-    </div>
-
-    <div class="feats">
-      <article class="feat reveal">
-        <div class="feat__text">
-          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
-          <h3 class="ar">الوصول السريع ⚡ — شغلك اليومي بضغطة</h3>
-          <h3 class="en">Quick actions ⚡ — your daily work in one tap</h3>
-          <p class="ar">زر البرق بأعلى أي صفحة بيفتحلك أهم عمليات اليوم، بدون ما تدوّر بالقوائم. وعالموبايل كمان.</p>
-          <p class="en">The lightning button at the top of any page opens the day's main tasks, no digging through menus. On mobile too.</p>
-          <ul class="feat__list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيع جديد، مشترى جديد، ومصروف</span><span class="en">New sale, new purchase and expense</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سحب وإيداع نقدي بالصندوق، وتبديل عملة</span><span class="en">Cash in, cash out and currency exchange</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إضافة عميل أو مادة جديدة فوراً</span><span class="en">Add a client or a product instantly</span></li>
-          </ul>
-        </div>
-        <div class="feat__media">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Quick actions</span></div>
-        <picture><source srcset="./quick-actions.webp" type="image/webp">
-        <img src="./quick-actions.png" alt="نافذة الوصول السريع" width="1600" height="956" loading="lazy" decoding="async"></picture></div>
-      <div class="shot shot--phone"><picture><source srcset="./quick-actions-mobile.webp" type="image/webp">
-        <img src="./quick-actions-mobile.png" alt="الوصول السريع على الموبايل" width="780" height="1600" loading="lazy" decoding="async"></picture></div>
-        </div>
-      </article>
-
-      <article class="feat reveal">
-        <div class="feat__text">
-          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
-          <h3 class="ar">تصنيفات جاهزة حسب نوع محلك</h3>
-          <h3 class="en">Ready-made categories for your kind of shop</h3>
-          <p class="ar">بدل ما تكتب أقسام محلك وحدة وحدة، ضمان بيقترحلك قائمة جاهزة حسب نوع محلك — سوبر ماركت، هواتف، سيراميك، ألبسة…</p>
-          <p class="en">Instead of typing your shop's sections one by one, Daman suggests a ready list for your kind of shop: supermarket, phones, ceramics, clothing…</p>
-          <ul class="feat__list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">راجع القائمة، عدّل الأسماء أو احذف اللي ما بدك ياه</span><span class="en">Review the list, rename or drop what you don't need</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">وأنشئها كلها بضغطة وحدة</span><span class="en">Then create them all in one click</span></li>
-          </ul>
-        </div>
-        <div class="feat__media">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Categories</span></div>
-        <picture><source srcset="./categories-offer.webp" type="image/webp">
-        <img src="./categories-offer.png" alt="اقتراح تصنيفات جاهزة" width="1600" height="313" loading="lazy" decoding="async"></picture></div>
-      <div class="shot shot--float"><picture><source srcset="./categories-suggest.webp" type="image/webp">
-        <img src="./categories-suggest.png" alt="نافذة التصنيفات المقترحة" width="1040" height="1496" loading="lazy" decoding="async"></picture></div>
-        </div>
-      </article>
-
-      <article class="feat reveal">
-        <div class="feat__text">
-          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
-          <h3 class="ar">مساعد ضمان — بيدلّك خطوة بخطوة</h3>
-          <h3 class="en">Daman assistant — guides you step by step</h3>
-          <p class="ar">اسأله بكلامك، متل «كيف ابلش؟»، وبيعطيك الخطوات بالترتيب. زر «أرني» بيأشّرلك عالزر المطلوب بالشاشة.</p>
-          <p class="en">Ask in your own words, like “how do I start?”, and it lists the steps in order. The “Show me” button points to the right button on screen.</p>
-          <ul class="feat__list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيشتغل بدون إنترنت</span><span class="en">Works offline</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">مناسب لأول يوم ولموظف جديد</span><span class="en">Ideal for day one and for new staff</span></li>
-          </ul>
-        </div>
-        <div class="feat__media">
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Assistant</span></div>
-        <picture><source srcset="./assistant.webp" type="image/webp">
-        <img src="./assistant.png" alt="مساعد ضمان يشرح خطوات البداية" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
-        </div>
-      </article>
-
-      <article class="feat reveal">
-        <div class="feat__text">
-          <span class="feat__tag"><span class="ar">جديد</span><span class="en">New</span></span>
-          <h3 class="ar">التحديثات بتوصلك لعندك</h3>
-          <h3 class="en">Updates come to you</h3>
-          <p class="ar">لما ينزل إصدار جديد بيطلعلك تنبيه صغير بأعلى البرنامج، وبتنزّله بضغطة.</p>
-          <p class="en">When a new version is out, a small notice appears at the top of the app, and you download it in one click.</p>
-          <ul class="feat__list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نافذة «ما الجديد» بتقلك شو تغيّر، بكلام واضح</span><span class="en">A “What&rsquo;s new” window explains what changed, in plain words</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بتشوف شو جاي بالتحديث القادم وشو بإصدارك الحالي</span><span class="en">See what&rsquo;s coming next and what&rsquo;s in your current version</span></li>
-          </ul>
-        </div>
-        <div class="feat__media">
-      
-      <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>What's new</span></div>
-        <picture><source srcset="./whats-new.webp" type="image/webp">
-        <img src="./whats-new.png" alt="نافذة ما الجديد" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-      <div class="shot shot--strip"><picture><source srcset="./update-bubble.webp" type="image/webp">
-        <img src="./update-bubble.png" alt="تنبيه توفر تحديث جديد" width="1600" height="281" loading="lazy" decoding="async"></picture></div>
-        </div>
-      </article>
-    </div>
-    <p class="panel__hint ar">اضغط على الصورة لتكبيرها</p>
-    <p class="panel__hint en">Click a screenshot to enlarge it</p>
-  </div>
-</section>
 
 <!-- ══ ADD-ONS ══════════════════════════════════════════════ -->
 <section class="section" id="addons">
@@ -1597,65 +1343,10 @@ document.addEventListener('click',function(e){
   });
 });
 
-/* Screenshot tabs: auto-advance while the section is on screen, pause while the
-   visitor hovers / touches it, and give way for a while after they pick a tab. */
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-var panels=[].slice.call(document.querySelectorAll('.panel'));
-var tabBar=document.querySelector('.tabs');
-var screensEl=document.getElementById('screens');
-var SLIDE_MS=6000, RESUME_MS=20000;
-var cur=0, timer=null, inView=false, hovering=false, lbOpen=false, holdUntil=0;
+/* The viewer below used to pause the old screenshot carousel; nothing to pause now. */
+var lbOpen=false, holdUntil=0, RESUME_MS=20000;
 var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-tabBar.style.setProperty('--slide-ms',SLIDE_MS+'ms');
-
-function showTab(i){
-  cur=(i+tabs.length)%tabs.length;
-  tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===cur?'true':'false')});
-  panels.forEach(function(p){
-    if(p.dataset.panel===tabs[cur].dataset.tab) p.setAttribute('data-active','');
-    else p.removeAttribute('data-active');
-  });
-}
-function canPlay(){return !reduceMotion&&inView&&!hovering&&!lbOpen&&!document.hidden&&Date.now()>=holdUntil}
-function schedule(){
-  clearTimeout(timer);timer=null;
-  // restart the progress bar animation on the active tab
-  tabBar.classList.remove('is-playing');
-  if(!canPlay()){
-    if(Date.now()<holdUntil) timer=setTimeout(schedule,holdUntil-Date.now()+50);
-    return;
-  }
-  void tabBar.offsetWidth;
-  tabBar.classList.add('is-playing');
-  timer=setTimeout(function(){showTab(cur+1);schedule()},SLIDE_MS);
-}
-tabs.forEach(function(btn,i){
-  btn.addEventListener('click',function(){showTab(i);holdUntil=Date.now()+RESUME_MS;schedule()});
-});
-if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){inView=es[0].isIntersecting;schedule()},{threshold:.35}).observe(screensEl);
-}
-screensEl.addEventListener('mouseenter',function(){hovering=true;schedule()});
-screensEl.addEventListener('mouseleave',function(){hovering=false;schedule()});
-document.addEventListener('visibilitychange',schedule);
-
-/* Swipe between screens on phones. */
-(function(){
-  var x0=null,y0=0;
-  screensEl.addEventListener('touchstart',function(e){
-    if(!e.target.closest('.panel'))return;
-    x0=e.touches[0].clientX;y0=e.touches[0].clientY;
-  },{passive:true});
-  screensEl.addEventListener('touchend',function(e){
-    if(x0===null)return;
-    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
-    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
-    var rtl=document.documentElement.dir==='rtl';
-    // swipe toward the reading direction's start = next screen
-    showTab(cur+((dx<0)!==rtl?1:-1));
-    holdUntil=Date.now()+RESUME_MS;schedule();
-  },{passive:true});
-})();
+function schedule(){}
 
 /* Screenshot viewer: click to enlarge, click again (or the + button) to zoom
    to full size and drag / scroll around, arrows or swipe for the next one. */
@@ -1666,47 +1357,26 @@ document.addEventListener('visibilitychange',schedule);
   var list=[], idx=0, lastFocus=null, lbPushed=false;
 
   function lang(){return document.documentElement.getAttribute('lang')}
-  function capOf(holder){
-    if(!holder)return '';
-    var c=holder.querySelector('.panel__cap.'+lang());
-    return c?c.textContent.trim():'';
-  }
   function load(i){
     idx=(i+list.length)%list.length;
     var it=list[idx];
     setZoom(false);
     img.src=it.src;img.alt=it.alt;
-    title.textContent=it.title;cap.textContent=it.panel?capOf(it.panel):(it.cap||'');
-    if(it.panel){showTab(panels.indexOf(it.panel))}
+    title.textContent=it.title;cap.textContent=it.cap||'';
   }
   function open(el){
-    var shots=[].slice.call(document.querySelectorAll('.panel .shot img'));
-    list=shots.map(function(im){
-      var panel=im.closest('.panel');
-      var tab=tabs[panels.indexOf(panel)];
-      var t=tab?tab.querySelector('.'+lang()):null;
-      return {src:im.getAttribute('src'),alt:im.alt,title:t?t.textContent.trim():'',panel:panel};
-    });
-    var at=shots.indexOf(el);
-    if(at<0&&el.closest('.feat')){ // a "What's new" screenshot: browse that section
-      shots=[].slice.call(document.querySelectorAll('.feat .shot img'));
-      list=shots.map(function(im){
-        var f=im.closest('.feat'), h=f.querySelector('h3.'+lang()), p=f.querySelector('p.'+lang());
-        return {src:im.getAttribute('src'),alt:im.alt,title:h?h.textContent.trim():im.alt,panel:null,cap:p?p.textContent.trim():''};
-      });
-      at=shots.indexOf(el);
-    }
-    if(at<0&&el.closest('.shopx__panel')){ // a shop-type screenshot: browse that type's screens
+    var at=-1;
+    if(el.closest('.shopx__panel')){ // a shop-type screenshot: browse that type's screens
       var sp=el.closest('.shopx__panel'), h3=sp.querySelector('.story__quote p.'+lang());
       var th=[].slice.call(sp.querySelectorAll('.shopx__thumbs button'));
       list=th.map(function(b){
         var t=b.querySelector('span.'+lang());
-        return {src:b.dataset.src,alt:b.querySelector('img').alt,title:t?t.textContent.trim():'',panel:null,cap:h3?h3.textContent.trim():''};
+        return {src:b.dataset.src,alt:b.querySelector('img').alt,title:t?t.textContent.trim():'',cap:b.getAttribute('data-cap-'+lang())||(h3?h3.textContent.trim():'')};
       });
       at=th.map(function(b){return b.dataset.src}).indexOf(el.getAttribute('src'));
     }
     if(at<0){ // the hero screenshot: show it on its own
-      list=[{src:el.getAttribute('src'),alt:el.alt,title:el.alt,panel:null}];at=0;
+      list=[{src:el.getAttribute('src'),alt:el.alt,title:el.alt}];at=0;
     }
     document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=list.length<2;
     lastFocus=document.activeElement;
@@ -1739,7 +1409,7 @@ document.addEventListener('visibilitychange',schedule);
     } else img.style.width='';
   }
 
-  document.querySelectorAll('.panel .shot img, .hero .shot img, .feat .shot img, .focus__card img').forEach(function(im){
+  document.querySelectorAll('.hero .shot img, .focus__card img').forEach(function(im){
     im.setAttribute('tabindex','0');im.setAttribute('role','button');
     im.addEventListener('click',function(){open(im)});
     im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im)}});
