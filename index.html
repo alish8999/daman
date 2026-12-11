@@ -474,17 +474,40 @@ html[dir="ltr"] .foot__cta{background:linear-gradient(90deg,#0f4c5c,#134e4a)}
 .story__pts .tagp{display:inline-block;margin-inline-start:4px;padding:0 8px;border-radius:100px;background:#fff;border:1px solid var(--c2);color:var(--c);font-size:.8125rem;font-weight:700;direction:ltr;unicode-bidi:isolate;vertical-align:1px}
 
 /* Hero picker */
-/* "Why Daman" — four reasons right under the buttons */
-.why{max-width:1100px;margin:38px auto 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 28px;align-items:center}
-.why__title{grid-column:1/-1;text-align:center;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:700;margin-bottom:4px}
-.why__pic{position:relative;margin:0;transform:rotate(-1.5deg)}
-.why__pic img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);border:6px solid #fff;box-shadow:var(--shadow-lg)}
-.why__pic figcaption{
-  position:absolute;inset-inline:18px;bottom:-14px;transform:rotate(1.5deg);
-  padding:9px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
-  font-size:.875rem;font-weight:600;color:var(--ink-70);text-align:center;line-height:1.5;
+/* Hero top: the problem in words, the 'before' drawing cut out beside it.
+   Desktop: two columns. Phones: the drawing floats beside the headline. */
+.hero__badge{max-width:1100px;margin:0 auto 14px}
+.hero__top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;max-width:1100px;margin-inline:auto}
+.hero__text{grid-column:1;grid-row:1}
+.hero__top .hero__head{text-align:start;max-width:none}
+.hero__top .hero__sub{margin-inline:0}
+.hero__top .hero__cta{justify-content:flex-start}
+.hero__art{grid-column:2;grid-row:1;position:relative;margin:0;aspect-ratio:1/1}
+.hero__art::before{
+  content:'';position:absolute;inset:6% -4% -4% 6%;z-index:0;
+  border-radius:58% 42% 47% 53% / 46% 55% 45% 54%;background:linear-gradient(135deg,var(--teal-100),#f7efdf);
 }
-.why__grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:start}
+.hero__art img{
+  position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 38%;
+  border-radius:44% 56% 52% 48% / 55% 44% 56% 45%;border:6px solid #fff;box-shadow:var(--shadow-lg);
+}
+.hero__art figcaption{
+  position:absolute;z-index:2;inset-inline-start:4%;bottom:10%;transform:rotate(-4deg);
+  padding:5px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+  font-size:.8125rem;font-weight:700;color:#b42318;
+}
+@media (max-width:900px){
+  .hero__top{display:block}
+  .hero__art{float:inline-end;width:40%;margin:4px 0 6px;margin-inline-start:12px;shape-outside:circle(50%)}
+  .hero__art figcaption{font-size:.6875rem;padding:3px 9px;bottom:4%}
+  .hero__top .hero__cta{clear:both}
+  .hero__top h1{font-size:clamp(1.55rem,6.6vw,2.2rem);line-height:1.3}
+  .hero__top .hero__sub{font-size:1rem}
+}
+/* "Why Daman" — four reasons right under the buttons */
+.why{max-width:1100px;margin:38px auto 24px}
+.why__title{text-align:center;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:700;margin-bottom:16px}
+.why__grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:start}
 .why__item{display:flex;flex-direction:column;gap:4px;padding:16px 16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
 .why__item b{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.4}
 .why__item>span:not(.why__ic){font-size:.875rem;color:var(--ink-70);line-height:1.6}
@@ -494,7 +517,7 @@ html[dir="ltr"] .foot__cta{background:linear-gradient(90deg,#0f4c5c,#134e4a)}
 .why__item--stat b bdi{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
 .why__item--stat>span:not(.why__ic){color:#ccfbf1}
 .why__item--stat .why__ic{background:rgba(255,255,255,.14);color:#fff}
-@media (max-width:900px){.why{grid-template-columns:minmax(0,1fr);gap:28px}.why__pic{max-width:560px;margin-inline:auto;transform:none}.why__pic figcaption{transform:none;inset-inline:12px}}
+@media (max-width:900px){.why__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.why__item{padding:14px}.why__item b{font-size:.9375rem}}
 .pick{max-width:900px;margin:0 auto 26px}
 .pick__q{font-size:1.25rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px;text-align:start}
@@ -716,23 +739,31 @@ html[lang="en"] .story__quote::before{content:"“"}
 <!-- ══ HERO ═════════════════════════════════════════════════ -->
 <header class="hero" id="top">
   <div class="wrap">
+    <div class="hero__badge">
+  <span class="eyebrow">
+      <span class="dot"></span>
+      <span class="ar">معمول للسوق السوري · <b>أكتر من 100 عميل موثوق</b></span>
+      <span class="en">Made for the Syrian market · <b>over 100 trusted customers</b></span>
+    </span>
+    </div>
+    <div class="hero__top">
+      <figure class="hero__art">
+        <img src="./before-daman.webp" alt="صاحب محل غرقان بالدفاتر والفواتير والآلة الحاسبة" width="1152" height="864" fetchpriority="high">
+        <figcaption><span class="ar">قبل ضمان</span><span class="en">Before Daman</span></figcaption>
+      </figure>
+      <div class="hero__text">
     <div class="hero__head">
-      <span class="eyebrow">
-        <span class="dot"></span>
-        <span class="ar">معمول للسوق السوري · <b>أكتر من 100 عميل موثوق</b></span>
-        <span class="en">Made for the Syrian market · <b>over 100 trusted customers</b></span>
-      </span>
 
-      <h1 class="ar">دولار ولا ليرة،<br><em class="ar" data-hero-t1>أمور محلّك ماشية تمام</em></h1>
-      <h1 class="en">Dollars or lira,<br><em class="en" data-hero-t1>your shop runs just fine</em></h1>
+      <h1 class="ar">ضايع بالحسابات الورقية؟<br><em class="ar" data-hero-t1>ضمان بيرتّبلك محلّك</em></h1>
+      <h1 class="en">Lost in paper accounts?<br><em class="en" data-hero-t1>Daman puts your shop in order</em></h1>
 
       <p class="hero__sub ar">
-        برنامج بيع ومحاسبة معمول للسوق السوري: بيع بالدولار والليرة بنفس الفاتورة، ديون الزباين والموردين،
-        وربحك كل يوم.
+        ما عم تعرف وين رايحة مبيعاتك وأرباحك ومصاريفك؟ ضمان بيسجّل كل بيعة وكل مصروف،
+        بالدولار والليرة، وبيقلّك ربحك كل يوم — بلا دفاتر ولا آلة حاسبة.
       </p>
       <p class="hero__sub en">
-        A sales and accounting app made for the Syrian market: dollars and lira on the same bill, client and
-        supplier credit, and your profit every day.
+        Can't tell where your sales, profit and expenses are going? Daman records every sale and
+        every expense, in dollars and lira, and tells you your profit each day — no ledgers, no calculator.
       </p>
     </div>
 
@@ -770,13 +801,11 @@ html[lang="en"] .story__quote::before{content:"“"}
         <span class="ar">اسألنا عالواتساب</span><span class="en">Ask us on WhatsApp</span>
       </a>
     </div>
+      </div>
+    </div>
 
     <div class="why">
       <h2 class="why__title"><span class="ar">ليش ضمان الخيار الأفضل بسوريا؟</span><span class="en">Why Daman is the best choice in Syria</span></h2>
-      <figure class="why__pic">
-        <img src="./before-daman.webp" alt="صاحب محل غرقان بالدفاتر والفواتير والآلة الحاسبة" width="1152" height="864" loading="lazy">
-        <figcaption><span class="ar">قبل ضمان: دفاتر، فواتير طايرة، وحساب ما بيظبط آخر الليل.</span><span class="en">Before Daman: ledgers, flying receipts, and sums that never add up at closing.</span></figcaption>
-      </figure>
       <ul class="why__grid">
         <li class="why__item why__item--stat"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></span><b><bdi dir="ltr">+100</bdi> <span class="ar">عميل موثوق</span><span class="en">trusted customers</span></b><span class="ar">محلات ومطاعم وصالونات بسوريا شغّالة عليه كل يوم.</span><span class="en">Shops, restaurants and salons in Syria run on it every day.</span></li>
         <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-calc"/></svg></span><b class="ar">لا بدك محاسب، ولا دورات صعبة</b><b class="en">No accountant, no hard courses</b><span class="ar">بالعربي وبكلام المحل، ومساعد جوّا البرنامج بيدلّك خطوة بخطوة.</span><span class="en">In Arabic and shop language, with an assistant inside that guides you step by step.</span></li>
@@ -1354,7 +1383,7 @@ function schedule(){}
    panel below. #shop=<key> does the same on arrival, so an ad can link to
    damansoft.com/#shop=barber and land on a page about barber salons. */
 (function(){
-  var HERO={"general": {"t1": ["أمور محلّك ماشية تمام", "your shop runs just fine"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "mobile": {"t1": ["أمور محلّك ماشية تمام", "your shop runs just fine"], "sub": ["موبايلات بالدولار وإكسسوارات بالليرة بنفس الفاتورة، ديون الزباين، وصيانة الأجهزة لحد التسليم — كله بالعربي.", "Phones in dollars and accessories in lira on one bill, client credit, and device repairs through to hand-back — Arabic-first."], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/mobile-sale.webp", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["أمور مطعمك ماشية تمام", "your restaurant runs just fine"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["أمور صالونك ماشية تمام", "your salon runs just fine"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["اختار الحلاق وقت البيع ونسبته بتنحسب لحالها — نسبة عالخدمات ونسبة عالمواد، والسلف بتنخصم من حسابه تلقائياً.", "Pick the barber at the sale and their share works itself out — one rate on services, another on products, with advances taken off their balance."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["أمور ناديك ماشية تمام", "your gym runs just fine"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["أمور معرضك ماشية تمام", "your showroom runs just fine"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
+  var HERO={"general": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "mobile": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["موبايلات بالدولار وإكسسوارات بالليرة بنفس الفاتورة، ديون الزباين، وصيانة الأجهزة لحد التسليم — كله بالعربي.", "Phones in dollars and accessories in lira on one bill, client credit, and device repairs through to hand-back — Arabic-first."], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/mobile-sale.webp", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["ضمان بيرتّبلك مطعمك", "Daman puts your restaurant in order"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["ضمان بيرتّبلك صالونك", "Daman puts your salon in order"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["اختار الحلاق وقت البيع ونسبته بتنحسب لحالها — نسبة عالخدمات ونسبة عالمواد، والسلف بتنخصم من حسابه تلقائياً.", "Pick the barber at the sale and their share works itself out — one rate on services, another on products, with advances taken off their balance."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["ضمان بيرتّبلك ناديك", "Daman puts your gym in order"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["ضمان بيرتّبلك معرضك", "Daman puts your showroom in order"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
   var root=document.getElementById('shop');
   if(!root)return;
   var smooth=function(){return reduceMotion?'auto':'smooth'};
