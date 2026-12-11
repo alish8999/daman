@@ -124,6 +124,44 @@ h3{font-size:1.125rem;font-weight:600}
 .btn--sm{padding:10px 16px;font-size:.875rem}
 
 /* ── Nav ───────────────────────────────────────────────────── */
+/* ── Holiday season (Dec 2026) ───────────────────────────────────────────
+   A strip above the nav for the offer, and light snow in the hero for the mood.
+   Both carry data-season-until and are removed by script after that moment
+   (Damascus/Dubai midnight is close enough: the strip says "end of the year"). */
+.xmas-bar{
+  position:relative;z-index:61;
+  background:linear-gradient(90deg,#a3122a,#d62839 50%,#a3122a);
+  color:#fff;font-size:.9rem;line-height:1.5;
+}
+.xmas-bar__in{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;padding:9px 48px;text-align:center}
+.xmas-bar b{font-weight:700}
+.xmas-bar s{opacity:.7}
+.xmas-bar__days{display:inline-block;background:rgba(255,255,255,.18);border-radius:100px;padding:1px 10px;font-size:.8125rem;font-weight:600}
+.xmas-bar__cta{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.xmas-bar__cta:hover{color:#ffe7a3}
+.xmas-bar__x{
+  position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#fff;
+  font-size:1.2rem;line-height:1;cursor:pointer;opacity:.8;
+}
+.xmas-bar__x:hover{background:rgba(255,255,255,.15);opacity:1}
+.xmas-bar__short{display:none}
+.xmas-snow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.xmas-snow i{
+  position:absolute;top:-12px;display:block;border-radius:50%;
+  background:#8cc0cd;opacity:.7;animation:xmasFall linear infinite;
+}
+@keyframes xmasFall{
+  0%{transform:translate3d(0,-12px,0)}
+  100%{transform:translate3d(var(--drift,20px),640px,0)}
+}
+@media (prefers-reduced-motion:reduce){.xmas-snow{display:none}}
+@media (max-width:560px){
+  .xmas-bar{font-size:.8125rem}
+  .xmas-bar__in{padding-block:8px;padding-inline:12px 40px;gap:4px 10px}
+  .xmas-bar__long{display:none}
+  html[lang="ar"] .xmas-bar__short.ar,html[lang="en"] .xmas-bar__short.en{display:inline}
+}
 .nav{
   position:sticky;top:0;z-index:60;
   background:rgba(251,250,248,.82);
@@ -416,6 +454,27 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
 }
 .price-points svg{color:var(--sand-500);margin-top:6px}
 
+/* ── Holiday offer (Dec 2026): a Santa hat perched on the offline price ─── */
+.price-row .now--xmas{position:relative;display:inline-block}
+.xmas-hat{
+  position:absolute;left:-24px;top:-38px;width:66px;height:auto;
+  transform-origin:70% 85%;transform:rotate(-18deg);
+  animation:xmasHatSway 3.6s ease-in-out infinite;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));pointer-events:none;
+}
+@keyframes xmasHatSway{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-11deg)}}
+.price-card .badge--xmas{background:linear-gradient(90deg,#c8102e,#e0384f);color:#fff;box-shadow:0 6px 16px -6px rgba(200,16,46,.6)}
+.price-card .xmas-ends{color:#f6c1c8;font-size:.8125rem;margin-top:6px}
+.price-card--xmas{position:relative;overflow:hidden}
+.price-card--xmas .price-row{margin-top:40px}
+.price-card--xmas::before{
+  /* a few still snowflakes in the card corner — decoration only */
+  content:"❄  ✦   ❄\A ✦    ❄  ✦";white-space:pre;position:absolute;inset-inline-end:16px;top:12px;
+  color:rgba(255,255,255,.16);font-size:.9rem;line-height:1.9;letter-spacing:.2em;pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce){.xmas-hat{animation:none}}
+@media (max-width:560px){.xmas-hat{width:54px;left:-22px;top:-30px}}
+
 /* ── Contact ───────────────────────────────────────────────── */
 
 /* ── Footer ────────────────────────────────────────────────── */
@@ -673,6 +732,19 @@ html[lang="en"] .story__quote::before{content:"“"}
 </svg>
 
 <!-- ══ NAV ══════════════════════════════════════════════════ -->
+<!-- Holiday offer strip (Dec 2026). Removed by script after data-season-until. -->
+<div class="xmas-bar" id="xmasBar" data-season-until="2027-01-01T00:00:00+04:00" role="region" aria-label="عرض الأعياد">
+  <div class="xmas-bar__in">
+    <span class="ar xmas-bar__long">🎄 <b>عرض الأعياد ورأس السنة:</b> النسخة الأوفلاين بـ <b><bdi dir="ltr">$100</bdi></b> بدل <s><bdi dir="ltr">$150</bdi></s></span>
+    <span class="en xmas-bar__long">🎄 <b>Christmas &amp; New Year offer:</b> the offline version for <b>$100</b> instead of <s>$150</s></span>
+    <span class="ar xmas-bar__short">🎄 <b>عرض الأعياد:</b> الأوفلاين <b><bdi dir="ltr">$100</bdi></b> بدل <s><bdi dir="ltr">$150</bdi></s></span>
+    <span class="en xmas-bar__short">🎄 <b>Holiday offer:</b> offline <b>$100</b> <s>$150</s></span>
+    <span class="xmas-bar__days" data-xmas-days hidden></span>
+    <a class="xmas-bar__cta" href="#pricing"><span class="ar">شوف العرض ←</span><span class="en">See the offer →</span></a>
+  </div>
+  <button type="button" class="xmas-bar__x" aria-label="إخفاء" onclick="hideXmasBar()">×</button>
+</div>
+
 <nav class="nav" id="nav">
   <div class="wrap nav__inner">
     <a href="#top" class="nav__logo" aria-label="Daman">
@@ -738,6 +810,7 @@ html[lang="en"] .story__quote::before{content:"“"}
 
 <!-- ══ HERO ═════════════════════════════════════════════════ -->
 <header class="hero" id="top">
+  <div class="xmas-snow" id="xmasSnow" data-season-until="2027-01-01T00:00:00+04:00" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero__badge">
   <span class="eyebrow">
@@ -809,7 +882,7 @@ html[lang="en"] .story__quote::before{content:"“"}
       <ul class="why__grid">
         <li class="why__item why__item--stat"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></span><b><bdi dir="ltr">+100</bdi> <span class="ar">عميل موثوق</span><span class="en">trusted customers</span></b><span class="ar">محلات ومطاعم وصالونات بسوريا شغّالة عليه كل يوم.</span><span class="en">Shops, restaurants and salons in Syria run on it every day.</span></li>
         <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-calc"/></svg></span><b class="ar">لا بدك محاسب، ولا دورات صعبة</b><b class="en">No accountant, no hard courses</b><span class="ar">بالعربي وبكلام المحل، ومساعد جوّا البرنامج بيدلّك خطوة بخطوة.</span><span class="en">In Arabic and shop language, with an assistant inside that guides you step by step.</span></li>
-        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-monitor"/></svg></span><b class="ar">عندك لابتوب؟ أمورك سهلة</b><b class="en">Got a laptop? You're set</b><span class="ar">نزّلو، وخلال 5 دقايق بتكون مبلّش شغل — التجربة بتبلّش لحالها.</span><span class="en">Download it and start selling within 5 minutes — the trial starts by itself.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-monitor"/></svg></span><b class="ar">عندك لابتوب؟ أمورك سهلة</b><b class="en">Got a laptop? You're set</b><span class="ar">نزّلو، وخلال 5 دقايق بتكون مبلّش شغل — تجربة 15 يوم مجاناً بتبلّش لحالها.</span><span class="en">Download it and start selling within 5 minutes — a free 15-day trial starts by itself.</span></li>
         <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offline"/></svg></span><b class="ar">النت والكهربا ما بيوقفوك</b><b class="en">Power and internet cuts don't stop you</b><span class="ar">شغّال بدون إنترنت، وبياناتك على جهازك مو على سيرفر.</span><span class="en">Works offline, and your data stays on your PC, not a server.</span></li>
       </ul>
     </div>
@@ -975,16 +1048,18 @@ html[lang="en"] .story__quote::before{content:"“"}
 
     <div class="price-grid">
       <!-- Plan 1 — the offline desktop licence -->
-      <div class="price-card price-card--main reveal">
-        <span class="badge"><span class="ar">عرض لفترة محدودة</span><span class="en">Limited-time offer</span></span>
+      <div class="price-card price-card--main price-card--xmas reveal">
+        <span class="badge badge--xmas"><span class="ar">🎄 عرض الأعياد ورأس السنة</span><span class="en">🎄 Christmas &amp; New Year offer</span></span>
 
         <h3 class="ar">أوفلاين — دفعة واحدة</h3>
         <h3 class="en">Offline — one payment</h3>
 
         <div class="price-row">
           <span class="was">$150</span>
-          <span class="now">$125</span>
+          <span class="now now--xmas">$100<svg class="xmas-hat" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><path d="M8 44 C14 26 26 10 44 8 C52 7 57 12 56 20 C55 26 50 26 49 21 C48 16 44 17 40 22 C34 30 32 38 32 44 Z" fill="#d62839"/><path d="M40 22 C34 30 32 38 32 44 L26 44 C28 36 31 28 36 22 Z" fill="#a61c2c" opacity=".55"/><rect x="3" y="40" width="38" height="11" rx="5.5" fill="#fff"/><circle cx="9" cy="45.5" r="3.4" fill="#f1f1f1"/><circle cx="20" cy="45" r="3" fill="#f1f1f1"/><circle cx="31" cy="45.5" r="3.3" fill="#f1f1f1"/><circle cx="51" cy="23" r="6.5" fill="#fff"/><circle cx="49.5" cy="21.5" r="2.4" fill="#f1f1f1"/></svg></span>
         </div>
+        <p class="xmas-ends ar">لحد آخر يوم بالسنة — بعدها بيرجع السعر <bdi dir="ltr">$150</bdi></p>
+        <p class="xmas-ends en">Until the last day of the year — then back to <bdi dir="ltr">$150</bdi></p>
         <p class="once ar">دفعة واحدة · ملكية دائمة · بدون رسوم متكررة</p>
         <p class="once en">One payment · yours for life · no recurring fees</p>
 
@@ -1028,8 +1103,8 @@ html[lang="en"] .story__quote::before{content:"“"}
     </div>
 
     <p class="fine reveal" style="text-align:center;max-width:620px;margin-inline:auto">
-      <span class="ar">جرّب البرنامج مجاناً قبل ما تدفع — التجربة بتبلّش لحالها من أول تشغيل. أسعار الإضافات الاختيارية مكتوبة على بطاقة كل إضافة تحت.</span>
-      <span class="en">Try it free before you pay — the trial starts itself on first run. Optional add-on prices are written on each add-on's own card below.</span>
+      <span class="ar">جرّب البرنامج <b>15 يوم مجاناً</b> قبل ما تدفع — التجربة بتبلّش لحالها من أول تشغيل. أسعار الإضافات الاختيارية مكتوبة على بطاقة كل إضافة تحت.</span>
+      <span class="en">Try it <b>free for 15 days</b> before you pay — the trial starts itself on first run. Optional add-on prices are written on each add-on's own card below.</span>
     </p>
   </div>
 </section>
@@ -1228,6 +1303,44 @@ try{
   var saved=localStorage.getItem('daman-lang');
   if(saved==='ar'||saved==='en') applyLanguage(saved);
 }catch(e){}
+
+/* Holiday season (Dec 2026): count the days left, let the visitor close the strip for this
+   visit, sprinkle the hero snow, and take all of it down by itself once the season is over. */
+function hideXmasBar(){
+  var b=document.getElementById('xmasBar'); if(b) b.remove();
+  try{sessionStorage.setItem('daman-xmas-bar','hidden')}catch(e){}
+}
+(function(){
+  var now=Date.now();
+  document.querySelectorAll('[data-season-until]').forEach(function(el){
+    var end=Date.parse(el.getAttribute('data-season-until'));
+    if(!isNaN(end) && now>=end) el.remove();
+  });
+  var bar=document.getElementById('xmasBar');
+  if(bar){
+    try{ if(sessionStorage.getItem('daman-xmas-bar')==='hidden'){ bar.remove(); bar=null; } }catch(e){}
+  }
+  if(bar){
+    var end=Date.parse(bar.getAttribute('data-season-until'));
+    var days=Math.ceil((end-now)/86400000);
+    var tag=bar.querySelector('[data-xmas-days]');
+    if(tag && days>=1){
+      tag.innerHTML='<span class="ar">'+(days===1?'آخر يوم!':'باقي '+days+' يوم')+'</span><span class="en">'+(days===1?'Last day!':days+' days left')+'</span>';
+      tag.hidden=false;
+    }
+  }
+  var snow=document.getElementById('xmasSnow');
+  if(snow){
+    var n=window.innerWidth<600?14:26, html='';
+    for(var i=0;i<n;i++){
+      var size=(3+Math.random()*4).toFixed(1);
+      html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+size+'px;height:'+size+'px;'
+        +'animation-duration:'+(9+Math.random()*10).toFixed(1)+'s;animation-delay:-'+(Math.random()*18).toFixed(1)+'s;'
+        +'--drift:'+(Math.round(Math.random()*60)-30)+'px"></i>';
+    }
+    snow.innerHTML=html;
+  }
+})();
 
 /* Nav gets its hairline only once the page has scrolled. */
 var nav=document.getElementById('nav');
@@ -1530,5 +1643,6 @@ if('IntersectionObserver' in window){
   }).catch(function(){ /* keep the written figures */ });
 })();
 </script>
+<script src="/stats.js" defer></script>
 </body>
 </html>
