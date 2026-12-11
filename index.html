@@ -474,6 +474,21 @@ html[dir="ltr"] .foot__cta{background:linear-gradient(90deg,#0f4c5c,#134e4a)}
 .story__pts .tagp{display:inline-block;margin-inline-start:4px;padding:0 8px;border-radius:100px;background:#fff;border:1px solid var(--c2);color:var(--c);font-size:.8125rem;font-weight:700;direction:ltr;unicode-bidi:isolate;vertical-align:1px}
 
 /* Hero picker */
+/* "Why Daman" — four reasons right under the buttons */
+.why{max-width:1040px;margin:34px auto 0;text-align:center}
+.why__title{font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:700;margin-bottom:16px}
+.why__grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:start}
+.why__item{display:flex;flex-direction:column;gap:4px;padding:16px 16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.why__item b{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.4}
+.why__item>span:not(.why__ic){font-size:.875rem;color:var(--ink-70);line-height:1.6}
+.why__ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--teal-50);color:var(--teal-700);margin-bottom:6px}
+.why__item--stat{background:var(--teal-700);border-color:var(--teal-700)}
+.why__item--stat b{color:#fff;font-size:1.125rem}
+.why__item--stat b bdi{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.why__item--stat>span:not(.why__ic){color:#ccfbf1}
+.why__item--stat .why__ic{background:rgba(255,255,255,.14);color:#fff}
+@media (max-width:900px){.why__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.why__item{padding:14px}.why__item b{font-size:.9375rem}}
 .pick{max-width:900px;margin:0 auto 26px}
 .pick__q{font-size:1.25rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px;text-align:start}
 .pick__q small{display:inline;font-size:.875rem;font-weight:400;color:var(--ink-45);margin-inline-start:8px}
@@ -749,30 +764,15 @@ html[lang="en"] .story__quote::before{content:"“"}
       </a>
     </div>
 
-    <ul class="hero__trust">
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">يشتغل بدون إنترنت</span><span class="en">Works offline</span>
-          </li>
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">بياناتك على جهازك، مو على سيرفر</span><span class="en">Your data stays on your PC</span>
-          </li>
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">دفعة واحدة، أو اشتراك سنوي</span><span class="en">One payment, or a yearly plan</span>
-          </li>
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">سنة دعم فني مجاني</span><span class="en">A free year of support</span>
-          </li>
-        </ul>
-    <p class="hero__note ar">
-          نزّلو وافتحو — التجربة بتبلّش لحالها من أول تشغيل، بلا ما تتواصل مع حدا.
-        </p>
-        <p class="hero__note en">
-          Download it and open it — the trial starts itself on first run, with nobody to contact.
-        </p>
+    <div class="why">
+      <h2 class="why__title"><span class="ar">ليش ضمان الخيار الأفضل بسوريا؟</span><span class="en">Why Daman is the best choice in Syria</span></h2>
+      <ul class="why__grid">
+        <li class="why__item why__item--stat"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></span><b><bdi dir="ltr">+100</bdi> <span class="ar">عميل موثوق</span><span class="en">trusted customers</span></b><span class="ar">محلات ومطاعم وصالونات بسوريا شغّالة عليه كل يوم.</span><span class="en">Shops, restaurants and salons in Syria run on it every day.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-calc"/></svg></span><b class="ar">لا بدك محاسب، ولا دورات صعبة</b><b class="en">No accountant, no hard courses</b><span class="ar">بالعربي وبكلام المحل، ومساعد جوّا البرنامج بيدلّك خطوة بخطوة.</span><span class="en">In Arabic and shop language, with an assistant inside that guides you step by step.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-monitor"/></svg></span><b class="ar">عندك لابتوب؟ أمورك سهلة</b><b class="en">Got a laptop? You're set</b><span class="ar">نزّلو، وخلال 5 دقايق بتكون مبلّش شغل — التجربة بتبلّش لحالها.</span><span class="en">Download it and start selling within 5 minutes — the trial starts by itself.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offline"/></svg></span><b class="ar">النت والكهربا ما بيوقفوك</b><b class="en">Power and internet cuts don't stop you</b><span class="ar">شغّال بدون إنترنت، وبياناتك على جهازك مو على سيرفر.</span><span class="en">Works offline, and your data stays on your PC, not a server.</span></li>
+      </ul>
+    </div>
 
   </div>
 </header>
