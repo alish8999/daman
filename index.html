@@ -20,21 +20,21 @@
    warm sand gold, on a warm off-white (not a cold grey).
    ────────────────────────────────────────────────────────────── */
 :root{
-  --teal-900:#06313f;
-  --teal-800:#0a475c;
-  --teal-700:#0e5a72;
-  --teal-600:#157b97;
-  --teal-100:#dbeef4;
-  --teal-50:#f0f8fb;
+  --teal-900:#0b3a46;
+  --teal-800:#134e4a;
+  --teal-700:#0f4c5c;
+  --teal-600:#1a6b7e;
+  --teal-100:#d3e9ee;
+  --teal-50:#eaf3f5;
   --sand-600:#b89355;
   --sand-500:#d3b882;
   --sand-100:#f7efdf;
-  --ink:#0b1a20;
-  --ink-70:#3d5159;
-  --ink-45:#6f838a;
-  --line:#e4e9ea;
-  --line-soft:#eff2f2;
-  --bg:#fbfaf8;
+  --ink:#0f172a;
+  --ink-70:#475569;
+  --ink-45:#64748b;
+  --line:#e2e8f0;
+  --line-soft:#f1f5f9;
+  --bg:#f8fafc;
   --surface:#ffffff;
 
   --radius-sm:10px;
@@ -113,8 +113,10 @@ h3{font-size:1.125rem;font-weight:600}
              color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease);
 }
 .btn:active{transform:translateY(1px)}
-.btn--primary{background:var(--teal-700);color:#fff;box-shadow:0 6px 18px -6px rgba(14,90,114,.5)}
-.btn--primary:hover{background:var(--teal-800);box-shadow:0 10px 24px -8px rgba(14,90,114,.55)}
+.btn--primary{background:var(--teal-700);color:#fff;box-shadow:0 8px 22px -8px rgba(15,76,92,.55)}
+.btn--primary:hover{background:var(--teal-800);box-shadow:0 12px 26px -8px rgba(15,76,92,.6)}
+.btn--wa{background:#25d366;color:#0f172a;box-shadow:0 8px 22px -8px rgba(37,211,102,.55)}
+.btn--wa:hover{background:#1ebe5d}
 .btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .btn--ghost:hover{border-color:var(--teal-600);color:var(--teal-700)}
 .btn--onDark{background:#fff;color:var(--teal-900)}
@@ -173,8 +175,6 @@ h3{font-size:1.125rem;font-weight:600}
   margin-top:4px;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px;
   font-size:.8125rem;color:var(--teal-700);font-weight:500;
 }
-.hero__note--win{margin-top:8px}
-.hero__note--win a{color:var(--teal-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .dl__caret{transition:transform .2s var(--ease)}
 .dl__title{margin:4px 13px 6px;font-size:.8125rem;font-weight:600;color:var(--ink-45)}
 .dl--hero .dl__menu{inset-inline-end:auto;inset-inline-start:0}
@@ -200,7 +200,7 @@ h3{font-size:1.125rem;font-weight:600}
 .menu__panel a:hover{background:var(--teal-50);color:var(--teal-800)}
 
 /* ── Hero ──────────────────────────────────────────────────── */
-.hero{position:relative;overflow:hidden;padding-block:72px 96px}
+.hero{position:relative;overflow:hidden;padding-block:56px 8px;background:linear-gradient(180deg,#eaf3f5 0%,#f4f8f9 70%,var(--bg) 100%)}
 .hero::before{
   /* soft brand glow behind the headline, no hard edges */
   content:'';position:absolute;z-index:0;
@@ -209,30 +209,24 @@ h3{font-size:1.125rem;font-weight:600}
   background:radial-gradient(circle,rgba(21,123,151,.12) 0%,rgba(21,123,151,0) 68%);
   pointer-events:none;
 }
-.hero::after{
-  content:'';position:absolute;z-index:0;
-  inset-inline-end:-14%;bottom:-24%;
-  width:620px;height:620px;border-radius:50%;
-  background:radial-gradient(circle,rgba(211,184,130,.20) 0%,rgba(211,184,130,0) 68%);
-  pointer-events:none;
-}
+
 .hero .wrap{position:relative;z-index:1}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:64px;align-items:center}
+.hero__head{text-align:center;max-width:780px;margin-inline:auto}
 .hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:700;letter-spacing:-.025em}
 .hero h1 em{font-style:normal;color:var(--teal-700)}
-.hero__sub{color:var(--ink-70);font-size:1.0625rem;margin-top:18px;max-width:34em}
-.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero__note{font-size:.875rem;color:var(--ink-45);margin-top:16px;max-width:38em}
+.hero__sub{color:var(--ink-70);font-size:1.125rem;margin:18px auto 0;max-width:38em}
+.hero__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.hero__cta .btn{padding-block:15px;font-size:1rem}
+.hero__note{font-size:.875rem;color:var(--ink-45);margin:14px auto 0;max-width:40em;text-align:center}
 
 .hero__trust{
-  display:flex;flex-wrap:wrap;gap:8px 22px;
-  margin-top:34px;padding-top:26px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;width:fit-content;max-width:100%;
+  margin:22px auto 0;padding:10px 20px;border-radius:var(--radius);
+  background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:var(--shadow-sm);
 }
-.hero__trust li{
-  display:flex;align-items:center;gap:7px;
-  font-size:.875rem;font-weight:500;color:var(--ink-70);
-}
-.hero__trust svg{color:var(--teal-600)}
+.hero__trust li{display:flex;align-items:center;gap:7px;font-size:.875rem;font-weight:600;color:var(--ink-70)}
+.hero__trust svg{color:#16a34a}
+
 
 /* App-window frame around the screenshot */
 .shot{
@@ -266,26 +260,6 @@ h3{font-size:1.125rem;font-weight:600}
 /* ── Fact strip ────────────────────────────────────────────── */
 
 /* ── Feature cards ─────────────────────────────────────────── */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{
-  position:relative;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:30px 28px 32px;
-  box-shadow:var(--shadow-sm);
-  transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease);
-}
-.card:hover{transform:translateY(-3px);border-color:var(--teal-100);box-shadow:var(--shadow)}
-.card__icon{
-  display:grid;place-items:center;
-  width:46px;height:46px;border-radius:13px;
-  background:var(--teal-50);color:var(--teal-700);
-  border:1px solid var(--teal-100);
-  margin-bottom:20px;
-}
-.card h3{margin-bottom:8px}
-.card p{color:var(--ink-70);font-size:.9375rem}
 
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero .shot img{cursor:zoom-in}
@@ -428,7 +402,8 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
   color:rgba(255,255,255,.5);font-size:.8125rem;
   margin-top:34px;line-height:1.8;
 }
-.price-card .btn{margin-top:26px}
+.price-card .btn{margin-top:26px;width:100%;justify-content:center}
+.pill-dark{display:inline-block;margin-bottom:14px;padding:5px 14px;border-radius:100px;font-size:.8125rem;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(211,184,130,.4);color:var(--sand-500)}
 
 .price-points{
   display:grid;gap:4px;
@@ -442,34 +417,39 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
 .price-points svg{color:var(--sand-500);margin-top:6px}
 
 /* ── Contact ───────────────────────────────────────────────── */
-.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:680px;margin-inline:auto}
-.num{
-  display:flex;align-items:center;gap:14px;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:20px 22px;
-  transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
-}
-.num:hover{border-color:var(--teal-600);transform:translateY(-2px);box-shadow:var(--shadow)}
-.num__ic{
-  display:grid;place-items:center;flex:none;
-  width:42px;height:42px;border-radius:50%;
-  background:var(--teal-50);color:var(--teal-700);
-}
-.num b{display:block;font-size:1.0625rem;font-weight:600;direction:ltr;letter-spacing:.01em}
-.num span{display:block;font-size:.8125rem;color:var(--ink-45)}
 
 /* ── Footer ────────────────────────────────────────────────── */
-.foot{border-top:1px solid var(--line);background:var(--surface);padding-block:52px 40px}
+.foot{background:#0b1220;color:#cbd5e1;padding-block:64px 36px}
+.foot__cta{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;
+  padding:clamp(24px,4vw,40px);margin-bottom:48px;border-radius:var(--radius-lg);
+  background:linear-gradient(-90deg,#0f4c5c,#134e4a);border:1px solid rgba(45,212,191,.25);
+}
+html[dir="ltr"] .foot__cta{background:linear-gradient(90deg,#0f4c5c,#134e4a)}
+.foot__cta-text{max-width:34em}
+.foot__cta h2{color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35}
+.foot__cta p{color:#ccfbf1;opacity:.85;margin-top:8px}
+.foot__nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:0 1 480px}
+.foot__wa{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-radius:var(--radius);
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .18s var(--ease);
+}
+.foot__wa:hover{background:rgba(255,255,255,.18)}
+.foot__wa small{display:block;font-size:.75rem;font-weight:600;color:#99f6e4}
+.foot__wa b{display:block;font-size:1.0625rem;font-weight:700;letter-spacing:.01em}
+.foot__wa--main{background:#25d366;border-color:#25d366;color:#0f172a}
+.foot__wa--main:hover{background:#1ebe5d}
+.foot__wa--main small{color:#0f172a;opacity:.75}
 .foot__top{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
-.foot__brand img{height:26px}
-.foot__brand p{font-size:.875rem;color:var(--ink-45);margin-top:12px;max-width:26em}
+.foot__brand img{height:44px;width:auto;margin-inline-start:-6px}
+.foot__brand p{font-size:.875rem;color:#94a3b8;margin-top:12px;max-width:26em}
 .foot__links{display:flex;flex-wrap:wrap;gap:10px 28px}
-.foot__links a{font-size:.9375rem;color:var(--ink-70);transition:color .18s}
-.foot__links a:hover{color:var(--teal-700)}
+.foot__links a{font-size:.9375rem;color:#cbd5e1;transition:color .18s}
+.foot__links a:hover{color:#fff}
 .foot__bar{
-  margin-top:36px;padding-top:22px;border-top:1px solid var(--line-soft);
+  margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);
   display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;
-  font-size:.8125rem;color:var(--ink-45);
+  font-size:.8125rem;color:#94a3b8;
 }
 
 /* ── Scroll reveal ─────────────────────────────────────────── */
@@ -489,13 +469,60 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
 .tile--gym,.shopx__tab--gym,.shopx__panel--gym{--c:#d9610f;--c2:#ffb37a;--soft:#fdf0e6}
 .tile--ceramic,.shopx__tab--ceramic,.shopx__panel--ceramic{--c:#8c6239;--c2:#e2c29a;--soft:#f5eee6}
 .tile--general,.shopx__tab--general,.shopx__panel--general{--c:#2b8a3e;--c2:#8ce99a;--soft:#ecf7ef}
+.tile--mobile,.shopx__panel--mobile{--c:#3b5bdb;--c2:#91a7ff;--soft:#edf2ff}
+.addon .tagp--free{background:#dcfce7;color:#166534;border-color:#bbf7d0;margin-inline-start:6px;direction:inherit}
+.story__pts .tagp{display:inline-block;margin-inline-start:4px;padding:0 8px;border-radius:100px;background:#fff;border:1px solid var(--c2);color:var(--c);font-size:.8125rem;font-weight:700;direction:ltr;unicode-bidi:isolate;vertical-align:1px}
 
 /* Hero picker */
-.pick{margin-top:26px}
-.pick__q{font-size:1.25rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px}
-.pick__q small{display:block;font-size:.875rem;font-weight:400;color:var(--ink-45);margin-top:2px}
-.pick__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px}
-.pick__grid .tile:last-child:nth-child(odd){grid-column:1/-1}
+/* Hero top: the problem in words, the 'before' drawing cut out beside it.
+   Desktop: two columns. Phones: the drawing floats beside the headline. */
+.hero__badge{max-width:1100px;margin:0 auto 14px}
+.hero__top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;max-width:1100px;margin-inline:auto}
+.hero__text{grid-column:1;grid-row:1}
+.hero__top .hero__head{text-align:start;max-width:none}
+.hero__top .hero__sub{margin-inline:0}
+.hero__top .hero__cta{justify-content:flex-start}
+.hero__art{grid-column:2;grid-row:1;position:relative;margin:0;aspect-ratio:1/1}
+.hero__art::before{
+  content:'';position:absolute;inset:6% -4% -4% 6%;z-index:0;
+  border-radius:58% 42% 47% 53% / 46% 55% 45% 54%;background:linear-gradient(135deg,var(--teal-100),#f7efdf);
+}
+.hero__art img{
+  position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 38%;
+  border-radius:44% 56% 52% 48% / 55% 44% 56% 45%;border:6px solid #fff;box-shadow:var(--shadow-lg);
+}
+.hero__art figcaption{
+  position:absolute;z-index:2;inset-inline-start:4%;bottom:10%;transform:rotate(-4deg);
+  padding:5px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+  font-size:.8125rem;font-weight:700;color:#b42318;
+}
+@media (max-width:900px){
+  .hero__top{display:block}
+  .hero__art{float:inline-end;width:40%;margin:4px 0 6px;margin-inline-start:12px;shape-outside:circle(50%)}
+  .hero__art figcaption{font-size:.6875rem;padding:3px 9px;bottom:4%}
+  .hero__top .hero__cta{clear:both}
+  .hero__top h1{font-size:clamp(1.55rem,6.6vw,2.2rem);line-height:1.3}
+  .hero__top .hero__sub{font-size:1rem}
+}
+/* "Why Daman" — four reasons right under the buttons */
+.why{max-width:1100px;margin:38px auto 24px}
+.why__title{text-align:center;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:700;margin-bottom:16px}
+.why__grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:start}
+.why__item{display:flex;flex-direction:column;gap:4px;padding:16px 16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.why__item b{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.4}
+.why__item>span:not(.why__ic){font-size:.875rem;color:var(--ink-70);line-height:1.6}
+.why__ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--teal-50);color:var(--teal-700);margin-bottom:6px}
+.why__item--stat{background:var(--teal-700);border-color:var(--teal-700)}
+.why__item--stat b{color:#fff;font-size:1.125rem}
+.why__item--stat b bdi{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.why__item--stat>span:not(.why__ic){color:#ccfbf1}
+.why__item--stat .why__ic{background:rgba(255,255,255,.14);color:#fff}
+@media (max-width:900px){.why__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.why__item{padding:14px}.why__item b{font-size:.9375rem}}
+.pick{max-width:900px;margin:0 auto 26px}
+.pick__q{font-size:1.25rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px;text-align:start}
+.pick__q small{display:inline;font-size:.875rem;font-weight:400;color:var(--ink-45);margin-inline-start:8px}
+.pick__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{
   position:relative;display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:14px;
   color:var(--ink);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
@@ -513,17 +540,7 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
 .hero__see.is-on{display:inline-flex}
 
 /* Section */
-.shopx{background:var(--surface);border-block:1px solid var(--line)}
-.shopx .section-head{margin-bottom:26px}
-.shopx__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:30px}
-.shopx__tab{
-  display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;
-  color:var(--ink-70);background:var(--surface);border:1.5px solid var(--line);border-radius:100px;padding:9px 16px;
-  transition:background .18s var(--ease),color .18s var(--ease);
-}
-.shopx__tab svg{color:var(--c)}
-.shopx__tab:hover{border-color:var(--c)}
-.shopx__tab[aria-selected="true"]{background:var(--soft);border-color:var(--c);color:var(--ink)}
+.section.shopx{padding-top:28px;border-bottom:1px solid var(--line)}
 .shopx__panel{display:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;align-items:start}
 .shopx__panel[data-active]{display:grid;animation:fade .45s var(--ease)}
 .story{
@@ -580,14 +597,11 @@ html[lang="en"] .story__quote::before{content:"“"}
   .story__cta .btn{flex:1 1 100%}
   .shopx__thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
   .shopx__thumbs button{flex:0 0 104px}
-  .shopx__tab{font-size:.875rem;padding:8px 13px}
 }
 
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width:1000px){
-  .hero__grid{grid-template-columns:1fr;gap:48px}
-  .hero__grid>.shot{display:none} /* the shop section right below shows the same screen */
-  .cards,.addons{grid-template-columns:repeat(2,1fr)}
+  .addons{grid-template-columns:repeat(2,1fr)}
   .price-grid{max-width:620px;grid-template-columns:1fr}
   .nav__links{display:none}
   .menu{display:block}
@@ -595,8 +609,14 @@ html[lang="en"] .story__quote::before{content:"“"}
 @media (max-width:760px){
   .section{padding-block:72px}
   .wrap{padding-inline:18px}
-  .hero{padding-block:48px 72px}
-  .cards,.addons,.contact-grid,.price-grid{grid-template-columns:1fr}
+  .hero{padding-block:40px 4px}
+  .pick__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick__grid .tile:last-child:nth-child(odd){grid-column:1/-1}
+  .pick__q small{display:block;margin:2px 0 0}
+  .hero__cta .btn,.hero__cta .dl{flex:1 1 100%}
+  .hero__cta .dl summary{width:100%;justify-content:center}
+  .addons,.price-grid{grid-template-columns:1fr}
+  .foot__nums{grid-template-columns:1fr;flex-basis:100%}
   .all__body{columns:1;padding:20px}
   .dl > summary .dlv{display:none}
   .price-card{padding:30px 22px}
@@ -661,7 +681,6 @@ html[lang="en"] .story__quote::before{content:"“"}
 
     <div class="nav__links">
       <a href="#shop"><span class="ar">لمحلك</span><span class="en">Your shop</span></a>
-      <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
       <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
       <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
       <a href="./tutorials/index.html"><span class="ar">شروحات</span><span class="en">Guides</span></a>
@@ -707,7 +726,6 @@ html[lang="en"] .story__quote::before{content:"“"}
         </summary>
         <div class="menu__panel">
           <a href="#shop"><span class="ar">شو نوع محلك؟</span><span class="en">Your type of shop</span></a>
-          <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
           <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
           <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
           <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
@@ -721,39 +739,37 @@ html[lang="en"] .story__quote::before{content:"“"}
 <!-- ══ HERO ═════════════════════════════════════════════════ -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="hero__grid">
-      <div>
-        <span class="eyebrow">
-          <span class="dot"></span>
-          <span class="ar">برنامج سطح مكتب — إصدار <span class="dl-version">2.0.9</span></span>
-          <span class="en">Desktop app — version <span class="dl-version">2.0.9</span></span>
-        </span>
+    <div class="hero__badge">
+  <span class="eyebrow">
+      <span class="dot"></span>
+      <span class="ar">معمول للسوق السوري · <b>أكتر من 100 عميل موثوق</b></span>
+      <span class="en">Made for the Syrian market · <b>over 100 trusted customers</b></span>
+    </span>
+    </div>
+    <div class="hero__top">
+      <figure class="hero__art">
+        <img src="./before-daman.webp" alt="صاحب محل غرقان بالدفاتر والفواتير والآلة الحاسبة" width="1152" height="864" fetchpriority="high">
+        <figcaption><span class="ar">قبل ضمان</span><span class="en">Before Daman</span></figcaption>
+      </figure>
+      <div class="hero__text">
+    <div class="hero__head">
 
-        <h1 class="ar"><span class="ar" data-hero-t1>محلّك كله</span><br><em>بجهاز واحد</em></h1>
-        <h1 class="en"><span class="en" data-hero-t1>Your whole shop</span><br><em>on one machine</em></h1>
+      <h1 class="ar">ضايع بالحسابات الورقية؟<br><em class="ar" data-hero-t1>ضمان بيرتّبلك محلّك</em></h1>
+      <h1 class="en">Lost in paper accounts?<br><em class="en" data-hero-t1>Daman puts your shop in order</em></h1>
 
-        <p class="hero__sub ar">
-          ضمان برنامج نقطة بيع ومحاسبة لسطح المكتب. بيع، شراء، مخزون، ديون عملاء وموردين،
-          ورديات وتقارير أرباح — كله بالعربي، وكله شغّال بدون إنترنت على كمبيوتر المحل.
-        </p>
-        <p class="hero__sub en">
-          Daman is a desktop POS and accounting app. Sales, purchases, inventory, client and
-          supplier credit, shifts and profit reports — Arabic-first, and fully working offline
-          on the shop's own PC.
-        </p>
+      <p class="hero__sub ar">
+        ما عم تعرف وين رايحة مبيعاتك وأرباحك ومصاريفك؟ ضمان بيسجّل كل بيعة وكل مصروف،
+        بالدولار والليرة، وبيقلّك ربحك كل يوم — بلا دفاتر ولا آلة حاسبة.
+      </p>
+      <p class="hero__sub en">
+        Can't tell where your sales, profit and expenses are going? Daman records every sale and
+        every expense, in dollars and lira, and tells you your profit each day — no ledgers, no calculator.
+      </p>
+    </div>
 
-        <div class="pick" id="heroPick">
-          <p class="pick__q"><span class="ar">شو نوع محلك؟</span><span class="en">What kind of shop do you run?</span> <small class="ar">اختار، ومنفرجيك ضمان شغّال عندك</small><small class="en">pick one and see Daman at work in it</small></p>
-          <div class="pick__grid">
-            <a class="tile tile--general" href="#shop=general" data-shop-link="general" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-store"/></svg></span><span class="tile__txt"><strong class="ar">محل وسوبر ماركت</strong><strong class="en">Shop &amp; supermarket</strong><small class="ar">باركود وديون</small><small class="en">Barcode &amp; credit</small></span></a>
-            <a class="tile tile--restaurant" href="#shop=restaurant" data-shop-link="restaurant" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-table"/></svg></span><span class="tile__txt"><strong class="ar">مطعم ووجبات سريعة</strong><strong class="en">Restaurant &amp; fast food</strong><small class="ar">طاولات وبيع سريع</small><small class="en">Tables &amp; quick orders</small></span></a>
-            <a class="tile tile--barber" href="#shop=barber" data-shop-link="barber" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scissors"/></svg></span><span class="tile__txt"><strong class="ar">صالون حلاقة</strong><strong class="en">Barber salon</strong><small class="ar">نسبة كل حلاق لحالها</small><small class="en">Each barber&#x27;s share</small></span><em class="tile__new ar">جديد</em><em class="tile__new en">New</em></a>
-            <a class="tile tile--gym" href="#shop=gym" data-shop-link="gym" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dumbbell"/></svg></span><span class="tile__txt"><strong class="ar">نادي رياضي</strong><strong class="en">Gym</strong><small class="ar">اشتراكات ودخول</small><small class="en">Memberships &amp; check-in</small></span></a>
-            <a class="tile tile--ceramic" href="#shop=ceramic" data-shop-link="ceramic" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tiles"/></svg></span><span class="tile__txt"><strong class="ar">سيراميك وبلاط</strong><strong class="en">Tiles &amp; ceramics</strong><small class="ar">بالمتر والكرتونة</small><small class="en">By the m² and the box</small></span></a>
-          </div>
-        </div>
-        <div class="hero__cta">
-          <details class="dl dl--hero" id="heroDl">
+
+    <div class="hero__cta">
+      <details class="dl dl--hero" id="heroDl">
             <summary class="btn btn--primary">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg>
               <span class="ar" data-hero-cta>جرّبه مجاناً</span><span class="en" data-hero-cta>Try it free</span>
@@ -780,69 +796,43 @@ html[lang="en"] .story__quote::before{content:"“"}
               </a>
             </div>
           </details>
-          <a href="#shop" class="btn btn--ghost hero__see">
-            <span class="ar">شوف كيف بيشتغل عندك ↓</span><span class="en">See it at work in yours ↓</span>
-          </a>
-        </div>
-
-        <p class="hero__note ar">
-          نزّلو وافتحو — التجربة بتبلّش لحالها من أول تشغيل، بلا ما تتواصل مع حدا.
-        </p>
-        <p class="hero__note en">
-          Download it and open it — the trial starts itself on first run, with nobody to contact.
-        </p>
-        <ul class="hero__trust">
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">دفعة واحدة، أو اشتراك سنوي</span><span class="en">One payment, or a yearly plan</span>
-          </li>
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">يشتغل بدون إنترنت</span><span class="en">Works offline</span>
-          </li>
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
-            <span class="ar">سنة دعم فني</span><span class="en">One year of support</span>
-          </li>
-        </ul>
-        <p class="hero__note hero__note--win ar">
-          إذا طلعتلك شاشة ويندوز الزرقا «تمكّن Windows من حماية جهاز الكمبيوتر»، اضغط «مزيد من المعلومات» وبعدين «تشغيل على أي حال» — البرنامج آمن.
-          <a href="./tutorials/install-windows.html">ليش بتطلع؟</a>
-        </p>
-        <p class="hero__note hero__note--win en">
-          If Windows shows a blue "Windows protected your PC" screen, click "More info" then "Run anyway" — the app is safe.
-          <a href="./tutorials/install-windows.html?lang=en">Why does it appear?</a>
-        </p>
-
-      </div>
-
-      <div class="shot">
-        <div class="shot__bar"><i></i><i></i><i></i><span>Daman</span></div>
-        <picture>
-          <source srcset="./dashboard.webp" type="image/webp">
-          <img src="./dashboard.png" alt="لوحة تحكم ضمان" width="1600" height="787" fetchpriority="high">
-        </picture>
+      <a class="btn btn--wa" id="heroWa" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span class="ar">اسألنا عالواتساب</span><span class="en">Ask us on WhatsApp</span>
+      </a>
+    </div>
       </div>
     </div>
+
+    <div class="why">
+      <h2 class="why__title"><span class="ar">ليش ضمان الخيار الأفضل بسوريا؟</span><span class="en">Why Daman is the best choice in Syria</span></h2>
+      <ul class="why__grid">
+        <li class="why__item why__item--stat"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></span><b><bdi dir="ltr">+100</bdi> <span class="ar">عميل موثوق</span><span class="en">trusted customers</span></b><span class="ar">محلات ومطاعم وصالونات بسوريا شغّالة عليه كل يوم.</span><span class="en">Shops, restaurants and salons in Syria run on it every day.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-calc"/></svg></span><b class="ar">لا بدك محاسب، ولا دورات صعبة</b><b class="en">No accountant, no hard courses</b><span class="ar">بالعربي وبكلام المحل، ومساعد جوّا البرنامج بيدلّك خطوة بخطوة.</span><span class="en">In Arabic and shop language, with an assistant inside that guides you step by step.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-monitor"/></svg></span><b class="ar">عندك لابتوب؟ أمورك سهلة</b><b class="en">Got a laptop? You're set</b><span class="ar">نزّلو، وخلال 5 دقايق بتكون مبلّش شغل — التجربة بتبلّش لحالها.</span><span class="en">Download it and start selling within 5 minutes — the trial starts by itself.</span></li>
+        <li class="why__item"><span class="why__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offline"/></svg></span><b class="ar">النت والكهربا ما بيوقفوك</b><b class="en">Power and internet cuts don't stop you</b><span class="ar">شغّال بدون إنترنت، وبياناتك على جهازك مو على سيرفر.</span><span class="en">Works offline, and your data stays on your PC, not a server.</span></li>
+      </ul>
+    </div>
+
   </div>
 </header>
 
 <!-- ══ YOUR SHOP ════════════════════════════════════════════
-     The hero asks "what kind of shop do you run?"; this section shows the
-     chosen type: its own colour, an owner's line, a readable close-up and the
-     full screens. #shop=<key> (for ads) opens a type and tailors the hero. -->
+     Straight under the hero: "what kind of shop do you run?" tiles, and right
+     under them the picked type's story, close-up and screens (the general shop
+     until someone picks). #shop=<key> (for ads) opens a type and tailors the hero. -->
 <section class="section section--tight shopx" id="shop">
   <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">شوفه شغّال بمحل متل محلك</h2>
-      <h2 class="en">See it at work in a shop like yours</h2>
-    </div>
-    <div class="shopx__tabs" role="tablist">
-      <button class="shopx__tab shopx__tab--general" role="tab" data-shop="general" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-store"/></svg><span class="ar">محل وسوبر ماركت</span><span class="en">Shop &amp; supermarket</span></button>
-      <button class="shopx__tab shopx__tab--restaurant" role="tab" data-shop="restaurant" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-table"/></svg><span class="ar">مطعم ووجبات سريعة</span><span class="en">Restaurant &amp; fast food</span></button>
-      <button class="shopx__tab shopx__tab--barber" role="tab" data-shop="barber" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scissors"/></svg><span class="ar">صالون حلاقة</span><span class="en">Barber salon</span></button>
-      <button class="shopx__tab shopx__tab--gym" role="tab" data-shop="gym" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dumbbell"/></svg><span class="ar">نادي رياضي</span><span class="en">Gym</span></button>
-      <button class="shopx__tab shopx__tab--ceramic" role="tab" data-shop="ceramic" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tiles"/></svg><span class="ar">سيراميك وبلاط</span><span class="en">Tiles &amp; ceramics</span></button>
+    <div class="pick" id="heroPick">
+      <p class="pick__q"><span class="ar">شو نوع محلك؟</span><span class="en">What kind of shop do you run?</span> <small class="ar">اختار، ومنفرجيك ضمان شغّال عندك</small><small class="en">pick one and see Daman at work in it</small></p>
+      <div class="pick__grid">
+            <a class="tile tile--general" href="#shop=general" data-shop-link="general" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-store"/></svg></span><span class="tile__txt"><strong class="ar">محل وسوبر ماركت</strong><strong class="en">Shop &amp; supermarket</strong><small class="ar">باركود وديون</small><small class="en">Barcode &amp; credit</small></span></a>
+            <a class="tile tile--mobile" href="#shop=mobile" data-shop-link="mobile" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone-app"/></svg></span><span class="tile__txt"><strong class="ar">موبايلات وإلكترونيات</strong><strong class="en">Phones &amp; electronics</strong><small class="ar">بيع وصيانة أجهزة</small><small class="en">Sales &amp; device repair</small></span></a>
+            <a class="tile tile--restaurant" href="#shop=restaurant" data-shop-link="restaurant" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-table"/></svg></span><span class="tile__txt"><strong class="ar">مطعم ووجبات سريعة</strong><strong class="en">Restaurant &amp; fast food</strong><small class="ar">طاولات وبيع سريع</small><small class="en">Tables &amp; quick orders</small></span></a>
+            <a class="tile tile--barber" href="#shop=barber" data-shop-link="barber" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scissors"/></svg></span><span class="tile__txt"><strong class="ar">صالون حلاقة</strong><strong class="en">Barber salon</strong><small class="ar">نسبة كل حلاق لحالها</small><small class="en">Each barber&#x27;s share</small></span><em class="tile__new ar">جديد</em><em class="tile__new en">New</em></a>
+            <a class="tile tile--gym" href="#shop=gym" data-shop-link="gym" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dumbbell"/></svg></span><span class="tile__txt"><strong class="ar">نادي رياضي</strong><strong class="en">Gym</strong><small class="ar">اشتراكات ودخول</small><small class="en">Memberships &amp; check-in</small></span></a>
+            <a class="tile tile--ceramic" href="#shop=ceramic" data-shop-link="ceramic" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tiles"/></svg></span><span class="tile__txt"><strong class="ar">سيراميك وبلاط</strong><strong class="en">Tiles &amp; ceramics</strong><small class="ar">بالمتر والكرتونة</small><small class="en">By the m² and the box</small></span></a>
+          </div>
     </div>
     <div class="shopx__panel shopx__panel--general" data-shop-panel="general">
       <div class="story">
@@ -856,17 +846,35 @@ html[lang="en"] .story__quote::before{content:"“"}
         </div>
       </div>
       <div class="focus">
-        <div class="focus__card"><img src="./shops/focus-general.webp" alt="ديون العملاء" loading="lazy"></div>
-        <p class="focus__callout"><span class="ar" data-cap>ديون الزباين: 29,800 ل.س</span><span class="en" data-cap>Client debts: SYP 29,800</span></p>
+        <div class="focus__card"><img src="./shops/shop-newsale.webp" alt="إنشاء عملية بيع" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>فاتورة بالليرة: 3,680 ل.س</span><span class="en" data-cap>Invoice in lira: SYP 3,680</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-general.webp" data-cap-ar="ديون الزباين: 29,800 ل.س" data-cap-en="Client debts: SYP 29,800" aria-pressed="true"><img src="./shops/focus-general.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/shop-sale.webp" data-cap-ar="البيع السريع" data-cap-en="Quick sale" aria-pressed="false"><img src="./shops/shop-sale.webp" alt="البيع السريع" loading="lazy"><span class="ar">البيع السريع</span><span class="en">Quick sale</span></button><button type="button" data-src="./shops/shop-newsale.webp" data-cap-ar="فاتورة بالليرة: 3,680 ل.س" data-cap-en="Invoice in lira: SYP 3,680" aria-pressed="false"><img src="./shops/shop-newsale.webp" alt="إنشاء عملية بيع" loading="lazy"><span class="ar">إنشاء عملية بيع</span><span class="en">New sale</span></button><button type="button" data-src="./shops/shop-clients.webp" data-cap-ar="العملاء والذمم" data-cap-en="Clients &amp; debts" aria-pressed="false"><img src="./shops/shop-clients.webp" alt="العملاء والذمم" loading="lazy"><span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span></button><button type="button" data-src="./shops/shop-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/shop-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./shops/shop-products.webp" data-cap-ar="المواد والمخزون" data-cap-en="Products &amp; stock" aria-pressed="false"><img src="./shops/shop-products.webp" alt="المواد والمخزون" loading="lazy"><span class="ar">المواد والمخزون</span><span class="en">Products &amp; stock</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/shop-newsale.webp" data-cap-ar="فاتورة بالليرة: 3,680 ل.س" data-cap-en="Invoice in lira: SYP 3,680" aria-pressed="true"><img src="./shops/shop-newsale.webp" alt="إنشاء عملية بيع" loading="lazy"><span class="ar">إنشاء عملية بيع</span><span class="en">New sale</span></button><button type="button" data-src="./shops/shop-sale.webp" data-cap-ar="البيع السريع" data-cap-en="Quick sale" aria-pressed="false"><img src="./shops/shop-sale.webp" alt="البيع السريع" loading="lazy"><span class="ar">البيع السريع</span><span class="en">Quick sale</span></button><button type="button" data-src="./shops/shop-clients.webp" data-cap-ar="العملاء والذمم" data-cap-en="Clients &amp; debts" aria-pressed="false"><img src="./shops/shop-clients.webp" alt="العملاء والذمم" loading="lazy"><span class="ar">العملاء والذمم</span><span class="en">Clients &amp; debts</span></button><button type="button" data-src="./shops/shop-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/shop-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./shops/shop-products.webp" data-cap-ar="المواد والمخزون" data-cap-en="Products &amp; stock" aria-pressed="false"><img src="./shops/shop-products.webp" alt="المواد والمخزون" loading="lazy"><span class="ar">المواد والمخزون</span><span class="en">Products &amp; stock</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+      </div>
+    </div>
+    <div class="shopx__panel shopx__panel--mobile" data-shop-panel="mobile">
+      <div class="story">
+        <span class="story__tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone-app"/></svg><span class="ar">موبايلات وإلكترونيات</span><span class="en">Phones &amp; electronics</span></span>
+        <blockquote class="story__quote"><p class="ar">الموبايل بالدولار والكفر بالليرة بنفس الفاتورة، وكل جهاز عندك بالصيانة بتعرف وين صار.</p><p class="en">The phone in dollars and the case in lira on one bill — and you know where every device in for repair stands.</p></blockquote>
+        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سعّر الموبايلات بالدولار والإكسسوارات بالليرة، والربح بيطلع صح.</span><span class="en">Price phones in dollars and accessories in lira, and the profit still adds up.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">صيانة الأجهزة (إضافة مدفوعة): استلام الجهاز مع IMEI والعطل والعربون، ومتابعة حالته لحد التسليم. <span class="tagp" data-price="deviceRepair" data-price-prefix="+">+$20</span></span><span class="en">Device repair (paid add-on): take the device in with its IMEI, fault and deposit, and follow it until it&#x27;s handed back. <span class="tagp" data-price="deviceRepair" data-price-prefix="+">+$20</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إيصال استلام للزبون، وتنبيه عالأجهزة اللي تأخر موعد تسليمها.</span><span class="en">A drop-off receipt for the customer, and a flag on devices past their promised date.</span></li></ul>
+        <div class="story__cta">
+          <a href="#top" class="btn story__try" data-open-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg><span class="ar">جرّبه بمحلك مجاناً</span><span class="en">Try it free in your shop</span></a>
+          <a class="btn story__wa ar" href="https://wa.me/963994065899?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B6%D9%85%D8%A7%D9%86" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اسألنا عالواتساب</span></a>
+          <a class="btn story__wa en" href="https://wa.me/963994065899?text=I%20run%20a%20phone%20shop%20and%20want%20to%20know%20more%20about%20Daman" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Ask us on WhatsApp</span></a>
+        </div>
+      </div>
+      <div class="focus">
+        <div class="focus__card"><img src="./shops/mobile-sale.webp" alt="موبايل وإكسسوارات بفاتورة وحدة" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>موبايل بالدولار وإكسسوارات بالليرة: 24,200 ل.س</span><span class="en" data-cap>A phone priced in dollars plus accessories: SYP 24,200</span></p>
+        <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/mobile-sale.webp" data-cap-ar="موبايل بالدولار وإكسسوارات بالليرة: 24,200 ل.س" data-cap-en="A phone priced in dollars plus accessories: SYP 24,200" aria-pressed="true"><img src="./shops/mobile-sale.webp" alt="موبايل وإكسسوارات بفاتورة وحدة" loading="lazy"><span class="ar">البيع</span><span class="en">Sale</span></button><button type="button" data-src="./shops/mobile-repair.webp" data-cap-ar="الصيانة: 6 أجهزة مفتوحة، وواحد متأخر" data-cap-en="Repairs: 6 devices open, one overdue" aria-pressed="false"><img src="./shops/mobile-repair.webp" alt="تذاكر صيانة الأجهزة" loading="lazy"><span class="ar">الصيانة · إضافة</span><span class="en">Repairs · add-on</span></button><button type="button" data-src="./shops/mobile-ticket.webp" data-cap-ar="IMEI، العطل، الملحقات، والعربون — وإيصال للزبون" data-cap-en="IMEI, fault, accessories and deposit — and a receipt for the customer" aria-pressed="false"><img src="./shops/mobile-ticket.webp" alt="تذكرة صيانة" loading="lazy"><span class="ar">تذكرة صيانة</span><span class="en">Repair ticket</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--restaurant" data-shop-panel="restaurant">
       <div class="story">
         <span class="story__tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-table"/></svg><span class="ar">مطعم ووجبات سريعة</span><span class="en">Restaurant &amp; fast food</span></span>
         <blockquote class="story__quote"><p class="ar">كل طاولة بتعرف شو طلبت وقدّيش حسابها، والطلب السريع عالكاونتر بثواني.</p><p class="en">Every table knows what it ordered and what it owes, and counter orders take seconds.</p></blockquote>
-        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب.</span><span class="en">Open a table and keep adding until the bill is closed.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيع سريع للوجبات السريعة والتيك أواي بضغطة.</span><span class="en">Quick sale for fast food and takeaway in one tap.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أزرار المنيو ملوّنة حسب القسم: سندويش، وجبات، مشروبات.</span><span class="en">Menu buttons coloured by section: sandwiches, meals, drinks.</span></li></ul>
+        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إدارة الطاولات (إضافة مدفوعة): افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب. <span class="tagp" data-price="tableOrders" data-price-prefix="+">+$25</span></span><span class="en">Table management (paid add-on): open a table and keep adding until the bill is closed. <span class="tagp" data-price="tableOrders" data-price-prefix="+">+$25</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيع سريع للوجبات السريعة والتيك أواي بضغطة.</span><span class="en">Quick sale for fast food and takeaway in one tap.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أزرار المنيو ملوّنة حسب القسم: سندويش، وجبات، مشروبات.</span><span class="en">Menu buttons coloured by section: sandwiches, meals, drinks.</span></li></ul>
         <div class="story__cta">
           <a href="#top" class="btn story__try" data-open-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg><span class="ar">جرّبه بمطعمك مجاناً</span><span class="en">Try it free in your restaurant</span></a>
           <a class="btn story__wa ar" href="https://wa.me/963994065899?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B6%D9%85%D8%A7%D9%86" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اسألنا عالواتساب</span></a>
@@ -874,10 +882,10 @@ html[lang="en"] .story__quote::before{content:"“"}
         </div>
       </div>
       <div class="focus">
-        <div class="focus__card"><img src="./shops/focus-restaurant.webp" alt="الطاولات الفارغة والمشغولة" loading="lazy"></div>
-        <p class="focus__callout"><span class="ar" data-cap>فارغة ولا مشغولة، من نظرة وحدة</span><span class="en" data-cap>Free or busy, at a glance</span></p>
+        <div class="focus__card"><img src="./shops/rest-table.webp" alt="طلبات طاولة 7" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>طاولة 7: الطلبات وملاحظات المطبخ</span><span class="en" data-cap>Table 7: the order and kitchen notes</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-restaurant.webp" data-cap-ar="فارغة ولا مشغولة، من نظرة وحدة" data-cap-en="Free or busy, at a glance" aria-pressed="true"><img src="./shops/focus-restaurant.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/rest-tables.webp" data-cap-ar="الطاولات" data-cap-en="Tables" aria-pressed="false"><img src="./shops/rest-tables.webp" alt="الطاولات" loading="lazy"><span class="ar">الطاولات</span><span class="en">Tables</span></button><button type="button" data-src="./shops/rest-table.webp" data-cap-ar="طلبات طاولة 7" data-cap-en="Table 7 order" aria-pressed="false"><img src="./shops/rest-table.webp" alt="طلبات طاولة 7" loading="lazy"><span class="ar">طلبات طاولة 7</span><span class="en">Table 7 order</span></button><button type="button" data-src="./shops/rest-quick.webp" data-cap-ar="بيع سريع (تيك أواي)" data-cap-en="Quick sale (takeaway)" aria-pressed="false"><img src="./shops/rest-quick.webp" alt="بيع سريع (تيك أواي)" loading="lazy"><span class="ar">بيع سريع (تيك أواي)</span><span class="en">Quick sale (takeaway)</span></button><button type="button" data-src="./shops/rest-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/rest-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/rest-table.webp" data-cap-ar="طاولة 7: الطلبات وملاحظات المطبخ" data-cap-en="Table 7: the order and kitchen notes" aria-pressed="true"><img src="./shops/rest-table.webp" alt="طلبات طاولة 7" loading="lazy"><span class="ar">طلبات طاولة 7</span><span class="en">Table 7 order</span></button><button type="button" data-src="./shops/rest-tables.webp" data-cap-ar="الطاولات" data-cap-en="Tables" aria-pressed="false"><img src="./shops/rest-tables.webp" alt="الطاولات" loading="lazy"><span class="ar">الطاولات</span><span class="en">Tables</span></button><button type="button" data-src="./shops/rest-quick.webp" data-cap-ar="بيع سريع (تيك أواي)" data-cap-en="Quick sale (takeaway)" aria-pressed="false"><img src="./shops/rest-quick.webp" alt="بيع سريع (تيك أواي)" loading="lazy"><span class="ar">بيع سريع (تيك أواي)</span><span class="en">Quick sale (takeaway)</span></button><button type="button" data-src="./shops/rest-sales.webp" data-cap-ar="المبيعات" data-cap-en="Sales" aria-pressed="false"><img src="./shops/rest-sales.webp" alt="المبيعات" loading="lazy"><span class="ar">المبيعات</span><span class="en">Sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--barber" data-shop-panel="barber">
@@ -892,10 +900,10 @@ html[lang="en"] .story__quote::before{content:"“"}
         </div>
       </div>
       <div class="focus">
-        <div class="focus__card"><img src="./shops/focus-barber.webp" alt="جدول العمال ونسبهم" loading="lazy"></div>
-        <p class="focus__callout"><span class="ar" data-cap>نسبة سامر هالشهر: 6,735 ل.س</span><span class="en" data-cap>Samer&#x27;s share this month: SYP 6,735</span></p>
+        <div class="focus__card"><img src="./shops/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>اختار الحلاق، ونسبته بتنحسب لحالها</span><span class="en" data-cap>Pick the barber; their share works itself out</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-barber.webp" data-cap-ar="نسبة سامر هالشهر: 6,735 ل.س" data-cap-en="Samer&#x27;s share this month: SYP 6,735" aria-pressed="true"><img src="./shops/focus-barber.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/barber-workers.webp" data-cap-ar="العمال ونسبهم" data-cap-en="Workers &amp; rates" aria-pressed="false"><img src="./shops/barber-workers.webp" alt="العمال ونسبهم" loading="lazy"><span class="ar">العمال ونسبهم</span><span class="en">Workers &amp; rates</span></button><button type="button" data-src="./shops/barber-sale.webp" data-cap-ar="البيع مع اختيار الحلاق" data-cap-en="Sale + barber" aria-pressed="false"><img src="./shops/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"><span class="ar">البيع مع اختيار الحلاق</span><span class="en">Sale + barber</span></button><button type="button" data-src="./shops/barber-statement.webp" data-cap-ar="كشف حساب العامل" data-cap-en="Worker statement" aria-pressed="false"><img src="./shops/barber-statement.webp" alt="كشف حساب العامل" loading="lazy"><span class="ar">كشف حساب العامل</span><span class="en">Worker statement</span></button><button type="button" data-src="./shops/barber-sales.webp" data-cap-ar="المبيعات اليومية" data-cap-en="Daily sales" aria-pressed="false"><img src="./shops/barber-sales.webp" alt="المبيعات اليومية" loading="lazy"><span class="ar">المبيعات اليومية</span><span class="en">Daily sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/barber-sale.webp" data-cap-ar="اختار الحلاق، ونسبته بتنحسب لحالها" data-cap-en="Pick the barber; their share works itself out" aria-pressed="true"><img src="./shops/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"><span class="ar">البيع مع اختيار الحلاق</span><span class="en">Sale + barber</span></button><button type="button" data-src="./shops/barber-workers.webp" data-cap-ar="العمال ونسبهم" data-cap-en="Workers &amp; rates" aria-pressed="false"><img src="./shops/barber-workers.webp" alt="العمال ونسبهم" loading="lazy"><span class="ar">العمال ونسبهم</span><span class="en">Workers &amp; rates</span></button><button type="button" data-src="./shops/barber-statement.webp" data-cap-ar="كشف حساب العامل" data-cap-en="Worker statement" aria-pressed="false"><img src="./shops/barber-statement.webp" alt="كشف حساب العامل" loading="lazy"><span class="ar">كشف حساب العامل</span><span class="en">Worker statement</span></button><button type="button" data-src="./shops/barber-sales.webp" data-cap-ar="المبيعات اليومية" data-cap-en="Daily sales" aria-pressed="false"><img src="./shops/barber-sales.webp" alt="المبيعات اليومية" loading="lazy"><span class="ar">المبيعات اليومية</span><span class="en">Daily sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--gym" data-shop-panel="gym">
@@ -910,10 +918,10 @@ html[lang="en"] .story__quote::before{content:"“"}
         </div>
       </div>
       <div class="focus">
-        <div class="focus__card"><img src="./shops/focus-gym.webp" alt="تسجيل دخول عضو" loading="lazy"></div>
-        <p class="focus__callout"><span class="ar" data-cap>مسموح ✓ — باقيله 29 يوم</span><span class="en" data-cap>Allowed ✓ — 29 days left</span></p>
+        <div class="focus__card"><img src="./shops/gym-checkin.webp" alt="تسجيل الدخول" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>دخول بالاسم أو الرقم، وبيبيّن إذا مسموح</span><span class="en" data-cap>Check in by name or number and see if they’re allowed</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-gym.webp" data-cap-ar="مسموح ✓ — باقيله 29 يوم" data-cap-en="Allowed ✓ — 29 days left" aria-pressed="true"><img src="./shops/focus-gym.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/gym-checkin.webp" data-cap-ar="تسجيل الدخول" data-cap-en="Check-in" aria-pressed="false"><img src="./shops/gym-checkin.webp" alt="تسجيل الدخول" loading="lazy"><span class="ar">تسجيل الدخول</span><span class="en">Check-in</span></button><button type="button" data-src="./shops/gym-member.webp" data-cap-ar="ملف العضو" data-cap-en="Member profile" aria-pressed="false"><img src="./shops/gym-member.webp" alt="ملف العضو" loading="lazy"><span class="ar">ملف العضو</span><span class="en">Member profile</span></button><button type="button" data-src="./shops/gym-dashboard.webp" data-cap-ar="النادي اليوم" data-cap-en="Club today" aria-pressed="false"><img src="./shops/gym-dashboard.webp" alt="النادي اليوم" loading="lazy"><span class="ar">النادي اليوم</span><span class="en">Club today</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/gym-checkin.webp" data-cap-ar="دخول بالاسم أو الرقم، وبيبيّن إذا مسموح" data-cap-en="Check in by name or number and see if they’re allowed" aria-pressed="true"><img src="./shops/gym-checkin.webp" alt="تسجيل الدخول" loading="lazy"><span class="ar">تسجيل الدخول</span><span class="en">Check-in</span></button><button type="button" data-src="./shops/gym-member.webp" data-cap-ar="ملف العضو" data-cap-en="Member profile" aria-pressed="false"><img src="./shops/gym-member.webp" alt="ملف العضو" loading="lazy"><span class="ar">ملف العضو</span><span class="en">Member profile</span></button><button type="button" data-src="./shops/gym-dashboard.webp" data-cap-ar="النادي اليوم" data-cap-en="Club today" aria-pressed="false"><img src="./shops/gym-dashboard.webp" alt="النادي اليوم" loading="lazy"><span class="ar">النادي اليوم</span><span class="en">Club today</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--ceramic" data-shop-panel="ceramic">
@@ -928,76 +936,14 @@ html[lang="en"] .story__quote::before{content:"“"}
         </div>
       </div>
       <div class="focus">
-        <div class="focus__card"><img src="./shops/focus-ceramic.webp" alt="بيان الكلفة" loading="lazy"></div>
-        <p class="focus__callout"><span class="ar" data-cap>كلفة البلاطة: 5.20$ مش 4$</span><span class="en" data-cap>Real tile cost: $5.20, not $4</span></p>
+        <div class="focus__card"><img src="./shops/ceramic-cost.webp" alt="مشترى مع تكاليف إضافية" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>مشترى مع تكاليف إضافية</span><span class="en" data-cap>Extra costs</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/focus-ceramic.webp" data-cap-ar="كلفة البلاطة: 5.20$ مش 4$" data-cap-en="Real tile cost: $5.20, not $4" aria-pressed="true"><img src="./shops/focus-ceramic.webp" alt="بلمحة" loading="lazy"><span class="ar">بلمحة</span><span class="en">At a glance</span></button><button type="button" data-src="./shops/ceramic-cost.webp" data-cap-ar="مشترى مع تكاليف إضافية" data-cap-en="Extra costs" aria-pressed="false"><img src="./shops/ceramic-cost.webp" alt="مشترى مع تكاليف إضافية" loading="lazy"><span class="ar">مشترى مع تكاليف إضافية</span><span class="en">Extra costs</span></button><button type="button" data-src="./shops/ceramic-invoice.webp" data-cap-ar="بيان الكلفة" data-cap-en="Landed cost" aria-pressed="false"><img src="./shops/ceramic-invoice.webp" alt="بيان الكلفة" loading="lazy"><span class="ar">بيان الكلفة</span><span class="en">Landed cost</span></button><button type="button" data-src="./shops/ceramic-guide.webp" data-cap-ar="مساعد البداية" data-cap-en="Setup guide" aria-pressed="false"><img src="./shops/ceramic-guide.webp" alt="مساعد البداية" loading="lazy"><span class="ar">مساعد البداية</span><span class="en">Setup guide</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/ceramic-cost.webp" data-cap-ar="مشترى مع تكاليف إضافية" data-cap-en="Extra costs" aria-pressed="true"><img src="./shops/ceramic-cost.webp" alt="مشترى مع تكاليف إضافية" loading="lazy"><span class="ar">مشترى مع تكاليف إضافية</span><span class="en">Extra costs</span></button><button type="button" data-src="./shops/ceramic-invoice.webp" data-cap-ar="بيان الكلفة" data-cap-en="Landed cost" aria-pressed="false"><img src="./shops/ceramic-invoice.webp" alt="بيان الكلفة" loading="lazy"><span class="ar">بيان الكلفة</span><span class="en">Landed cost</span></button><button type="button" data-src="./shops/ceramic-guide.webp" data-cap-ar="مساعد البداية" data-cap-en="Setup guide" aria-pressed="false"><img src="./shops/ceramic-guide.webp" alt="مساعد البداية" loading="lazy"><span class="ar">مساعد البداية</span><span class="en">Setup guide</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <p class="shopx__other ar">محلك مو بالقائمة؟ ضمان بيشتغل مع أي محل بيبيع — <a href="#contact">احكينا</a> ومنفرجيك.</p>
     <p class="shopx__other en">Your shop isn't listed? Daman works for any shop that sells — <a href="#contact">talk to us</a> and we'll show you.</p>
-  </div>
-</section>
-
-<!-- ══ FEATURES ═════════════════════════════════════════════ -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">ست حاجات بيشتغل عليهن محلك كل يوم</h2>
-      <h2 class="en">Six things your shop runs on every day</h2>
-      <p class="lead ar">هاي الأساسيات — كلها مضمّنة بالسعر، بدون باقات ولا ترقيات.</p>
-      <p class="lead en">These are the basics — all included in the price, no tiers, no upgrades.</p>
-    </div>
-
-    <div class="cards">
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cart"/></svg></div>
-        <h3 class="ar">بيع سريع بالباركود</h3>
-        <h3 class="en">Fast barcode selling</h3>
-        <p class="ar">امسح الباركود، اقبض، واطبع الإيصال. عبوات متعددة للمنتج (قطعة / كرتون) بأسعار مستقلة، ومرتجعات بضغطة.</p>
-        <p class="en">Scan, take the money, print the receipt. Multi-packaging products (unit / carton) with their own prices, and returns in one click.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-box"/></svg></div>
-        <h3 class="ar">مخزون بيعرف كل حبة</h3>
-        <h3 class="en">Inventory that tracks every unit</h3>
-        <p class="ar">سجل حركة لكل صنف، تسوية جرد مجمّعة، تسجيل إتلاف وتوالف، وتنبيه لما يقرب يخلص.</p>
-        <p class="en">A movement ledger per product, batch stocktake, spoilage recording, and a warning before you run out.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div>
-        <h3 class="ar">ديون العملاء والموردين</h3>
-        <h3 class="en">Client &amp; supplier credit</h3>
-        <p class="ar">بيع آجل ودفعات، كشف حساب كامل لكل عميل ومورد، ورصيد واضح ما بيختلف عليه اتنين.</p>
-        <p class="en">Sell on account, record payments, print a full statement per party, and keep one balance nobody argues with.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chart"/></svg></div>
-        <h3 class="ar">أرباحك بالأرقام</h3>
-        <h3 class="en">Your profit, in numbers</h3>
-        <p class="ar">لوحة تحكم بتقلك ربح اليوم وهامش الربح، وتقارير مالية بتصدّرها PDF وقت ما بدك.</p>
-        <p class="en">A dashboard with today's profit and your margin, plus financial reports you can export to PDF any time.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-coins"/></svg></div>
-        <h3 class="ar">دولار وليرة بلا وجع راس</h3>
-        <h3 class="en">Dollar and lira, no headache</h3>
-        <p class="ar">اشتري بعملة وبيع بعملة تانية — التقارير بتبقى مظبوطة، وفي تسعير ثابت بالليرة لبطاقات الاتصالات.</p>
-        <p class="en">Buy in one currency, sell in another — reports stay accurate, with fixed local-currency pricing for telecom cards.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offline"/></svg></div>
-        <h3 class="ar">النت قطع؟ ما بيوقف</h3>
-        <h3 class="en">Internet down? It keeps selling</h3>
-        <p class="ar">البيانات على جهازك، مو على سيرفر. الكهربا رجعت والنت لسا مقطوع — البرنامج شغّال متل ما هو.</p>
-        <p class="en">Your data lives on your PC, not on a server. Power back but still no internet — it just keeps working.</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1020,6 +966,7 @@ html[lang="en"] .story__quote::before{content:"“"}
 <section class="section price-band" id="pricing">
   <div class="wrap">
     <div class="section-head center reveal">
+      <span class="pill-dark"><span class="ar">وضوح تام، وبدون رسوم مخفية</span><span class="en">Clear prices, no hidden fees</span></span>
       <h2 class="ar">خيارين، وبس.</h2>
       <h2 class="en">Two options. That's it.</h2>
       <p class="lead ar">يا بتدفع مرة وحدة ويصير البرنامج إلك على جهازك، يا بتشترك بالسنة وتشتغل من أي مكان.</p>
@@ -1049,9 +996,8 @@ html[lang="en"] .story__quote::before{content:"“"}
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مقابل <bdi dir="ltr" data-price="mobilePos">$25</bdi> إضافية</span><span class="en">The phone app for <bdi dir="ltr" data-price="mobilePos">$25</bdi> more</span></li>
         </ul>
 
-        <a href="#contact" class="btn btn--onDark">
-          <span class="ar">احجز رخصتك</span><span class="en">Get your licence</span>
-        </a>
+        <a class="btn btn--wa ar" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%A3%D9%88%D9%81%D9%84%D8%A7%D9%8A%D9%86%20%E2%80%94%20%D8%AF%D9%81%D8%B9%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>احجز رخصتك عالواتساب</span></a>
+        <a class="btn btn--wa en" href="https://wa.me/963994065899?text=Hello%20Daman%2C%20I%20would%20like%20the%20offline%20licence%20%28one%20payment%29" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Get your licence on WhatsApp</span></a>
       </div>
 
       <!-- Plan 2 — the hosted yearly subscription -->
@@ -1071,14 +1017,13 @@ html[lang="en"] .story__quote::before{content:"“"}
         <ul class="price-points">
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">افتح محلك من أي مكان، مو بس من المحل</span><span class="en">Open your shop from anywhere, not just from the shop</span></li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أكتر من جهاز على نفس البيانات</span><span class="en">More than one device on the same data</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مجاناً، بلا أي زيادة</span><span class="en">The phone app free, at no extra cost</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar"><b>تطبيق الجوال مجاني معها</b>، بلا أي زيادة</span><span class="en"><b>The phone app is free with it</b>, at no extra cost</span></li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نفس مزايا البرنامج، بنفس الواجهة</span><span class="en">The same features, in the same interface</span></li>
           <li style="color:rgba(255,255,255,.6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45)"><use href="#i-offline"/></svg><span class="ar">بدّو إنترنت دائم — ما بيشتغل أوفلاين</span><span class="en">Needs a permanent internet connection — it does not run offline</span></li>
         </ul>
 
-        <a href="#contact" class="btn btn--onDark">
-          <span class="ar">اشترك</span><span class="en">Subscribe</span>
-        </a>
+        <a class="btn btn--onDark ar" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اشترك عالواتساب</span></a>
+        <a class="btn btn--onDark en" href="https://wa.me/963994065899?text=Hello%20Daman%2C%20I%20would%20like%20the%20yearly%20cloud%20subscription" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Subscribe on WhatsApp</span></a>
       </div>
     </div>
 
@@ -1122,9 +1067,10 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="addon__ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone-app"/></svg></div>
         <div>
           <h4 class="ar">تطبيق الموبايل</h4><h4 class="en">Phone app</h4>
-          <p class="ar">طرفية بيع إضافية على الأندرويد، بتشتغل مع كمبيوتر المحل على نفس الواي فاي. مجاني مع الاشتراك السنوي.</p>
-          <p class="en">An extra Android till that works with the shop PC over the same wifi. Free with the yearly subscription.</p>
+          <p class="ar">طرفية بيع إضافية على الأندرويد، بتشتغل مع كمبيوتر المحل على نفس الواي فاي.</p>
+          <p class="en">An extra Android till that works with the shop PC over the same wifi.</p>
           <span class="tagp" data-price="mobilePos" data-price-prefix="+">+$25</span>
+          <a class="tagp tagp--free" href="#pricing"><span class="ar">مجاني مع النسخة الأونلاين</span><span class="en">Free with the online plan</span></a>
         </div>
       </div>
       <div class="addon reveal">
@@ -1222,51 +1168,37 @@ html[lang="en"] .story__quote::before{content:"“"}
   </div>
 </section>
 
-<!-- ══ CONTACT ══════════════════════════════════════════════ -->
-<section class="section" id="contact">
+<!-- ══ CONTACT + FOOTER ═════════════════════════════════════
+     Both numbers are WhatsApp-only lines (the POS app marks them
+     `whatsappOnly: true` in ProUpgradeService), so wa.me, never tel:. -->
+<footer class="foot" id="contact">
   <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">تواصل معنا</h2>
-      <h2 class="en">Talk to us</h2>
-      <p class="lead ar">لأي سؤال عن الرخصة أو الإضافات أو أجهزة الباركود والطابعات — راسلنا واتساب.</p>
-      <p class="lead en">Any question about the licence, the add-ons, or barcode scanners and printers — message us on WhatsApp.</p>
+    <div class="foot__cta reveal">
+      <div class="foot__cta-text">
+        <h2 class="ar">عندك سؤال، أو بدك نجرّب البرنامج سوا؟</h2>
+        <h2 class="en">A question, or want to try the app together?</h2>
+        <p class="ar">لأي سؤال عن الرخصة أو الإضافات أو أجهزة الباركود والطابعات — راسلنا واتساب، ومنساعدك بالتثبيت كمان.</p>
+        <p class="en">Anything about the licence, the add-ons, or barcode scanners and printers — message us on WhatsApp, and we'll help you install it too.</p>
+      </div>
+      <div class="foot__nums">
+        <a class="foot__wa foot__wa--main" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC" target="_blank" rel="noopener">
+          <span><small class="ar">واتساب سوريا</small><small class="en">WhatsApp · Syria</small><b dir="ltr">+963 994 065 899</b></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        </a>
+        <a class="foot__wa" href="https://wa.me/971541629979?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC" target="_blank" rel="noopener">
+          <span><small class="ar">واتساب الإمارات</small><small class="en">WhatsApp · UAE</small><b dir="ltr">+971 54 162 9979</b></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        </a>
+      </div>
     </div>
 
-    <div class="contact-grid reveal">
-      <!-- WhatsApp, not tel:. Both of these are WhatsApp-only lines — the POS app
-           marks them `whatsappOnly: true` in ProUpgradeService and shows no call
-           button for either, so a `tel:` here was sending people to a call the
-           other half of the product does not offer. `wa.me` needs the number with
-           no `+` and no spaces. -->
-      <a class="num" href="https://wa.me/971541629979" target="_blank" rel="noopener">
-        <span class="num__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-        <span>
-          <b>+971 54 162 9979</b>
-          <span class="ar">الإمارات · واتساب</span><span class="en">United Arab Emirates · WhatsApp</span>
-        </span>
-      </a>
-      <a class="num" href="https://wa.me/963994065899" target="_blank" rel="noopener">
-        <span class="num__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-        <span>
-          <b>+963 994 065 899</b>
-          <span class="ar">سوريا · واتساب</span><span class="en">Syria · WhatsApp</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FOOTER ═══════════════════════════════════════════════ -->
-<footer class="foot">
-  <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <img src="./logo-dark.png" alt="Daman" width="121" height="26">
+        <img src="./logo-light.png" alt="Daman" width="120" height="44">
         <p class="ar">ضمان... دقة وأمان — نقطة بيع ومحاسبة لسطح المكتب، للسوق العربي والسوري.</p>
         <p class="en">Daman... safety and accuracy — desktop POS and accounting for the Arab and Syrian market.</p>
       </div>
       <nav class="foot__links">
-        <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
         <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
         <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
         <a href="./privacy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy policy</span></a>
@@ -1276,7 +1208,7 @@ html[lang="en"] .story__quote::before{content:"“"}
     <div class="foot__bar">
       <span class="ar">&copy; 2026 ضمان لإدارة المبيعات. جميع الحقوق محفوظة.</span>
       <span class="en">&copy; 2026 Daman Sales Management. All rights reserved.</span>
-      <span dir="ltr">damansoft.com</span>
+      <span dir="ltr">damansoft.com · v<span class="dl-version">2.0.9</span></span>
     </div>
   </div>
 </footer>
@@ -1451,7 +1383,7 @@ function schedule(){}
    panel below. #shop=<key> does the same on arrival, so an ad can link to
    damansoft.com/#shop=barber and land on a page about barber salons. */
 (function(){
-  var HERO={"general": {"t1": ["محلّك كله", "Your whole shop"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp"}, "restaurant": {"t1": ["مطعمك كله", "Your whole restaurant"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp"}, "barber": {"t1": ["صالونك كله", "Your whole salon"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp"}, "gym": {"t1": ["ناديك كله", "Your whole gym"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp"}, "ceramic": {"t1": ["معرضك كله", "Your whole showroom"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp"}};
+  var HERO={"general": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "mobile": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["موبايلات بالدولار وإكسسوارات بالليرة بنفس الفاتورة، ديون الزباين، وصيانة الأجهزة لحد التسليم — كله بالعربي.", "Phones in dollars and accessories in lira on one bill, client credit, and device repairs through to hand-back — Arabic-first."], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/mobile-sale.webp", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["ضمان بيرتّبلك مطعمك", "Daman puts your restaurant in order"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["ضمان بيرتّبلك صالونك", "Daman puts your salon in order"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["اختار الحلاق وقت البيع ونسبته بتنحسب لحالها — نسبة عالخدمات ونسبة عالمواد، والسلف بتنخصم من حسابه تلقائياً.", "Pick the barber at the sale and their share works itself out — one rate on services, another on products, with advances taken off their balance."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["ضمان بيرتّبلك ناديك", "Daman puts your gym in order"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["ضمان بيرتّبلك معرضك", "Daman puts your showroom in order"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
   var root=document.getElementById('shop');
   if(!root)return;
   var smooth=function(){return reduceMotion?'auto':'smooth'};
@@ -1475,9 +1407,10 @@ function schedule(){}
       q('[data-hero-cta].'+l).forEach(function(el){el.textContent=(h.cta&&h.cta[i])||base.cta[i]});
     });
     if(heroImg&&h.img&&heroImg.getAttribute('src')!==h.img){
-      if(heroSrc)heroSrc.srcset=h.img;
-      heroImg.src=h.img;
+      heroImg.classList.add('is-swap');
+      setTimeout(function(){if(heroSrc)heroSrc.srcset=h.img;heroImg.src=h.img;heroImg.classList.remove('is-swap')},reduceMotion?0:180);
     }
+    var wa=document.getElementById('heroWa');if(wa&&h.wa)wa.href=h.wa;
     tiles.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.shopLink===k?'true':'false')});
     q('.hero__see').forEach(function(a){a.classList.add('is-on')});
   }
@@ -1489,9 +1422,16 @@ function schedule(){}
     if(history.replaceState)history.replaceState(null,'','#shop='+k);
   }
   function showPanel(){
-    root.querySelector('.shopx__tabs').scrollIntoView({behavior:smooth(),block:'start'});
+    var pn=root.querySelector('.shopx__panel[data-active]')||root;
+    pn.scrollIntoView({behavior:smooth(),block:'start'});
   }
-  tiles.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pick(a.dataset.shopLink);setTimeout(showPanel,80)})});
+  // after a tile is picked, bring the panel up only if it starts below most of the screen
+  function nudge(){
+    var pn=root.querySelector('.shopx__panel[data-active]');if(!pn)return;
+    var top=pn.getBoundingClientRect().top;
+    if(top>innerHeight*.7)window.scrollBy({top:top-innerHeight*.35,behavior:smooth()});
+  }
+  tiles.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pick(a.dataset.shopLink);setTimeout(nudge,60)})});
   tabs.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.shop)})});
   q('.hero__see').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();showPanel()})});
   // a thumbnail puts its screen in the big frame and its title in the callout
@@ -1510,6 +1450,7 @@ function schedule(){}
   var m=/^#shop=([a-z]+)$/.exec(location.hash);
   if(m&&has(m[1]))pick(m[1]);
   else{tabs.concat(panels).forEach(function(el){if((el.dataset.shop||el.dataset.shopPanel)==='general'){el.hasAttribute('role')?el.setAttribute('aria-selected','true'):el.setAttribute('data-active','')}})}
+  if(!m||!has(m[1]))tiles.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.shopLink==='general'?'true':'false')});
   addEventListener('hashchange',function(){var n=/^#shop=([a-z]+)$/.exec(location.hash);if(n&&has(n[1])){pick(n[1]);showPanel()}});
   // "Try it free in your …" opens the hero's download menu
   root.querySelectorAll('[data-open-dl]').forEach(function(a){
