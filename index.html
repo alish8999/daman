@@ -264,12 +264,6 @@ h3{font-size:1.125rem;font-weight:600}
 }
 
 /* ── Fact strip ────────────────────────────────────────────── */
-.facts{border-block:1px solid var(--line);background:var(--surface)}
-.facts__grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.facts__item{padding:34px 28px;border-inline-start:1px solid var(--line-soft)}
-.facts__item:first-child{border-inline-start:0}
-.facts__item strong{display:block;font-size:1.3125rem;font-weight:600;letter-spacing:-.01em}
-.facts__item span{display:block;font-size:.875rem;color:var(--ink-45);margin-top:2px}
 
 /* ── Feature cards ─────────────────────────────────────────── */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -592,11 +586,9 @@ html[lang="en"] .story__quote::before{content:"“"}
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width:1000px){
   .hero__grid{grid-template-columns:1fr;gap:48px}
+  .hero__grid>.shot{display:none} /* the shop section right below shows the same screen */
   .cards,.addons{grid-template-columns:repeat(2,1fr)}
   .price-grid{max-width:620px;grid-template-columns:1fr}
-  .facts__grid{grid-template-columns:repeat(2,1fr)}
-  .facts__item:nth-child(3){border-inline-start:0}
-  .facts__item:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .nav__links{display:none}
   .menu{display:block}
 }
@@ -670,8 +662,8 @@ html[lang="en"] .story__quote::before{content:"“"}
     <div class="nav__links">
       <a href="#shop"><span class="ar">لمحلك</span><span class="en">Your shop</span></a>
       <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
-      <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
       <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
+      <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
       <a href="./tutorials/index.html"><span class="ar">شروحات</span><span class="en">Guides</span></a>
       <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
     </div>
@@ -716,8 +708,8 @@ html[lang="en"] .story__quote::before{content:"“"}
         <div class="menu__panel">
           <a href="#shop"><span class="ar">شو نوع محلك؟</span><span class="en">Your type of shop</span></a>
           <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
-          <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
           <a href="#pricing"><span class="ar">السعر</span><span class="en">Pricing</span></a>
+          <a href="#addons"><span class="ar">الإضافات</span><span class="en">Add-ons</span></a>
           <a href="./tutorials/index.html"><span class="ar">شروحات الاستخدام</span><span class="en">Guides</span></a>
           <a href="#contact"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a>
         </div>
@@ -947,30 +939,6 @@ html[lang="en"] .story__quote::before{content:"“"}
   </div>
 </section>
 
-<!-- ══ FACTS ════════════════════════════════════════════════ -->
-<section class="facts">
-  <div class="wrap">
-    <div class="facts__grid">
-      <div class="facts__item">
-        <strong class="ar"><bdi dir="ltr">$125</bdi> أو <bdi dir="ltr" data-price="cloudHosting">$75</bdi></strong><strong class="en">$125 or <bdi dir="ltr" data-price="cloudHosting">$75</bdi></strong>
-        <span class="ar">دفعة واحدة، أو اشتراك بالسنة</span><span class="en">one-time, or a yearly subscription</span>
-      </div>
-      <div class="facts__item">
-        <strong class="ar">USD / SYP</strong><strong class="en">USD / SYP</strong>
-        <span class="ar">عملتان بنفس التقارير</span><span class="en">two currencies, one report</span>
-      </div>
-      <div class="facts__item">
-        <strong class="ar">عربي / English</strong><strong class="en">Arabic / English</strong>
-        <span class="ar">واجهة وفواتير باللغتين</span><span class="en">interface and invoices in both</span>
-      </div>
-      <div class="facts__item">
-        <strong class="ar">نسخة يومية</strong><strong class="en">Daily backup</strong>
-        <span class="ar">احتياطي تلقائي على جهازك</span><span class="en">automatic, on your own PC</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ══ FEATURES ═════════════════════════════════════════════ -->
 <section class="section" id="features">
   <div class="wrap">
@@ -1047,6 +1015,79 @@ html[lang="en"] .story__quote::before{content:"“"}
   <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Next"><span class="lb__chev">&#8250;</span></button>
   <p class="lb__cap" id="lbCap"></p>
 </div>
+
+<!-- ══ PRICING ══════════════════════════════════════════════ -->
+<section class="section price-band" id="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2 class="ar">خيارين، وبس.</h2>
+      <h2 class="en">Two options. That's it.</h2>
+      <p class="lead ar">يا بتدفع مرة وحدة ويصير البرنامج إلك على جهازك، يا بتشترك بالسنة وتشتغل من أي مكان.</p>
+      <p class="lead en">Either pay once and own it on your own machine, or subscribe yearly and work from anywhere.</p>
+    </div>
+
+    <div class="price-grid">
+      <!-- Plan 1 — the offline desktop licence -->
+      <div class="price-card price-card--main reveal">
+        <span class="badge"><span class="ar">عرض لفترة محدودة</span><span class="en">Limited-time offer</span></span>
+
+        <h3 class="ar">أوفلاين — دفعة واحدة</h3>
+        <h3 class="en">Offline — one payment</h3>
+
+        <div class="price-row">
+          <span class="was">$150</span>
+          <span class="now">$125</span>
+        </div>
+        <p class="once ar">دفعة واحدة · ملكية دائمة · بدون رسوم متكررة</p>
+        <p class="once en">One payment · yours for life · no recurring fees</p>
+
+        <ul class="price-points">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">كل المزايا الأساسية، بدون استثناء</span><span class="en">Every core feature, with nothing held back</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيشتغل بدون إنترنت، على كمبيوتر المحل</span><span class="en">Runs offline, on the shop's own PC</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">رخصة مقفلة على جهازك</span><span class="en">A licence locked to your own machine</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سنة كاملة دعم فني مجاني</span><span class="en">One full year of free technical support</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مقابل <bdi dir="ltr" data-price="mobilePos">$25</bdi> إضافية</span><span class="en">The phone app for <bdi dir="ltr" data-price="mobilePos">$25</bdi> more</span></li>
+        </ul>
+
+        <a href="#contact" class="btn btn--onDark">
+          <span class="ar">احجز رخصتك</span><span class="en">Get your licence</span>
+        </a>
+      </div>
+
+      <!-- Plan 2 — the hosted yearly subscription -->
+      <div class="price-card reveal">
+        <span class="badge badge--plain"><span class="ar">اشتراك سنوي</span><span class="en">Yearly subscription</span></span>
+
+        <h3 class="ar">سحابي — من أي مكان</h3>
+        <h3 class="en">Cloud — from anywhere</h3>
+
+        <div class="price-row">
+          <span class="now" data-price="cloudHosting">$75</span>
+          <span class="per"><span class="ar">سنوياً</span><span class="en">/ year</span></span>
+        </div>
+        <p class="once ar">اشتراك سنوي · بيتجدد كل سنة</p>
+        <p class="once en">A yearly subscription · renewed each year</p>
+
+        <ul class="price-points">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">افتح محلك من أي مكان، مو بس من المحل</span><span class="en">Open your shop from anywhere, not just from the shop</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أكتر من جهاز على نفس البيانات</span><span class="en">More than one device on the same data</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مجاناً، بلا أي زيادة</span><span class="en">The phone app free, at no extra cost</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نفس مزايا البرنامج، بنفس الواجهة</span><span class="en">The same features, in the same interface</span></li>
+          <li style="color:rgba(255,255,255,.6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45)"><use href="#i-offline"/></svg><span class="ar">بدّو إنترنت دائم — ما بيشتغل أوفلاين</span><span class="en">Needs a permanent internet connection — it does not run offline</span></li>
+        </ul>
+
+        <a href="#contact" class="btn btn--onDark">
+          <span class="ar">اشترك</span><span class="en">Subscribe</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="fine reveal" style="text-align:center;max-width:620px;margin-inline:auto">
+      <span class="ar">جرّب البرنامج مجاناً قبل ما تدفع — التجربة بتبلّش لحالها من أول تشغيل. أسعار الإضافات الاختيارية مكتوبة على بطاقة كل إضافة تحت.</span>
+      <span class="en">Try it free before you pay — the trial starts itself on first run. Optional add-on prices are written on each add-on's own card below.</span>
+    </p>
+  </div>
+</section>
 
 <!-- ══ ADD-ONS ══════════════════════════════════════════════ -->
 <section class="section" id="addons">
@@ -1178,79 +1219,6 @@ html[lang="en"] .story__quote::before{content:"“"}
         <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar"><strong>سنة كاملة</strong> دعم فني مجاني</span><span class="en"><strong>One full year</strong> of free technical support</span></li>
       </ul>
     </details>
-  </div>
-</section>
-
-<!-- ══ PRICING ══════════════════════════════════════════════ -->
-<section class="section price-band" id="pricing">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <h2 class="ar">خيارين، وبس.</h2>
-      <h2 class="en">Two options. That's it.</h2>
-      <p class="lead ar">يا بتدفع مرة وحدة ويصير البرنامج إلك على جهازك، يا بتشترك بالسنة وتشتغل من أي مكان.</p>
-      <p class="lead en">Either pay once and own it on your own machine, or subscribe yearly and work from anywhere.</p>
-    </div>
-
-    <div class="price-grid">
-      <!-- Plan 1 — the offline desktop licence -->
-      <div class="price-card price-card--main reveal">
-        <span class="badge"><span class="ar">عرض لفترة محدودة</span><span class="en">Limited-time offer</span></span>
-
-        <h3 class="ar">أوفلاين — دفعة واحدة</h3>
-        <h3 class="en">Offline — one payment</h3>
-
-        <div class="price-row">
-          <span class="was">$150</span>
-          <span class="now">$125</span>
-        </div>
-        <p class="once ar">دفعة واحدة · ملكية دائمة · بدون رسوم متكررة</p>
-        <p class="once en">One payment · yours for life · no recurring fees</p>
-
-        <ul class="price-points">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">كل المزايا الأساسية، بدون استثناء</span><span class="en">Every core feature, with nothing held back</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيشتغل بدون إنترنت، على كمبيوتر المحل</span><span class="en">Runs offline, on the shop's own PC</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">رخصة مقفلة على جهازك</span><span class="en">A licence locked to your own machine</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سنة كاملة دعم فني مجاني</span><span class="en">One full year of free technical support</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مقابل <bdi dir="ltr" data-price="mobilePos">$25</bdi> إضافية</span><span class="en">The phone app for <bdi dir="ltr" data-price="mobilePos">$25</bdi> more</span></li>
-        </ul>
-
-        <a href="#contact" class="btn btn--onDark">
-          <span class="ar">احجز رخصتك</span><span class="en">Get your licence</span>
-        </a>
-      </div>
-
-      <!-- Plan 2 — the hosted yearly subscription -->
-      <div class="price-card reveal">
-        <span class="badge badge--plain"><span class="ar">اشتراك سنوي</span><span class="en">Yearly subscription</span></span>
-
-        <h3 class="ar">سحابي — من أي مكان</h3>
-        <h3 class="en">Cloud — from anywhere</h3>
-
-        <div class="price-row">
-          <span class="now" data-price="cloudHosting">$75</span>
-          <span class="per"><span class="ar">سنوياً</span><span class="en">/ year</span></span>
-        </div>
-        <p class="once ar">اشتراك سنوي · بيتجدد كل سنة</p>
-        <p class="once en">A yearly subscription · renewed each year</p>
-
-        <ul class="price-points">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">افتح محلك من أي مكان، مو بس من المحل</span><span class="en">Open your shop from anywhere, not just from the shop</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أكتر من جهاز على نفس البيانات</span><span class="en">More than one device on the same data</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مجاناً، بلا أي زيادة</span><span class="en">The phone app free, at no extra cost</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نفس مزايا البرنامج، بنفس الواجهة</span><span class="en">The same features, in the same interface</span></li>
-          <li style="color:rgba(255,255,255,.6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45)"><use href="#i-offline"/></svg><span class="ar">بدّو إنترنت دائم — ما بيشتغل أوفلاين</span><span class="en">Needs a permanent internet connection — it does not run offline</span></li>
-        </ul>
-
-        <a href="#contact" class="btn btn--onDark">
-          <span class="ar">اشترك</span><span class="en">Subscribe</span>
-        </a>
-      </div>
-    </div>
-
-    <p class="fine reveal" style="text-align:center;max-width:620px;margin-inline:auto">
-      <span class="ar">جرّب البرنامج مجاناً قبل ما تدفع — التجربة بتبلّش لحالها من أول تشغيل. أسعار الإضافات الاختيارية مكتوبة على بطاقة كل إضافة فوق.</span>
-      <span class="en">Try it free before you pay — the trial starts itself on first run. Optional add-on prices are written on each add-on's own card above.</span>
-    </p>
   </div>
 </section>
 
