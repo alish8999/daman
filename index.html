@@ -6,21 +6,21 @@
 <title>ضمان لإدارة المبيعات | Daman Sales Management</title>
 <meta name="description" content="ضمان — نظام نقاط بيع سطح مكتب للمحلات العربية. يعمل بدون إنترنت، دعم تعدد العملات، ورديات، حسابات عملاء وموردين، مشتريات، تقارير PDF، وباركود.">
 <meta property="og:title" content="ضمان لإدارة المبيعات | Daman Sales Management">
-<meta property="og:description" content="🎄 عرض الأعياد: النسخة الأوفلاين بـ $100 بدل $150. برنامج مبيعات ومحاسبة معمول للسوق السوري — شغّال بدون إنترنت، دولار وليرة بنفس الفاتورة. جرّبه 15 يوم مجاناً.">
+<meta property="og:description" content="اشتراك شهري بـ $3 بس. برنامج مبيعات ومحاسبة معمول للسوق السوري — شغّال بدون إنترنت، دولار وليرة بنفس الفاتورة. جرّبه 15 يوم مجاناً.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daman | ضمان">
 <meta property="og:url" content="https://damansoft.com/">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:image" content="https://damansoft.com/og-image-xmas.jpg">
-<meta property="og:image:secure_url" content="https://damansoft.com/og-image-xmas.jpg">
+<meta property="og:image" content="https://damansoft.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://damansoft.com/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ضمان — عرض الأعياد: النسخة الأوفلاين بـ $100 بدل $150">
+<meta property="og:image:alt" content="ضمان — نظام نقاط البيع للمحلات العربية">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ضمان لإدارة المبيعات | Daman Sales Management">
-<meta name="twitter:description" content="🎄 عرض الأعياد: النسخة الأوفلاين بـ $100 بدل $150. برنامج مبيعات ومحاسبة معمول للسوق السوري — شغّال بدون إنترنت، دولار وليرة بنفس الفاتورة. جرّبه 15 يوم مجاناً.">
-<meta name="twitter:image" content="https://damansoft.com/og-image-xmas.jpg">
+<meta name="twitter:description" content="اشتراك شهري بـ $3 بس. برنامج مبيعات ومحاسبة معمول للسوق السوري — شغّال بدون إنترنت، دولار وليرة بنفس الفاتورة. جرّبه 15 يوم مجاناً.">
+<meta name="twitter:image" content="https://damansoft.com/og-image.jpg">
 <meta name="theme-color" content="#0E5A72">
 <link rel="icon" type="image/x-icon" href="./icon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -467,26 +467,14 @@ html[dir="rtl"] .lb__chev{display:inline-block;transform:scaleX(-1)}
 }
 .price-points svg{color:var(--sand-500);margin-top:6px}
 
-/* ── Holiday offer (Dec 2026): a Santa hat perched on the offline price ─── */
-.price-row .now--xmas{position:relative;display:inline-block}
-.xmas-hat{
-  position:absolute;left:-24px;top:-38px;width:66px;height:auto;
-  transform-origin:70% 85%;transform:rotate(-18deg);
-  animation:xmasHatSway 3.6s ease-in-out infinite;
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));pointer-events:none;
-}
-@keyframes xmasHatSway{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-11deg)}}
-.price-card .badge--xmas{background:linear-gradient(90deg,#c8102e,#e0384f);color:#fff;box-shadow:0 6px 16px -6px rgba(200,16,46,.6)}
-.price-card .xmas-ends{color:#f6c1c8;font-size:.8125rem;margin-top:6px}
-.price-card--xmas{position:relative;overflow:hidden}
-.price-card--xmas .price-row{margin-top:40px}
-.price-card--xmas::before{
-  /* a few still snowflakes in the card corner — decoration only */
-  content:"❄  ✦   ❄\A ✦    ❄  ✦";white-space:pre;position:absolute;inset-inline-end:16px;top:12px;
-  color:rgba(255,255,255,.16);font-size:.9rem;line-height:1.9;letter-spacing:.2em;pointer-events:none;
-}
-@media (prefers-reduced-motion:reduce){.xmas-hat{animation:none}}
-@media (max-width:560px){.xmas-hat{width:54px;left:-22px;top:-30px}}
+/* ── Monthly extras under the two plans ─────────────────────── */
+.price-extras{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:880px;margin:20px auto 0}
+.price-extra{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.price-extra>svg{flex:none;color:var(--sand-500);margin-top:3px}
+.price-extra h4{color:#fff;font-size:1rem;font-weight:600;margin-bottom:4px}
+.price-extra__p{color:var(--sand-500);font-weight:700;margin-inline-start:6px;white-space:nowrap}
+.price-extra p{color:rgba(255,255,255,.68);font-size:.875rem;line-height:1.6}
+.addon .tagp--inc{background:#dcfce7;color:#166534;direction:inherit}
 
 /* ── Contact ───────────────────────────────────────────────── */
 
@@ -674,7 +662,7 @@ html[lang="en"] .story__quote::before{content:"“"}
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width:1000px){
   .addons{grid-template-columns:repeat(2,1fr)}
-  .price-grid{max-width:620px;grid-template-columns:1fr}
+  .price-grid,.price-extras{max-width:620px;grid-template-columns:1fr}
   .nav__links{display:none}
   .menu{display:block}
 }
@@ -687,7 +675,7 @@ html[lang="en"] .story__quote::before{content:"“"}
   .pick__q small{display:block;margin:2px 0 0}
   .hero__cta .btn,.hero__cta .dl{flex:1 1 100%}
   .hero__cta .dl summary{width:100%;justify-content:center}
-  .addons,.price-grid{grid-template-columns:1fr}
+  .addons,.price-grid,.price-extras{grid-template-columns:1fr}
   .foot__nums{grid-template-columns:1fr;flex-basis:100%}
   .all__body{columns:1;padding:20px}
   .dl > summary .dlv{display:none}
@@ -745,18 +733,6 @@ html[lang="en"] .story__quote::before{content:"“"}
 </svg>
 
 <!-- ══ NAV ══════════════════════════════════════════════════ -->
-<!-- Holiday offer strip (Dec 2026). Removed by script after data-season-until. -->
-<div class="xmas-bar" id="xmasBar" data-season-until="2027-01-01T00:00:00+04:00" role="region" aria-label="عرض الأعياد">
-  <div class="xmas-bar__in">
-    <span class="ar xmas-bar__long">🎄 <b>عرض الأعياد ورأس السنة:</b> النسخة الأوفلاين بـ <b><bdi dir="ltr">$100</bdi></b> بدل <s><bdi dir="ltr">$150</bdi></s></span>
-    <span class="en xmas-bar__long">🎄 <b>Christmas &amp; New Year offer:</b> the offline version for <b>$100</b> instead of <s>$150</s></span>
-    <span class="ar xmas-bar__short">🎄 <b>عرض الأعياد:</b> الأوفلاين <b><bdi dir="ltr">$100</bdi></b> بدل <s><bdi dir="ltr">$150</bdi></s></span>
-    <span class="en xmas-bar__short">🎄 <b>Holiday offer:</b> offline <b>$100</b> <s>$150</s></span>
-    <span class="xmas-bar__days" data-xmas-days hidden></span>
-    <a class="xmas-bar__cta" href="#pricing"><span class="ar">شوف العرض ←</span><span class="en">See the offer →</span></a>
-  </div>
-  <button type="button" class="xmas-bar__x" aria-label="إخفاء" onclick="hideXmasBar()">×</button>
-</div>
 
 <nav class="nav" id="nav">
   <div class="wrap nav__inner">
@@ -915,7 +891,7 @@ html[lang="en"] .story__quote::before{content:"“"}
             <a class="tile tile--general" href="#shop=general" data-shop-link="general" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-store"/></svg></span><span class="tile__txt"><strong class="ar">محل وسوبر ماركت</strong><strong class="en">Shop &amp; supermarket</strong><small class="ar">باركود وديون</small><small class="en">Barcode &amp; credit</small></span></a>
             <a class="tile tile--mobile" href="#shop=mobile" data-shop-link="mobile" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone-app"/></svg></span><span class="tile__txt"><strong class="ar">موبايلات وإلكترونيات</strong><strong class="en">Phones &amp; electronics</strong><small class="ar">بيع وصيانة أجهزة</small><small class="en">Sales &amp; device repair</small></span></a>
             <a class="tile tile--restaurant" href="#shop=restaurant" data-shop-link="restaurant" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-table"/></svg></span><span class="tile__txt"><strong class="ar">مطعم ووجبات سريعة</strong><strong class="en">Restaurant &amp; fast food</strong><small class="ar">طاولات وبيع سريع</small><small class="en">Tables &amp; quick orders</small></span></a>
-            <a class="tile tile--barber" href="#shop=barber" data-shop-link="barber" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scissors"/></svg></span><span class="tile__txt"><strong class="ar">صالون حلاقة</strong><strong class="en">Barber salon</strong><small class="ar">نسبة كل حلاق لحالها</small><small class="en">Each barber&#x27;s share</small></span><em class="tile__new ar">جديد</em><em class="tile__new en">New</em></a>
+            <a class="tile tile--barber" href="#shop=barber" data-shop-link="barber" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scissors"/></svg></span><span class="tile__txt"><strong class="ar">صالون حلاقة</strong><strong class="en">Barber salon</strong><small class="ar">مواعيد، دور، ونسبة كل حلاق</small><small class="en">Bookings, queue, each barber&#x27;s share</small></span><em class="tile__new ar">جديد</em><em class="tile__new en">New</em></a>
             <a class="tile tile--gym" href="#shop=gym" data-shop-link="gym" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dumbbell"/></svg></span><span class="tile__txt"><strong class="ar">نادي رياضي</strong><strong class="en">Gym</strong><small class="ar">اشتراكات ودخول</small><small class="en">Memberships &amp; check-in</small></span></a>
             <a class="tile tile--ceramic" href="#shop=ceramic" data-shop-link="ceramic" aria-pressed="false"><span class="tile__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tiles"/></svg></span><span class="tile__txt"><strong class="ar">سيراميك وبلاط</strong><strong class="en">Tiles &amp; ceramics</strong><small class="ar">بالمتر والكرتونة</small><small class="en">By the m² and the box</small></span></a>
           </div>
@@ -942,7 +918,7 @@ html[lang="en"] .story__quote::before{content:"“"}
       <div class="story">
         <span class="story__tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone-app"/></svg><span class="ar">موبايلات وإلكترونيات</span><span class="en">Phones &amp; electronics</span></span>
         <blockquote class="story__quote"><p class="ar">الموبايل بالدولار والكفر بالليرة بنفس الفاتورة، وكل جهاز عندك بالصيانة بتعرف وين صار.</p><p class="en">The phone in dollars and the case in lira on one bill — and you know where every device in for repair stands.</p></blockquote>
-        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سعّر الموبايلات بالدولار والإكسسوارات بالليرة، والربح بيطلع صح.</span><span class="en">Price phones in dollars and accessories in lira, and the profit still adds up.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">صيانة الأجهزة (إضافة مدفوعة): استلام الجهاز مع IMEI والعطل والعربون، ومتابعة حالته لحد التسليم. <span class="tagp" data-price="deviceRepair" data-price-prefix="+">+$20</span></span><span class="en">Device repair (paid add-on): take the device in with its IMEI, fault and deposit, and follow it until it&#x27;s handed back. <span class="tagp" data-price="deviceRepair" data-price-prefix="+">+$20</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إيصال استلام للزبون، وتنبيه عالأجهزة اللي تأخر موعد تسليمها.</span><span class="en">A drop-off receipt for the customer, and a flag on devices past their promised date.</span></li></ul>
+        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سعّر الموبايلات بالدولار والإكسسوارات بالليرة، والربح بيطلع صح.</span><span class="en">Price phones in dollars and accessories in lira, and the profit still adds up.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">صيانة الأجهزة (ضمن الاشتراك): استلام الجهاز مع IMEI والعطل والعربون، ومتابعة حالته لحد التسليم.</span><span class="en">Device repair (in the subscription): take the device in with its IMEI, fault and deposit, and follow it until it&#x27;s handed back.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إيصال استلام للزبون، وتنبيه عالأجهزة اللي تأخر موعد تسليمها.</span><span class="en">A drop-off receipt for the customer, and a flag on devices past their promised date.</span></li></ul>
         <div class="story__cta">
           <a href="#top" class="btn story__try" data-open-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg><span class="ar">جرّبه بمحلك مجاناً</span><span class="en">Try it free in your shop</span></a>
           <a class="btn story__wa ar" href="https://wa.me/963994065899?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B6%D9%85%D8%A7%D9%86" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اسألنا عالواتساب</span></a>
@@ -960,7 +936,7 @@ html[lang="en"] .story__quote::before{content:"“"}
       <div class="story">
         <span class="story__tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-table"/></svg><span class="ar">مطعم ووجبات سريعة</span><span class="en">Restaurant &amp; fast food</span></span>
         <blockquote class="story__quote"><p class="ar">كل طاولة بتعرف شو طلبت وقدّيش حسابها، والطلب السريع عالكاونتر بثواني.</p><p class="en">Every table knows what it ordered and what it owes, and counter orders take seconds.</p></blockquote>
-        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إدارة الطاولات (إضافة مدفوعة): افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب. <span class="tagp" data-price="tableOrders" data-price-prefix="+">+$25</span></span><span class="en">Table management (paid add-on): open a table and keep adding until the bill is closed. <span class="tagp" data-price="tableOrders" data-price-prefix="+">+$25</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيع سريع للوجبات السريعة والتيك أواي بضغطة.</span><span class="en">Quick sale for fast food and takeaway in one tap.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أزرار المنيو ملوّنة حسب القسم: سندويش، وجبات، مشروبات.</span><span class="en">Menu buttons coloured by section: sandwiches, meals, drinks.</span></li></ul>
+        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">إدارة الطاولات (ضمن الاشتراك): افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب.</span><span class="en">Table management (in the subscription): open a table and keep adding until the bill is closed.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيع سريع للوجبات السريعة والتيك أواي بضغطة.</span><span class="en">Quick sale for fast food and takeaway in one tap.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أزرار المنيو ملوّنة حسب القسم: سندويش، وجبات، مشروبات.</span><span class="en">Menu buttons coloured by section: sandwiches, meals, drinks.</span></li></ul>
         <div class="story__cta">
           <a href="#top" class="btn story__try" data-open-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg><span class="ar">جرّبه بمطعمك مجاناً</span><span class="en">Try it free in your restaurant</span></a>
           <a class="btn story__wa ar" href="https://wa.me/963994065899?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B6%D9%85%D8%A7%D9%86" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اسألنا عالواتساب</span></a>
@@ -977,8 +953,8 @@ html[lang="en"] .story__quote::before{content:"“"}
     <div class="shopx__panel shopx__panel--barber" data-shop-panel="barber">
       <div class="story">
         <span class="story__tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scissors"/></svg><span class="ar">صالون حلاقة</span><span class="en">Barber salon</span></span>
-        <blockquote class="story__quote"><p class="ar">آخر الشهر ما عاد في حساب ونقّ مع الحلاقين: كل واحد بيفتح كشفه وبيعرف شو إلو.</p><p class="en">No more month-end arguments with your barbers: each one opens their statement and sees what they&#x27;re owed.</p></blockquote>
-        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">اختار الحلاق وقت البيع، ونسبته بتنحسب لحالها.</span><span class="en">Pick the barber at the sale; their share is worked out.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نسبة عالخدمات، ونسبة غيرها عالمواد (جل، واكس...).</span><span class="en">One rate on services, another on products (gel, wax...).</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">السلف والدفعات بتنخصم من حسابه تلقائياً.</span><span class="en">Advances and payments come off their balance by themselves.</span></li></ul>
+        <blockquote class="story__quote"><p class="ar">بتعرف مين جايي اليوم ولأي حلاق، ومين ناطر دوره، وآخر الشهر كل حلاق بيعرف شو إلو.</p><p class="en">You know who&#x27;s coming today and to which barber, who&#x27;s waiting their turn, and at month-end every barber knows what they&#x27;re owed.</p></blockquote>
+        <ul class="story__pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">مواعيد لكل حلاق على جدول اليوم، والزبون بلا موعد بيدخل عالدور.</span><span class="en">A booking column for each barber, and walk-ins join the queue.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">احجز بثواني: بيذكّرك بزيارات الزبون، وبيحذّرك إذا في تضارب.</span><span class="en">Book in seconds: it shows the customer&#x27;s past visits and warns of clashes.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">خلص الحلاق؟ الفاتورة جاهزة، ونسبته وسلفه بتنحسب لحالها.</span><span class="en">Done? The bill is ready, and the barber&#x27;s share and advances work themselves out.</span></li></ul>
         <div class="story__cta">
           <a href="#top" class="btn story__try" data-open-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-down"/></svg><span class="ar">جرّبه بصالونك مجاناً</span><span class="en">Try it free in your salon</span></a>
           <a class="btn story__wa ar" href="https://wa.me/963994065899?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B6%D9%85%D8%A7%D9%86" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اسألنا عالواتساب</span></a>
@@ -986,10 +962,10 @@ html[lang="en"] .story__quote::before{content:"“"}
         </div>
       </div>
       <div class="focus">
-        <div class="focus__card"><img src="./shops/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"></div>
-        <p class="focus__callout"><span class="ar" data-cap>اختار الحلاق، ونسبته بتنحسب لحالها</span><span class="en" data-cap>Pick the barber; their share works itself out</span></p>
+        <div class="focus__card"><img src="./shops/barber-appointments.webp" alt="المواعيد والدور" loading="lazy"></div>
+        <p class="focus__callout"><span class="ar" data-cap>مواعيد كل حلاق، والدور، ومين عالكرسي</span><span class="en" data-cap>Each barber&#x27;s bookings, the queue, and who&#x27;s in the chair</span></p>
         <p class="focus__more"><span class="ar">اضغط على أي شاشة لتشوفها فوق:</span><span class="en">Tap a screen to show it above:</span></p>
-        <div class="shopx__thumbs"><button type="button" data-src="./shops/barber-sale.webp" data-cap-ar="اختار الحلاق، ونسبته بتنحسب لحالها" data-cap-en="Pick the barber; their share works itself out" aria-pressed="true"><img src="./thumbs/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"><span class="ar">البيع مع اختيار الحلاق</span><span class="en">Sale + barber</span></button><button type="button" data-src="./shops/barber-workers.webp" data-cap-ar="العمال ونسبهم" data-cap-en="Workers &amp; rates" aria-pressed="false"><img src="./thumbs/barber-workers.webp" alt="العمال ونسبهم" loading="lazy"><span class="ar">العمال ونسبهم</span><span class="en">Workers &amp; rates</span></button><button type="button" data-src="./shops/barber-statement.webp" data-cap-ar="كشف حساب العامل" data-cap-en="Worker statement" aria-pressed="false"><img src="./thumbs/barber-statement.webp" alt="كشف حساب العامل" loading="lazy"><span class="ar">كشف حساب العامل</span><span class="en">Worker statement</span></button><button type="button" data-src="./shops/barber-sales.webp" data-cap-ar="المبيعات اليومية" data-cap-en="Daily sales" aria-pressed="false"><img src="./thumbs/barber-sales.webp" alt="المبيعات اليومية" loading="lazy"><span class="ar">المبيعات اليومية</span><span class="en">Daily sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./thumbs/reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./thumbs/statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./thumbs/quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./thumbs/barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./thumbs/assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./thumbs/login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
+        <div class="shopx__thumbs"><button type="button" data-src="./shops/barber-appointments.webp" data-cap-ar="مواعيد كل حلاق، والدور، ومين عالكرسي" data-cap-en="Each barber&#x27;s bookings, the queue, and who&#x27;s in the chair" aria-pressed="true"><img src="./thumbs/barber-appointments.webp" alt="المواعيد والدور" loading="lazy"><span class="ar">المواعيد والدور</span><span class="en">Bookings &amp; queue</span></button><button type="button" data-src="./shops/barber-booking.webp" data-cap-ar="احجز بثواني، وبيذكّرك بزيارات الزبون" data-cap-en="Book in seconds; it shows the customer&#x27;s past visits" aria-pressed="false"><img src="./thumbs/barber-booking.webp" alt="موعد جديد" loading="lazy"><span class="ar">موعد جديد</span><span class="en">New booking</span></button><button type="button" data-src="./shops/barber-pay.webp" data-cap-ar="خلص الحلاق؟ الفاتورة جاهزة باسمه" data-cap-en="Done? The bill is ready with the barber on it" aria-pressed="false"><img src="./thumbs/barber-pay.webp" alt="خلص وادفع" loading="lazy"><span class="ar">خلص وادفع</span><span class="en">Done &amp; pay</span></button><button type="button" data-src="./shops/barber-phone.webp" data-cap-ar="المواعيد والدور من موبايلك" data-cap-en="Bookings and the queue on your phone" aria-pressed="false"><img src="./thumbs/barber-phone.webp" alt="على الموبايل" loading="lazy"><span class="ar">على الموبايل</span><span class="en">On the phone</span></button><button type="button" data-src="./shops/barber-sale.webp" data-cap-ar="اختار الحلاق، ونسبته بتنحسب لحالها" data-cap-en="Pick the barber; their share works itself out" aria-pressed="false"><img src="./thumbs/barber-sale.webp" alt="البيع مع اختيار الحلاق" loading="lazy"><span class="ar">البيع مع اختيار الحلاق</span><span class="en">Sale + barber</span></button><button type="button" data-src="./shops/barber-workers.webp" data-cap-ar="العمال ونسبهم" data-cap-en="Workers &amp; rates" aria-pressed="false"><img src="./thumbs/barber-workers.webp" alt="العمال ونسبهم" loading="lazy"><span class="ar">العمال ونسبهم</span><span class="en">Workers &amp; rates</span></button><button type="button" data-src="./shops/barber-statement.webp" data-cap-ar="كشف حساب العامل" data-cap-en="Worker statement" aria-pressed="false"><img src="./thumbs/barber-statement.webp" alt="كشف حساب العامل" loading="lazy"><span class="ar">كشف حساب العامل</span><span class="en">Worker statement</span></button><button type="button" data-src="./shops/barber-sales.webp" data-cap-ar="المبيعات اليومية" data-cap-en="Daily sales" aria-pressed="false"><img src="./thumbs/barber-sales.webp" alt="المبيعات اليومية" loading="lazy"><span class="ar">المبيعات اليومية</span><span class="en">Daily sales</span></button><button type="button" data-src="./reports.webp" data-cap-ar="صافي ربحك لأي فترة" data-cap-en="Net profit for any period" aria-pressed="false"><img src="./thumbs/reports.webp" alt="التقارير" loading="lazy"><span class="ar">التقارير</span><span class="en">Reports</span></button><button type="button" data-src="./statement.webp" data-cap-ar="كشف حساب باسم محلك" data-cap-en="A statement under your shop name" aria-pressed="false"><img src="./thumbs/statement.webp" alt="كشف الحساب" loading="lazy"><span class="ar">كشف الحساب</span><span class="en">Statement</span></button><button type="button" data-src="./quick-actions.webp" data-cap-ar="شغلك اليومي بضغطة ⚡" data-cap-en="Your daily work in one tap ⚡" aria-pressed="false"><img src="./thumbs/quick-actions.webp" alt="الوصول السريع" loading="lazy"><span class="ar">الوصول السريع</span><span class="en">Quick actions</span></button><button type="button" data-src="./barcode.webp" data-cap-ar="أي قارئ باركود USB بيشتغل" data-cap-en="Any USB barcode scanner works" aria-pressed="false"><img src="./thumbs/barcode.webp" alt="الباركود" loading="lazy"><span class="ar">الباركود</span><span class="en">Barcode</span></button><button type="button" data-src="./assistant.webp" data-cap-ar="مساعد بيدلّك خطوة بخطوة" data-cap-en="An assistant that guides you step by step" aria-pressed="false"><img src="./thumbs/assistant.webp" alt="مساعد ضمان" loading="lazy"><span class="ar">مساعد ضمان</span><span class="en">Assistant</span></button><button type="button" data-src="./login.webp" data-cap-ar="مستخدم وصلاحيات لكل موظف" data-cap-en="A user and permissions per employee" aria-pressed="false"><img src="./thumbs/login.webp" alt="الدخول والصلاحيات" loading="lazy"><span class="ar">الدخول والصلاحيات</span><span class="en">Login &amp; roles</span></button></div>
       </div>
     </div>
     <div class="shopx__panel shopx__panel--gym" data-shop-panel="gym">
@@ -1053,71 +1029,88 @@ html[lang="en"] .story__quote::before{content:"“"}
   <div class="wrap">
     <div class="section-head center reveal">
       <span class="pill-dark"><span class="ar">وضوح تام، وبدون رسوم مخفية</span><span class="en">Clear prices, no hidden fees</span></span>
-      <h2 class="ar">خيارين، وبس.</h2>
-      <h2 class="en">Two options. That's it.</h2>
-      <p class="lead ar">يا بتدفع مرة وحدة ويصير البرنامج إلك على جهازك، يا بتشترك بالسنة وتشتغل من أي مكان.</p>
-      <p class="lead en">Either pay once and own it on your own machine, or subscribe yearly and work from anywhere.</p>
+      <h2 class="ar">اشتراك شهري، وبس.</h2>
+      <h2 class="en">One monthly subscription. That's it.</h2>
+      <p class="lead ar">اختار النسخة اللي بتناسبك. كل المزايا ضمن الاشتراك، وبتزيد أجهزة أو استضافة سحابية بس إذا بدك.</p>
+      <p class="lead en">Pick the version that fits you. Every feature is in the subscription, and you add devices or cloud hosting only if you need them.</p>
     </div>
 
     <div class="price-grid">
-      <!-- Plan 1 — the offline desktop licence -->
-      <div class="price-card price-card--main price-card--xmas reveal">
-        <span class="badge badge--xmas"><span class="ar">🎄 عرض الأعياد ورأس السنة</span><span class="en">🎄 Christmas &amp; New Year offer</span></span>
+      <!-- Plan 1 — the desktop version, monthly -->
+      <div class="price-card price-card--main reveal">
+        <span class="badge"><span class="ar">نسخة الكمبيوتر</span><span class="en">Desktop version</span></span>
 
-        <h3 class="ar">أوفلاين — دفعة واحدة</h3>
-        <h3 class="en">Offline — one payment</h3>
+        <h3 class="ar">على كمبيوتر المحل</h3>
+        <h3 class="en">On the shop's computer</h3>
 
         <div class="price-row">
-          <span class="was">$150</span>
-          <span class="now now--xmas">$100<svg class="xmas-hat" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><path d="M8 44 C14 26 26 10 44 8 C52 7 57 12 56 20 C55 26 50 26 49 21 C48 16 44 17 40 22 C34 30 32 38 32 44 Z" fill="#d62839"/><path d="M40 22 C34 30 32 38 32 44 L26 44 C28 36 31 28 36 22 Z" fill="#a61c2c" opacity=".55"/><rect x="3" y="40" width="38" height="11" rx="5.5" fill="#fff"/><circle cx="9" cy="45.5" r="3.4" fill="#f1f1f1"/><circle cx="20" cy="45" r="3" fill="#f1f1f1"/><circle cx="31" cy="45.5" r="3.3" fill="#f1f1f1"/><circle cx="51" cy="23" r="6.5" fill="#fff"/><circle cx="49.5" cy="21.5" r="2.4" fill="#f1f1f1"/></svg></span>
+          <span class="now">$3</span>
+          <span class="per"><span class="ar">شهرياً</span><span class="en">/ month</span></span>
         </div>
-        <p class="xmas-ends ar">لحد آخر يوم بالسنة — بعدها بيرجع السعر <bdi dir="ltr">$150</bdi></p>
-        <p class="xmas-ends en">Until the last day of the year — then back to <bdi dir="ltr">$150</bdi></p>
-        <p class="once ar">دفعة واحدة · ملكية دائمة · بدون رسوم متكررة</p>
-        <p class="once en">One payment · yours for life · no recurring fees</p>
+        <p class="once ar">اشتراك شهري · كل المزايا ضمنه</p>
+        <p class="once en">A monthly subscription · every feature included</p>
 
         <ul class="price-points">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">كل المزايا الأساسية، بدون استثناء</span><span class="en">Every core feature, with nothing held back</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">كل المزايا والإضافات، بدون استثناء</span><span class="en">Every feature and add-on, with nothing held back</span></li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بيشتغل بدون إنترنت، على كمبيوتر المحل</span><span class="en">Runs offline, on the shop's own PC</span></li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">رخصة مقفلة على جهازك</span><span class="en">A licence locked to your own machine</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">سنة كاملة دعم فني مجاني</span><span class="en">One full year of free technical support</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل مقابل <bdi dir="ltr" data-price="mobilePos">$25</bdi> إضافية</span><span class="en">The phone app for <bdi dir="ltr" data-price="mobilePos">$25</bdi> more</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">موبايل أو لابتوب زيادة للبيع: <bdi dir="ltr">$1</bdi> بالشهر للجهاز</span><span class="en">An extra phone or laptop to sell from: $1 a month per device</span></li>
         </ul>
 
-        <a class="btn btn--wa ar" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%A3%D9%88%D9%81%D9%84%D8%A7%D9%8A%D9%86%20%E2%80%94%20%D8%AF%D9%81%D8%B9%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>احجز رخصتك عالواتساب</span></a>
-        <a class="btn btn--wa en" href="https://wa.me/963994065899?text=Hello%20Daman%2C%20I%20would%20like%20the%20offline%20licence%20%28one%20payment%29" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Get your licence on WhatsApp</span></a>
+        <a class="btn btn--wa ar" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اشترك عالواتساب</span></a>
+        <a class="btn btn--wa en" href="https://wa.me/963994065899?text=Hello%20Daman%2C%20I%20would%20like%20the%20monthly%20desktop%20subscription" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Subscribe on WhatsApp</span></a>
       </div>
 
-      <!-- Plan 2 — the hosted yearly subscription -->
+      <!-- Plan 2 — the online version: the phone app on its own, monthly -->
       <div class="price-card reveal">
-        <span class="badge badge--plain"><span class="ar">اشتراك سنوي</span><span class="en">Yearly subscription</span></span>
+        <span class="badge badge--plain"><span class="ar">النسخة الأونلاين</span><span class="en">Online version</span></span>
 
-        <h3 class="ar">سحابي — من أي مكان</h3>
-        <h3 class="en">Cloud — from anywhere</h3>
+        <h3 class="ar">عالموبايل، من أي مكان</h3>
+        <h3 class="en">On your phone, from anywhere</h3>
 
         <div class="price-row">
-          <span class="now" data-price="cloudHosting">$75</span>
-          <span class="per"><span class="ar">سنوياً</span><span class="en">/ year</span></span>
+          <span class="now">$4</span>
+          <span class="per"><span class="ar">شهرياً</span><span class="en">/ month</span></span>
         </div>
-        <p class="once ar">اشتراك سنوي · بيتجدد كل سنة</p>
-        <p class="once en">A yearly subscription · renewed each year</p>
+        <p class="once ar">اشتراك شهري · ما بدّك كمبيوتر</p>
+        <p class="once en">A monthly subscription · no computer needed</p>
 
         <ul class="price-points">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">افتح محلك من أي مكان، مو بس من المحل</span><span class="en">Open your shop from anywhere, not just from the shop</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">أكتر من جهاز على نفس البيانات</span><span class="en">More than one device on the same data</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar"><b>تطبيق الجوال مجاني معها</b>، بلا أي زيادة</span><span class="en"><b>The phone app is free with it</b>, at no extra cost</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">نفس مزايا البرنامج، بنفس الواجهة</span><span class="en">The same features, in the same interface</span></li>
-          <li style="color:rgba(255,255,255,.6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45)"><use href="#i-offline"/></svg><span class="ar">بدّو إنترنت دائم — ما بيشتغل أوفلاين</span><span class="en">Needs a permanent internet connection — it does not run offline</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">تطبيق الموبايل لحالو، بدون كمبيوتر بالمحل</span><span class="en">The phone app on its own, with no computer in the shop</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">بياناتك محفوظة أونلاين، وبتفتحها من أي مكان</span><span class="en">Your data is kept online, and you open it from anywhere</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">كل المزايا ضمن الاشتراك</span><span class="en">Every feature in the subscription</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span class="ar">موبايل تاني للبيع: <bdi dir="ltr">$1</bdi> بالشهر للجهاز</span><span class="en">Another phone to sell from: $1 a month per device</span></li>
+          <li style="color:rgba(255,255,255,.6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45)"><use href="#i-offline"/></svg><span class="ar">بدّها إنترنت دائم — ما بتشتغل أوفلاين</span><span class="en">Needs a permanent internet connection — it does not run offline</span></li>
         </ul>
 
-        <a class="btn btn--onDark ar" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اشترك عالواتساب</span></a>
-        <a class="btn btn--onDark en" href="https://wa.me/963994065899?text=Hello%20Daman%2C%20I%20would%20like%20the%20yearly%20cloud%20subscription" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Subscribe on WhatsApp</span></a>
+        <a class="btn btn--onDark ar" href="https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>اشترك عالواتساب</span></a>
+        <a class="btn btn--onDark en" href="https://wa.me/963994065899?text=Hello%20Daman%2C%20I%20would%20like%20the%20monthly%20online%20subscription" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Subscribe on WhatsApp</span></a>
+      </div>
+    </div>
+
+    <!-- The only two paid extras, both monthly -->
+    <div class="price-extras reveal">
+      <div class="price-extra">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone-app"/></svg>
+        <div>
+          <h4><span class="ar">جهاز إضافي</span><span class="en">Extra device</span> <b class="price-extra__p"><span class="ar"><bdi dir="ltr">$1</bdi> بالشهر</span><span class="en">$1 / month</span></b></h4>
+          <p class="ar">كل موبايل أو لابتوب زيادة بتبيع منو على نفس البيانات. هيك بتفعّل تطبيق الموبايل، أو نقطة بيع تانية بالمحل.</p>
+          <p class="en">Each extra phone or laptop you sell from, on the same data. This is how you turn on the phone app, or a second till in the shop.</p>
+        </div>
+      </div>
+      <div class="price-extra">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cloud"/></svg>
+        <div>
+          <h4><span class="ar">الاستضافة السحابية</span><span class="en">Cloud hosting</span> <b class="price-extra__p"><span class="ar"><bdi dir="ltr">$1</bdi> بالشهر</span><span class="en">$1 / month</span></b></h4>
+          <p class="ar">نسخة من محلك على الإنترنت، بتفتحها من أي مكان مو بس من المحل.</p>
+          <p class="en">Your shop hosted online, so you can open it from anywhere, not just from the shop.</p>
+        </div>
       </div>
     </div>
 
     <p class="fine reveal" style="text-align:center;max-width:620px;margin-inline:auto">
-      <span class="ar">جرّب البرنامج <b>15 يوم مجاناً</b> قبل ما تدفع — التجربة بتبلّش لحالها من أول تشغيل. أسعار الإضافات الاختيارية مكتوبة على بطاقة كل إضافة تحت.</span>
-      <span class="en">Try it <b>free for 15 days</b> before you pay — the trial starts itself on first run. Optional add-on prices are written on each add-on's own card below.</span>
+      <span class="ar">جرّب البرنامج <b>15 يوم مجاناً</b> قبل ما تدفع — التجربة بتبلّش لحالها من أول تشغيل. كل الإضافات تحت ضمن اشتراكك، بدون أي دفعة زيادة.</span>
+      <span class="en">Try it <b>free for 15 days</b> before you pay — the trial starts itself on first run. Every add-on below is part of your subscription, at no extra cost.</span>
     </p>
   </div>
 </section>
@@ -1126,10 +1119,10 @@ html[lang="en"] .story__quote::before{content:"“"}
 <section class="section" id="addons">
   <div class="wrap">
     <div class="section-head center reveal">
-      <h2 class="ar">إضافات حسب شغلك</h2>
-      <h2 class="en">Add-ons for your line of work</h2>
-      <p class="lead ar">اختيارية بالكامل — خدها إذا بتلزمك، وتجاهلها إذا لأ.</p>
-      <p class="lead en">Entirely optional — take what you need, ignore the rest.</p>
+      <h2 class="ar">مزايا حسب شغلك</h2>
+      <h2 class="en">Features for your line of work</h2>
+      <p class="lead ar">كلها ضمن اشتراكك الشهري — شغّل اللي بيلزمك منها، وتجاهل الباقي.</p>
+      <p class="lead en">All part of your monthly subscription — turn on what you need, ignore the rest.</p>
     </div>
 
     <div class="addons">
@@ -1139,7 +1132,7 @@ html[lang="en"] .story__quote::before{content:"“"}
           <h4 class="ar">الطاولات وطلبات الصالة</h4><h4 class="en">Tables &amp; dine-in</h4>
           <p class="ar">خريطة طاولات، طلب مفتوح لكل طاولة، وإرسال للمطبخ ثم الدفع عند الإغلاق.</p>
           <p class="en">A live table map, an open order per table, send to kitchen, then pay on close.</p>
-          <span class="tagp" data-price="tableOrders" data-price-prefix="+">+$25</span>
+          <span class="tagp tagp--inc"><span class="ar">ضمن الاشتراك</span><span class="en">In the subscription</span></span>
         </div>
       </div>
       <div class="addon reveal">
@@ -1148,26 +1141,16 @@ html[lang="en"] .story__quote::before{content:"“"}
           <h4 class="ar">وحدة المحاسبة الكاملة</h4><h4 class="en">Full accounting</h4>
           <p class="ar">قيود يومية مزدوجة، دليل حسابات، وميزانية وقائمة دخل حقيقية.</p>
           <p class="en">Double-entry journals, a chart of accounts, and real balance-sheet and P&amp;L reports.</p>
-          <span class="tagp" data-price="accounting" data-price-prefix="+">+$25</span>
+          <span class="tagp tagp--inc"><span class="ar">ضمن الاشتراك</span><span class="en">In the subscription</span></span>
         </div>
       </div>
       <div class="addon reveal">
         <div class="addon__ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone-app"/></svg></div>
         <div>
-          <h4 class="ar">تطبيق الموبايل</h4><h4 class="en">Phone app</h4>
-          <p class="ar">طرفية بيع إضافية على الأندرويد، بتشتغل مع كمبيوتر المحل على نفس الواي فاي.</p>
-          <p class="en">An extra Android till that works with the shop PC over the same wifi.</p>
-          <span class="tagp" data-price="mobilePos" data-price-prefix="+">+$25</span>
-          <a class="tagp tagp--free" href="#pricing"><span class="ar">مجاني مع النسخة الأونلاين</span><span class="en">Free with the online plan</span></a>
-        </div>
-      </div>
-      <div class="addon reveal">
-        <div class="addon__ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-monitor"/></svg></div>
-        <div>
-          <h4 class="ar">تعدد نقاط البيع</h4><h4 class="en">Multi-terminal POS</h4>
-          <p class="ar">أكتر من كاشير على نفس البيانات بنفس اللحظة، داخل المحل.</p>
-          <p class="en">More than one till on the same data at the same moment, inside the shop.</p>
-          <span class="tagp" data-price="posTerminals" data-price-prefix="+">+$50</span>
+          <h4 class="ar">جهاز إضافي وتطبيق الموبايل</h4><h4 class="en">Extra device &amp; phone app</h4>
+          <p class="ar">موبايل أندرويد أو لابتوب زيادة بتبيع منو، على نفس البيانات بنفس اللحظة.</p>
+          <p class="en">An extra Android phone or laptop to sell from, on the same data at the same moment.</p>
+          <a class="tagp tagp--word" href="#pricing"><span class="ar"><bdi dir="ltr">$1</bdi> بالشهر للجهاز ←</span><span class="en">$1 a month per device →</span></a>
         </div>
       </div>
       <div class="addon reveal">
@@ -1176,7 +1159,7 @@ html[lang="en"] .story__quote::before{content:"“"}
           <h4 class="ar">وصفات الإنتاج والتصنيع</h4><h4 class="en">Manufacturing &amp; recipes</h4>
           <p class="ar">وصفة لكل منتج مصنّع — بينزل المواد الأولية وبيحسب كلفتها لحالو.</p>
           <p class="en">A recipe per manufactured product — raw materials come off stock and the cost is worked out for you.</p>
-          <span class="tagp" data-price="manufacturing" data-price-prefix="+">+$50</span>
+          <span class="tagp tagp--inc"><span class="ar">ضمن الاشتراك</span><span class="en">In the subscription</span></span>
         </div>
       </div>
       <div class="addon reveal">
@@ -1185,7 +1168,7 @@ html[lang="en"] .story__quote::before{content:"“"}
           <h4 class="ar">صيانة الأجهزة</h4><h4 class="en">Device repair</h4>
           <p class="ar">استلام جهاز، متابعة حالة التصليح، وقطع الغيار المستخدمة والفاتورة.</p>
           <p class="en">Take a device in, follow its repair status, and bill the parts you used.</p>
-          <span class="tagp" data-price="deviceRepair" data-price-prefix="+">+$20</span>
+          <span class="tagp tagp--inc"><span class="ar">ضمن الاشتراك</span><span class="en">In the subscription</span></span>
         </div>
       </div>
       <div class="addon reveal">
@@ -1194,7 +1177,7 @@ html[lang="en"] .story__quote::before{content:"“"}
           <h4 class="ar">عروض الأسعار</h4><h4 class="en">Quotations</h4>
           <p class="ar">عرض سعر PDF للزبون، وبيتحوّل لفاتورة بيع بضغطة لما يوافق.</p>
           <p class="en">A PDF quote for the customer that turns into a sale in one click when they agree.</p>
-          <span class="tagp" data-price="quotation" data-price-prefix="+">+$15</span>
+          <span class="tagp tagp--inc"><span class="ar">ضمن الاشتراك</span><span class="en">In the subscription</span></span>
         </div>
       </div>
       <div class="addon reveal">
@@ -1203,16 +1186,16 @@ html[lang="en"] .story__quote::before{content:"“"}
           <h4 class="ar">نسخ احتياطي على Google Drive</h4><h4 class="en">Google Drive backup</h4>
           <p class="ar">نسخة من بياناتك برّا المحل — إذا راح الجهاز ما بتروح معه.</p>
           <p class="en">A copy of your data off-site — if the PC goes, your data does not go with it.</p>
-          <span class="tagp" data-price="googleDriveBackup" data-price-prefix="+">+$10</span>
+          <span class="tagp tagp--inc"><span class="ar">ضمن الاشتراك</span><span class="en">In the subscription</span></span>
         </div>
       </div>
       <div class="addon reveal">
         <div class="addon__ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cloud"/></svg></div>
         <div>
           <h4 class="ar">الاستضافة السحابية</h4><h4 class="en">Cloud hosting</h4>
-          <p class="ar">نسخة من محلك على الإنترنت، بتفتحها من أي مكان بالمتصفح — هي الاشتراك السنوي.</p>
-          <p class="en">Your shop hosted online, reachable from anywhere in a browser — this is the yearly subscription.</p>
-          <a class="tagp tagp--word" href="#pricing"><span class="ar"><bdi dir="ltr" data-price="cloudHosting">$75</bdi> بالسنة ←</span><span class="en"><bdi dir="ltr" data-price="cloudHosting">$75</bdi> a year →</span></a>
+          <p class="ar">نسخة من محلك على الإنترنت، بتفتحها من أي مكان بالمتصفح.</p>
+          <p class="en">Your shop hosted online, reachable from anywhere in a browser.</p>
+          <a class="tagp tagp--word" href="#pricing"><span class="ar"><bdi dir="ltr">$1</bdi> بالشهر ←</span><span class="en">$1 a month →</span></a>
         </div>
       </div>
     </div>
@@ -1221,8 +1204,8 @@ html[lang="en"] .story__quote::before{content:"“"}
     <details class="all reveal" style="margin-top:34px">
       <summary>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--teal-600)"><use href="#i-shield"/></svg>
-        <span class="ar">القائمة الكاملة لكل شي مضمّن بالدفعة الواحدة</span>
-        <span class="en">The full list of everything included in the one payment</span>
+        <span class="ar">القائمة الكاملة لكل شي مضمّن بالاشتراك</span>
+        <span class="en">The full list of everything included in the subscription</span>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chev"/></svg>
       </summary>
       <ul class="all__body">
@@ -1509,7 +1492,7 @@ function schedule(){}
    panel below. #shop=<key> does the same on arrival, so an ad can link to
    damansoft.com/#shop=barber and land on a page about barber salons. */
 (function(){
-  var HERO={"general": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "mobile": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["موبايلات بالدولار وإكسسوارات بالليرة بنفس الفاتورة، ديون الزباين، وصيانة الأجهزة لحد التسليم — كله بالعربي.", "Phones in dollars and accessories in lira on one bill, client credit, and device repairs through to hand-back — Arabic-first."], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/mobile-sale.webp", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["ضمان بيرتّبلك مطعمك", "Daman puts your restaurant in order"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["ضمان بيرتّبلك صالونك", "Daman puts your salon in order"], "sub": ["مبيعات الصالون، نسب الحلاقين وسلفهم، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Salon sales, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-workers.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["اختار الحلاق وقت البيع ونسبته بتنحسب لحالها — نسبة عالخدمات ونسبة عالمواد، والسلف بتنخصم من حسابه تلقائياً.", "Pick the barber at the sale and their share works itself out — one rate on services, another on products, with advances taken off their balance."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["ضمان بيرتّبلك ناديك", "Daman puts your gym in order"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["ضمان بيرتّبلك معرضك", "Daman puts your showroom in order"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
+  var HERO={"general": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["", ""], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/shop-sale.webp", "name": ["محل وسوبر ماركت", "Shop & supermarket"], "hl": ["بيع بالباركود أو بشاشة فيها صور المواد، ديون الزباين بكشف حساب واضح لكل واحد، ودولار وليرة بنفس الفاتورة.", "Sell by barcode or from a screen of your items, keep client credit with a clear statement each, and take dollars and pounds on one bill."], "ic": "i-store", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "mobile": {"t1": ["ضمان بيرتّبلك محلّك", "Daman puts your shop in order"], "sub": ["موبايلات بالدولار وإكسسوارات بالليرة بنفس الفاتورة، ديون الزباين، وصيانة الأجهزة لحد التسليم — كله بالعربي.", "Phones in dollars and accessories in lira on one bill, client credit, and device repairs through to hand-back — Arabic-first."], "cta": ["جرّبه بمحلك مجاناً", "Try it free in your shop"], "img": "./shops/mobile-sale.webp", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "restaurant": {"t1": ["ضمان بيرتّبلك مطعمك", "Daman puts your restaurant in order"], "sub": ["طاولات مفتوحة، طلبات سريعة عالكاونتر، ومبيعات اليوم — كله بالعربي، وشغّال بدون إنترنت.", "Open tables, quick counter orders and today's sales — Arabic-first, and working offline."], "cta": ["جرّبه بمطعمك مجاناً", "Try it free in your restaurant"], "img": "./shops/rest-tables.webp", "name": ["مطعم ووجبات سريعة", "Restaurant & fast food"], "hl": ["افتح طاولة وزيد عليها طلبات لحد ما تسكّر الحساب، وابعت الطلب للمطبخ مع ملاحظة على كل صنف، وبيع سريع للتيك أواي بضغطة.", "Open a table and keep adding until the bill is closed, send orders to the kitchen with a note on each item, and ring up takeaway in one tap."], "ic": "i-table", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "barber": {"t1": ["ضمان بيرتّبلك صالونك", "Daman puts your salon in order"], "sub": ["مواعيد الحلاقين ودور الزباين، نسبة كل حلاق وسلفه، ومصاريفك — كله بالعربي، وشغّال بدون إنترنت.", "Bookings for each barber, the walk-in queue, each barber's share and advances, and your expenses — Arabic-first, and working offline."], "cta": ["جرّبه بصالونك مجاناً", "Try it free in your salon"], "img": "./shops/barber-appointments.webp", "name": ["صالون حلاقة", "Barber salon"], "hl": ["جدول مواعيد لكل حلاق ودور للزباين بلا موعد، وبس يخلص الحلاق الفاتورة بتنفتح جاهزة ونسبته بتنحسب لحالها.", "A booking column for each barber and a queue for walk-ins; when a cut is done, the bill opens ready and the barber's share works itself out."], "ic": "i-scissors", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "gym": {"t1": ["ضمان بيرتّبلك ناديك", "Daman puts your gym in order"], "sub": ["اشتراكات، تسجيل دخول، تجديد وديون الأعضاء — كله بالعربي، وشغّال بدون إنترنت.", "Memberships, check-in, renewals and member debts — Arabic-first, and working offline."], "cta": ["جرّبه بناديك مجاناً", "Try it free in your gym"], "img": "./shops/gym-checkin.webp", "name": ["نادي رياضي", "Gym"], "hl": ["دخول بالاسم أو رقم الهاتف وبيبيّن فوراً إذا مسموح، تجديد بضغطة وتجميد وقت السفر، ومين قرّب يخلص اشتراكو.", "Check in by name or phone and see at once if they’re allowed, renew in one click, freeze for travel, and see who’s about to expire."], "ic": "i-dumbbell", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}, "ceramic": {"t1": ["ضمان بيرتّبلك معرضك", "Daman puts your showroom in order"], "sub": ["بيع بالمتر والكرتونة، مشتريات بالدولار، وكلفة حقيقية بعد الشحن والجمرك — بالعربي، وبدون إنترنت.", "Sell by the m² and the box, buy in dollars, and see the real cost after shipping and customs — offline."], "cta": ["جرّبه بمعرضك مجاناً", "Try it free in your showroom"], "img": "./shops/ceramic-cost.webp", "name": ["سيراميك وبلاط", "Tiles & ceramics"], "hl": ["بيع بالمتر المربع وبيحسبلك كم كرتونة وكم قطعة، والشحن والجمرك بيتوزّعوا على كلفة المواد.", "Sell by the m² and it tells you how many boxes and pieces, with shipping and customs spread over item costs."], "ic": "i-tiles", "wa": "https://wa.me/963994065899?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B6%D9%85%D8%A7%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC"}};
   var root=document.getElementById('shop');
   if(!root)return;
   var smooth=function(){return reduceMotion?'auto':'smooth'};
@@ -1605,56 +1588,6 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
 }
 
-/* ── Add-on prices, from the admin portal ───────────────────────────────────
-   Every figure below an add-on card, and the yearly subscription price, is the
-   price the portal holds in `feature_prices` — the same table the shipped POS
-   reads through `GET /api/public/feature-catalog`, so a price the owner edits
-   in the portal reaches this page and every till from one place.
-
-   The figures in the markup are the current prices, written out, and they are
-   what a visitor sees if this fetch is slow, blocked or refused. They are a
-   fallback, not a second source: when a price changes in the portal, the markup
-   here goes stale and should be refreshed the next time the site is touched.
-
-   `bundledWith` is ADDED, not named. The POS modal names the prerequisite
-   instead ("+$25 on top of Product Recipes"), because it is talking to someone
-   who may already own it. A card on a marketing page is read by someone who
-   owns nothing, so what they need is the total: Manufacturing's $25 on top of
-   Recipes' $25 is shown as $50.
-
-   The one-time offline licence ($150/$125) is NOT here. There is no catalog key
-   for it — it is not an add-on — so it stays written in the markup.
-   ------------------------------------------------------------------------- */
-(function(){
-  var NODES=document.querySelectorAll('[data-price]');
-  if(!NODES.length||typeof window.fetch!=='function')return;
-
-  var URL_='https://admin-api.damansoft.com/api/public/feature-catalog';
-  var ctl=(typeof AbortController==='function')?new AbortController():null;
-  /* A marketing page must never sit waiting on a server. Past the timeout the
-     written figures simply stand. */
-  if(ctl)setTimeout(function(){ctl.abort()},6000);
-
-  fetch(URL_,ctl?{signal:ctl.signal}:undefined).then(function(r){
-    if(!r.ok)throw 0;
-    return r.json();
-  }).then(function(data){
-    if(!data||!Array.isArray(data.features))throw 0;
-    var byKey={};
-    data.features.forEach(function(f){if(f&&typeof f.key==='string')byKey[f.key]=f});
-
-    NODES.forEach(function(el){
-      var row=byKey[el.getAttribute('data-price')];
-      /* No row, priced on enquiry, or a non-numeric price: leave the written
-         figure. A wrong or blank price is worse than a slightly old one. */
-      if(!row||row.contactUs===true||typeof row.price!=='number')return;
-      var total=row.price;
-      var base=row.bundledWith?byKey[row.bundledWith]:null;
-      if(base&&typeof base.price==='number')total+=base.price;
-      el.textContent=(el.getAttribute('data-price-prefix')||'')+'$'+total;
-    });
-  }).catch(function(){ /* keep the written figures */ });
-})();
 </script>
 <script src="/stats.js" defer></script>
 </body>
