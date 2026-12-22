@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شروط الاستخدام | Daman Terms of Service</title>
-    <meta name="description" content="Daman terms of service — licence, your data, paid add-ons, availability, warranty and liability.">
+    <meta name="description" content="Daman terms of service — licence, the Daman Accounting mobile app, your data, paid add-ons, availability, warranty and liability.">
     <link rel="icon" type="image/x-icon" href="./icon.ico">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./legal.css">
@@ -21,8 +21,8 @@
     </div>
     <h1 class="lang-ar">شروط الاستخدام</h1>
     <h1 class="lang-en">Terms of Service</h1>
-    <div class="updated lang-ar">آخر تحديث: 29 تشرين الأول / أكتوبر 2026</div>
-    <div class="updated lang-en">Last updated: 29 October 2026</div>
+    <div class="updated lang-ar">آخر تحديث: 22 كانون الأول / ديسمبر 2026</div>
+    <div class="updated lang-en">Last updated: 22 December 2026</div>
 </header>
 
 <main>
@@ -59,7 +59,16 @@
         <h2>10. تغيير الشروط</h2>
         <p>قد نحدّث هذه الشروط. التاريخ في الأعلى يوضح آخر مراجعة، واستمرارك في استخدام البرنامج بعد التحديث يعني موافقتك عليه.</p>
 
-        <h2>11. للتواصل</h2>
+        <h2 id="mobile-app-ar">11. تطبيق الموبايل «ضمان للمحاسبة» (أندرويد)</h2>
+        <p>تطبيق «ضمان للمحاسبة» مجاني، ويُنزَّل من Google Play أو من هذا الموقع. هو واجهة بيع على الموبايل لمتجر «ضمان» قائم: يتصل إما بكمبيوتر المحل عبر شبكة الواي فاي، أو بالمتجر الأونلاين عبر كود المتجر. لا يعمل وحده، ولا يحتوي على أي مشتريات داخله.</p>
+        <ul>
+            <li>تسري هذه الشروط على استخدام التطبيق كما تسري على برنامج الكمبيوتر، وما يتيحه التطبيق من ميزات يتبع ترخيص المتجر الذي يتصل به.</li>
+            <li>ما يُسجَّل من الموبايل (مبيعات، زبائن، ديون…) يُحفظ في متجرك أنت، لا على خوادمنا. انظر <a href="./privacy.html#mobile-app-ar">سياسة الخصوصية</a>.</li>
+            <li>عند التنزيل من Google Play تسري أيضاً شروط Google Play على عملية التنزيل والتحديث.</li>
+            <li>قد نصدر تحديثات للتطبيق، وقد يُطلب تحديث إلزامي حين يتطلب ذلك توافقه مع متجرك.</li>
+        </ul>
+
+        <h2>12. للتواصل</h2>
         <p>
             واتساب: <a dir="ltr" href="https://wa.me/971541629979" target="_blank" rel="noopener">+971 54 162 9979</a> —
             <a dir="ltr" href="https://wa.me/963994065899" target="_blank" rel="noopener">+963 994 065 899</a>
@@ -99,7 +108,16 @@
         <h2>10. Changes to these terms</h2>
         <p>We may update these terms. The date at the top shows the last revision, and continuing to use the software after an update means you accept it.</p>
 
-        <h2>11. Contact</h2>
+        <h2 id="mobile-app">11. The Daman Accounting mobile app (Android)</h2>
+        <p>The Daman Accounting app is free, downloaded from Google Play or from this website. It is a mobile point of sale for an existing Daman store: it connects either to the shop's computer over Wi-Fi, or to the online store with the store code. It does not work on its own, and it contains no in-app purchases.</p>
+        <ul>
+            <li>These terms apply to the app as they do to the desktop software, and the features the app offers follow the licence of the store it connects to.</li>
+            <li>What is recorded on the phone (sales, customers, debts…) is saved in your own store, not on our servers. See the <a href="./privacy.html?lang=en#mobile-app">Privacy Policy</a>.</li>
+            <li>When downloaded from Google Play, Google Play's terms also apply to the download and to updates.</li>
+            <li>We may release updates to the app, and an update may be required when it is needed to keep the app compatible with your store.</li>
+        </ul>
+
+        <h2>12. Contact</h2>
         <p>
             WhatsApp: <a dir="ltr" href="https://wa.me/971541629979" target="_blank" rel="noopener">+971 54 162 9979</a> —
             <a dir="ltr" href="https://wa.me/963994065899" target="_blank" rel="noopener">+963 994 065 899</a>
@@ -120,6 +138,11 @@
         const isArabic = html.getAttribute('lang') === 'ar';
         html.setAttribute('lang', isArabic ? 'en' : 'ar');
         html.setAttribute('dir', isArabic ? 'ltr' : 'rtl');
+    }
+    // ?lang=en (Google Play links here) opens the English text.
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+        toggleLanguage();
+        if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
     }
 </script>
 
