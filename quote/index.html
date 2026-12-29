@@ -241,7 +241,7 @@ var T = {
       kLoc:'Locations',kSetup:'One-time setup',kMonth:'Monthly subscription',kFirst:'First payment',kFirstS:'setup + first month',kSetupS:'paid once',kMonthS:'per month',kLocS:'branches & shops',
       sScope:'What we will set up',sPrice:'Pricing',sInc:'What is included',sSteps:'How we will work',sTerms:'Terms',sAcc:'Acceptance',
       thItem:'Item',thQty:'Qty',thUnit:'Unit price',thTot:'Total',gOnce:'One-time',gMonth:'Monthly',
-      setupLine:'Setup, data entry, training and go-live',monthTot:'Total per month',firstTot:'First payment (setup + first month)',
+      setupLine:'Setup, data entry, training and go-live',setupTot:'Total setup (one-time)',monthTot:'Total per month',firstTot:'First payment (setup + first month)',
       yearLine:'Yearly payment option: pay {p} months, get 12',yearSave:'You save {s} per year',
       incSetup:'The setup fee covers',incMonth:'The monthly subscription covers',perLoc:'per location / month',free:'Free',freeTag:'Free',
       client:'Client',sig:'Signature',sdate:'Date',copyLink:'Copy client link',preview:'Preview',pdf:'Download PDF',accept:'Accept on WhatsApp',
@@ -252,7 +252,7 @@ var T = {
       kLoc:'عدد المواقع',kSetup:'التأسيس (مرة واحدة)',kMonth:'الاشتراك الشهري',kFirst:'الدفعة الأولى',kFirstS:'التأسيس + الشهر الأول',kSetupS:'تُدفع مرة واحدة',kMonthS:'شهرياً',kLocS:'فروع ومحلات',
       sScope:'ما سنجهّزه لكم',sPrice:'الأسعار',sInc:'ما يشمله العرض',sSteps:'مراحل العمل',sTerms:'الشروط',sAcc:'الموافقة',
       thItem:'البند',thQty:'العدد',thUnit:'سعر الوحدة',thTot:'الإجمالي',gOnce:'مرة واحدة',gMonth:'شهرياً',
-      setupLine:'التأسيس وإدخال البيانات والتدريب والتشغيل',monthTot:'الإجمالي الشهري',firstTot:'الدفعة الأولى (التأسيس + الشهر الأول)',
+      setupLine:'التأسيس وإدخال البيانات والتدريب والتشغيل',setupTot:'إجمالي التأسيس (مرة واحدة)',monthTot:'الإجمالي الشهري',firstTot:'الدفعة الأولى (التأسيس + الشهر الأول)',
       yearLine:'خيار الدفع السنوي: ادفع {p} أشهر واحصل على 12',yearSave:'توفير {s} في السنة',
       incSetup:'يشمل مبلغ التأسيس',incMonth:'يشمل الاشتراك الشهري',perLoc:'لكل موقع شهرياً',free:'مجاناً',freeTag:'مجاناً',
       client:'العميل',sig:'التوقيع',sdate:'التاريخ',copyLink:'نسخ رابط العميل',preview:'معاينة',pdf:'تنزيل PDF',accept:'الموافقة عبر واتساب',
@@ -348,9 +348,11 @@ function addDays(iso,n){var d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+(N
 function lines(a){return (a||[]).filter(function(x){return String(x).trim();});}
 function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k];});}
 function waLink(q,msg){return 'https://wa.me/'+String(q.wa||'').replace(/\D/g,'')+'?text='+encodeURIComponent(msg);}
+/* setup lines "name|qty|price"; empty = one line with q.setup */
+function setupRows(q){return lines(q.setupLines).map(function(x){var p=String(x).split('|');return {name:(p[0]||'').trim(),qty:Number(p[1])||1,price:Number(p[2])||0};});}
 function totals(q){
   var month=0,count=0;(q.locs||[]).forEach(function(l){month+=(Number(l.qty)||0)*(Number(l.price)||0);count+=Number(l.qty)||0;});
-  var setup=Number(q.setup)||0,yp=Number(q.yearPay)||0;
+  var sl=setupRows(q),setup=sl.length?sl.reduce(function(a,r){return a+r.qty*r.price;},0):(Number(q.setup)||0),yp=Number(q.yearPay)||0;
   return {month:month,count:count,setup:setup,first:setup+month,year:yp>0&&yp<12?month*yp:0,save:yp>0&&yp<12?month*(12-yp):0};
 }
 
@@ -390,7 +392,10 @@ function render(q){
   }
 
   h+='<section class="sec">'+sec(L.sPrice)+'<table class="price"><thead><tr><th>'+L.thItem+'</th><th class="r">'+L.thQty+'</th><th class="r">'+L.thUnit+'</th><th class="r">'+L.thTot+'</th></tr></thead><tbody>';
-  if(t.setup){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr><tr><td>'+esc(L.setupLine)+'</td><td class="r num">1</td><td class="r">'+money(t.setup,q)+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
+  var sr=setupRows(q);
+  if(sr.length){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr>';sr.forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td class="r num">'+r.qty+'</td><td class="r">'+money(r.price,q)+'</td><td class="r">'+money(r.qty*r.price,q)+'</td></tr>';});
+    if(sr.length>1)h+='<tr class="sub"><td colspan="3">'+L.setupTot+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
+  else if(t.setup){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr><tr><td>'+esc(L.setupLine)+'</td><td class="r num">1</td><td class="r">'+money(t.setup,q)+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
   h+='<tr class="grp"><td colspan="4">'+L.gMonth+'</td></tr>';
   (q.locs||[]).forEach(function(l){var fr=!(Number(l.price)>0);h+='<tr><td>'+esc(l.name)+(fr?'':' <span class="muted">· '+L.perLoc+'</span>')+'</td><td class="r num">'+esc(l.qty)+'</td><td class="r">'+(fr?'<span class="free">'+L.free+'</span>':money(l.price,q))+'</td><td class="r">'+(fr?'<span class="free">'+L.free+'</span>':money((Number(l.qty)||0)*(Number(l.price)||0),q))+'</td></tr>';});
   h+='<tr class="sub"><td colspan="3">'+L.monthTot+'</td><td class="r">'+money(t.month,q)+'</td></tr>';
@@ -441,7 +446,7 @@ function buildEditor(){
      field(ar?'العنوان':'Title','title')+field(ar?'المقدمة':'Introduction','intro','long')+'</div>';
   h+='<div class="ed__sec"><h3>'+(ar?'الفروع والمحلات':'Branches & shops')+'</h3><div id="edLocs"></div><div class="add"><select id="addSel">'+opts+'</select><button class="btn btn--sm" type="button" id="bAdd">+ '+(ar?'إضافة':'Add')+'</button></div></div>';
   h+='<div class="ed__sec"><h3>'+(ar?'السعر':'Price')+'</h3><div class="row3">'+field(ar?'التأسيس':'Setup fee','setup','number')+field(ar?'العملة':'Currency','cur')+field(ar?'سنوي: ادفع أشهر':'Yearly: pay months','yearPay','number',ar?'0 = بدون':'0 = off')+'</div>'+
-     field(ar?'يشمل التأسيس (سطر لكل بند)':'Setup covers (one per line)','setupItems','area')+field(ar?'يشمل الاشتراك (سطر لكل بند)':'Monthly covers (one per line)','monthItems','area')+'</div>';
+     field(ar?'بنود التأسيس (اختياري)':'Setup lines (optional)','setupLines','area',ar?'سطر لكل بند: الاسم|العدد|السعر. عند وجودها تحل محل مبلغ التأسيس':'One per line: name|qty|price. When filled, replaces the setup fee above')+field(ar?'يشمل التأسيس (سطر لكل بند)':'Setup covers (one per line)','setupItems','area')+field(ar?'يشمل الاشتراك (سطر لكل بند)':'Monthly covers (one per line)','monthItems','area')+'</div>';
   h+='<div class="ed__sec"><h3>'+(ar?'المراحل والشروط':'Steps & terms')+'</h3>'+field(ar?'المراحل':'Steps','steps','area',ar?'سطر لكل مرحلة: العنوان|الوصف':'One per line: Title|description')+field(ar?'الشروط':'Terms','terms','area')+'</div>';
   h+='<div class="ed__sec"><h3>'+(ar?'منكم':'From you')+'</h3><div class="row">'+field(ar?'الاسم':'Name','by')+field(ar?'سطر ثانٍ':'Second line','byNote')+'</div>'+field(ar?'رقم واتساب (مع رمز البلد)':'WhatsApp number (with country code)','wa')+
      '<button class="btn btn--sm" type="button" id="bTexts">'+(ar?'إعادة نصوص القالب بهذه اللغة':'Reset template texts in this language')+'</button></div>';
