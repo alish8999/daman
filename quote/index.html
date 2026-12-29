@@ -99,6 +99,7 @@ body.editing .editor{display:block}
 .loc__name{font-size:17px;font-weight:700;margin:0}
 .loc__qty{font-size:12.5px;font-weight:700;color:var(--teal-700);background:var(--teal-50);border-radius:999px;padding:2px 10px}
 .loc__free{font-size:12px;font-weight:700;color:#7a5a24;background:var(--sand-100);border-radius:999px;padding:2px 10px}
+.price .was{color:var(--ink-45);font-weight:400;font-size:12.5px;margin-inline-end:4px}
 .price .free{font-weight:700;color:#1f8a4c}
 .loc__sub{font-size:13px;color:var(--ink-45);margin:2px 0 8px}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:5px}
@@ -349,7 +350,7 @@ function lines(a){return (a||[]).filter(function(x){return String(x).trim();});}
 function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k];});}
 function waLink(q,msg){return 'https://wa.me/'+String(q.wa||'').replace(/\D/g,'')+'?text='+encodeURIComponent(msg);}
 /* setup lines "name|qty|price"; empty = one line with q.setup */
-function setupRows(q){return lines(q.setupLines).map(function(x){var p=String(x).split('|');return {name:(p[0]||'').trim(),qty:Number(p[1])||1,price:Number(p[2])||0};});}
+function setupRows(q){return lines(q.setupLines).map(function(x){var p=String(x).split('|');return {name:(p[0]||'').trim(),qty:Number(p[1])||1,price:Number(p[2])||0,was:Number(p[3])||0};});}
 function totals(q){
   var month=0,count=0;(q.locs||[]).forEach(function(l){month+=(Number(l.qty)||0)*(Number(l.price)||0);count+=Number(l.qty)||0;});
   var sl=setupRows(q),setup=sl.length?sl.reduce(function(a,r){return a+r.qty*r.price;},0):(Number(q.setup)||0),yp=Number(q.yearPay)||0;
@@ -393,7 +394,7 @@ function render(q){
 
   h+='<section class="sec">'+sec(L.sPrice)+'<table class="price"><thead><tr><th>'+L.thItem+'</th><th class="r">'+L.thQty+'</th><th class="r">'+L.thUnit+'</th><th class="r">'+L.thTot+'</th></tr></thead><tbody>';
   var sr=setupRows(q);
-  if(sr.length){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr>';sr.forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td class="r num">'+r.qty+'</td><td class="r">'+money(r.price,q)+'</td><td class="r">'+money(r.qty*r.price,q)+'</td></tr>';});
+  if(sr.length){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr>';sr.forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td class="r num">'+r.qty+'</td><td class="r">'+(r.was>r.price?'<s class="was">'+money(r.was,q)+'</s> ':'')+money(r.price,q)+'</td><td class="r">'+money(r.qty*r.price,q)+'</td></tr>';});
     if(sr.length>1)h+='<tr class="sub"><td colspan="3">'+L.setupTot+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
   else if(t.setup){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr><tr><td>'+esc(L.setupLine)+'</td><td class="r num">1</td><td class="r">'+money(t.setup,q)+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
   h+='<tr class="grp"><td colspan="4">'+L.gMonth+'</td></tr>';
@@ -446,7 +447,7 @@ function buildEditor(){
      field(ar?'العنوان':'Title','title')+field(ar?'المقدمة':'Introduction','intro','long')+'</div>';
   h+='<div class="ed__sec"><h3>'+(ar?'الفروع والمحلات':'Branches & shops')+'</h3><div id="edLocs"></div><div class="add"><select id="addSel">'+opts+'</select><button class="btn btn--sm" type="button" id="bAdd">+ '+(ar?'إضافة':'Add')+'</button></div></div>';
   h+='<div class="ed__sec"><h3>'+(ar?'السعر':'Price')+'</h3><div class="row3">'+field(ar?'التأسيس':'Setup fee','setup','number')+field(ar?'العملة':'Currency','cur')+field(ar?'سنوي: ادفع أشهر':'Yearly: pay months','yearPay','number',ar?'0 = بدون':'0 = off')+'</div>'+
-     field(ar?'بنود التأسيس (اختياري)':'Setup lines (optional)','setupLines','area',ar?'سطر لكل بند: الاسم|العدد|السعر. عند وجودها تحل محل مبلغ التأسيس':'One per line: name|qty|price. When filled, replaces the setup fee above')+field(ar?'يشمل التأسيس (سطر لكل بند)':'Setup covers (one per line)','setupItems','area')+field(ar?'يشمل الاشتراك (سطر لكل بند)':'Monthly covers (one per line)','monthItems','area')+'</div>';
+     field(ar?'بنود التأسيس (اختياري)':'Setup lines (optional)','setupLines','area',ar?'سطر لكل بند: الاسم|العدد|السعر (|السعر القديم لإظهار الخصم). عند وجودها تحل محل مبلغ التأسيس':'One per line: name|qty|price (|old price to show a discount). When filled, replaces the setup fee above')+field(ar?'يشمل التأسيس (سطر لكل بند)':'Setup covers (one per line)','setupItems','area')+field(ar?'يشمل الاشتراك (سطر لكل بند)':'Monthly covers (one per line)','monthItems','area')+'</div>';
   h+='<div class="ed__sec"><h3>'+(ar?'المراحل والشروط':'Steps & terms')+'</h3>'+field(ar?'المراحل':'Steps','steps','area',ar?'سطر لكل مرحلة: العنوان|الوصف':'One per line: Title|description')+field(ar?'الشروط':'Terms','terms','area')+'</div>';
   h+='<div class="ed__sec"><h3>'+(ar?'منكم':'From you')+'</h3><div class="row">'+field(ar?'الاسم':'Name','by')+field(ar?'سطر ثانٍ':'Second line','byNote')+'</div>'+field(ar?'رقم واتساب (مع رمز البلد)':'WhatsApp number (with country code)','wa')+
      '<button class="btn btn--sm" type="button" id="bTexts">'+(ar?'إعادة نصوص القالب بهذه اللغة':'Reset template texts in this language')+'</button></div>';
