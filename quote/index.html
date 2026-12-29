@@ -98,6 +98,8 @@ body.editing .editor{display:block}
 .loc__h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .loc__name{font-size:17px;font-weight:700;margin:0}
 .loc__qty{font-size:12.5px;font-weight:700;color:var(--teal-700);background:var(--teal-50);border-radius:999px;padding:2px 10px}
+.loc__free{font-size:12px;font-weight:700;color:#7a5a24;background:var(--sand-100);border-radius:999px;padding:2px 10px}
+.price .free{font-weight:700;color:#1f8a4c}
 .loc__sub{font-size:13px;color:var(--ink-45);margin:2px 0 8px}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .ticks li{position:relative;padding-inline-start:24px;font-size:14px;color:var(--ink-70)}
@@ -241,7 +243,7 @@ var T = {
       thItem:'Item',thQty:'Qty',thUnit:'Unit price',thTot:'Total',gOnce:'One-time',gMonth:'Monthly',
       setupLine:'Setup, data entry, training and go-live',monthTot:'Total per month',firstTot:'First payment (setup + first month)',
       yearLine:'Yearly payment option: pay {p} months, get 12',yearSave:'You save {s} per year',
-      incSetup:'The setup fee covers',incMonth:'The monthly subscription covers',perLoc:'per location / month',
+      incSetup:'The setup fee covers',incMonth:'The monthly subscription covers',perLoc:'per location / month',free:'Free',freeTag:'Free',
       client:'Client',sig:'Signature',sdate:'Date',copyLink:'Copy client link',preview:'Preview',pdf:'Download PDF',accept:'Accept on WhatsApp',
       acceptMsg:'Hello, I have read quotation {n} and I would like to go ahead.',askMsg:'Hello, I have a question about quotation {n}.',ask:'Ask a question',
       tag:'Sales, stock and accounts for every kind of shop',copied:'Client link copied',days:'days',
@@ -252,7 +254,7 @@ var T = {
       thItem:'البند',thQty:'العدد',thUnit:'سعر الوحدة',thTot:'الإجمالي',gOnce:'مرة واحدة',gMonth:'شهرياً',
       setupLine:'التأسيس وإدخال البيانات والتدريب والتشغيل',monthTot:'الإجمالي الشهري',firstTot:'الدفعة الأولى (التأسيس + الشهر الأول)',
       yearLine:'خيار الدفع السنوي: ادفع {p} أشهر واحصل على 12',yearSave:'توفير {s} في السنة',
-      incSetup:'يشمل مبلغ التأسيس',incMonth:'يشمل الاشتراك الشهري',perLoc:'لكل موقع شهرياً',
+      incSetup:'يشمل مبلغ التأسيس',incMonth:'يشمل الاشتراك الشهري',perLoc:'لكل موقع شهرياً',free:'مجاناً',freeTag:'مجاناً',
       client:'العميل',sig:'التوقيع',sdate:'التاريخ',copyLink:'نسخ رابط العميل',preview:'معاينة',pdf:'تنزيل PDF',accept:'الموافقة عبر واتساب',
       acceptMsg:'مرحباً، اطلعت على عرض السعر {n} وأرغب في البدء.',askMsg:'مرحباً، لدي سؤال عن عرض السعر {n}.',ask:'لدي سؤال',
       tag:'المبيعات والمخزون والحسابات لكل أنواع المحلات',copied:'تم نسخ رابط العميل',days:'يوماً',
@@ -380,7 +382,7 @@ function render(q){
   if((q.locs||[]).length){
     h+='<section class="sec">'+sec(L.sScope);
     q.locs.forEach(function(l){
-      h+='<div class="loc'+(l.img?'':' loc--noimg')+'"><div><div class="loc__h"><h3 class="loc__name">'+esc(l.name)+'</h3><span class="loc__qty num">× '+esc(l.qty)+'</span></div>'+
+      h+='<div class="loc'+(l.img?'':' loc--noimg')+'"><div><div class="loc__h"><h3 class="loc__name">'+esc(l.name)+'</h3><span class="loc__qty num">× '+esc(l.qty)+'</span>'+(Number(l.price)>0?'':'<span class="loc__free">'+esc(L.freeTag)+'</span>')+'</div>'+
         (l.sub?'<div class="loc__sub">'+esc(l.sub)+'</div>':'')+ticks(l.feats)+'</div>'+
         (l.img?'<div class="loc__img"><img src="../shops/'+esc(l.img)+'.webp" alt="" loading="eager"></div>':'')+'</div>';
     });
@@ -390,7 +392,7 @@ function render(q){
   h+='<section class="sec">'+sec(L.sPrice)+'<table class="price"><thead><tr><th>'+L.thItem+'</th><th class="r">'+L.thQty+'</th><th class="r">'+L.thUnit+'</th><th class="r">'+L.thTot+'</th></tr></thead><tbody>';
   if(t.setup){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr><tr><td>'+esc(L.setupLine)+'</td><td class="r num">1</td><td class="r">'+money(t.setup,q)+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
   h+='<tr class="grp"><td colspan="4">'+L.gMonth+'</td></tr>';
-  (q.locs||[]).forEach(function(l){h+='<tr><td>'+esc(l.name)+' <span class="muted">· '+L.perLoc+'</span></td><td class="r num">'+esc(l.qty)+'</td><td class="r">'+money(l.price,q)+'</td><td class="r">'+money((Number(l.qty)||0)*(Number(l.price)||0),q)+'</td></tr>';});
+  (q.locs||[]).forEach(function(l){var fr=!(Number(l.price)>0);h+='<tr><td>'+esc(l.name)+(fr?'':' <span class="muted">· '+L.perLoc+'</span>')+'</td><td class="r num">'+esc(l.qty)+'</td><td class="r">'+(fr?'<span class="free">'+L.free+'</span>':money(l.price,q))+'</td><td class="r">'+(fr?'<span class="free">'+L.free+'</span>':money((Number(l.qty)||0)*(Number(l.price)||0),q))+'</td></tr>';});
   h+='<tr class="sub"><td colspan="3">'+L.monthTot+'</td><td class="r">'+money(t.month,q)+'</td></tr>';
   if(t.year){h+='<tr class="save"><td colspan="3">'+esc(fill(L.yearLine,{p:q.yearPay}))+' <span class="muted">· '+fill(esc(L.yearSave),{s:money(t.save,q)})+'</span></td><td class="r">'+money(t.year,q)+'</td></tr>';}
   h+='<tr class="tot"><td colspan="3">'+L.firstTot+'</td><td class="r">'+money(t.first,q)+'</td></tr></tbody></table></section>';
