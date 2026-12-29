@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Price quotation · Daman</title>
+<link rel="icon" href="../icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Reusable price quotation page.
+  - Client link:  /quote/#d=<data>   (read-only quote, PDF + accept buttons)
+  - Editor:       /quote/?edit        (form on the side, draft kept in this browser)
+  The quote itself lives only in the link (#d=...), so no client data is stored
+  in this repository or on the server. See quote/README.md.
+-->
+<style>
+:root{
+  --teal-900:#0b3a46;--teal-700:#0f4c5c;--teal-600:#1a6b7e;--teal-100:#d3e9ee;--teal-50:#eaf3f5;
+  --sand-600:#b89355;--sand-500:#d3b882;--sand-100:#f7efdf;
+  --ink:#0f172a;--ink-70:#475569;--ink-45:#64748b;--line:#e2e8f0;--line-soft:#f1f5f9;--bg:#eef2f5;
+  --wa:#1fa855;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar__in{max-width:1400px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.bar__logo{height:26px;width:auto}
+.bar__sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:#cbd5e1}
+.btn--p{background:var(--teal-700);border-color:var(--teal-700);color:#fff}
+.btn--p:hover{background:var(--teal-900)}
+.btn--wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn svg{width:17px;height:17px;flex:none}
+.btn--sm{padding:6px 10px;font-size:13px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;padding:7px 11px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink-45)}
+.lang button[aria-pressed="true"]{background:var(--teal-50);color:var(--teal-700)}
+
+/* ---------- layout ---------- */
+.layout{max-width:1400px;margin:0 auto;padding:24px 18px 60px;display:flex;gap:24px;align-items:flex-start}
+.editor{display:none}
+body.editing .editor{display:block}
+.stage{flex:1;min-width:0;display:flex;justify-content:center}
+
+/* ---------- the document ---------- */
+.doc{width:100%;max-width:860px;background:#fff;border-radius:18px;box-shadow:0 30px 60px -30px rgba(6,49,63,.35),0 2px 6px rgba(6,49,63,.06);overflow:hidden}
+.doc__top{position:relative;padding:34px 44px 28px;background:linear-gradient(135deg,#fff 0%,#fff 55%,var(--teal-50) 100%);border-bottom:1px solid var(--line)}
+.doc__top::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--teal-700),var(--teal-600) 70%,var(--sand-500))}
+[dir="rtl"] .doc__top::after{background:linear-gradient(270deg,var(--teal-700),var(--teal-600) 70%,var(--sand-500))}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.head__logo{height:44px;width:auto;display:block}
+.head__tag{margin-top:8px;font-size:12.5px;color:var(--ink-45)}
+.head__right{text-align:end}
+.head__kind{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-600)}
+[dir="rtl"] .head__kind{letter-spacing:0}
+.head__title{margin:2px 0 10px;font-size:30px;line-height:1.15;font-weight:700;color:var(--teal-900)}
+.meta{display:grid;grid-template-columns:auto auto;gap:3px 14px;justify-content:end;font-size:13px}
+.meta dt{color:var(--ink-45)}
+.meta dd{margin:0;font-weight:600;text-align:end}
+
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.party{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff}
+.party__k{font-size:11.5px;font-weight:700;color:var(--ink-45);text-transform:uppercase;letter-spacing:.08em}
+[dir="rtl"] .party__k{letter-spacing:0}
+.party__n{font-size:16px;font-weight:700;margin-top:2px}
+.party__s{font-size:13px;color:var(--ink-70)}
+
+.doc__body{padding:30px 44px 10px}
+.lead{font-size:20px;font-weight:700;color:var(--teal-900);margin:0 0 8px;line-height:1.35}
+.intro{color:var(--ink-70);margin:0;white-space:pre-line}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 6px}
+.kpi{border-radius:14px;padding:14px 16px;background:var(--line-soft)}
+.kpi--main{background:var(--teal-700);color:#fff}
+.kpi__k{font-size:12px;color:var(--ink-45);font-weight:600}
+.kpi--main .kpi__k{color:var(--teal-100)}
+.kpi__v{font-size:24px;font-weight:700;margin-top:2px;line-height:1.2}
+.kpi__s{font-size:11.5px;color:var(--ink-45)}
+.kpi--main .kpi__s{color:var(--teal-100)}
+
+.sec{margin-top:34px}
+.sec__h{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-700)}
+[dir="rtl"] .sec__h{letter-spacing:0;font-size:15px}
+.sec__h::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec__n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--teal-50);font-size:12px;letter-spacing:0}
+
+.loc{display:grid;grid-template-columns:1fr 300px;gap:20px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;break-inside:avoid}
+.loc--noimg{grid-template-columns:1fr}
+.loc__h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.loc__name{font-size:17px;font-weight:700;margin:0}
+.loc__qty{font-size:12.5px;font-weight:700;color:var(--teal-700);background:var(--teal-50);border-radius:999px;padding:2px 10px}
+.loc__sub{font-size:13px;color:var(--ink-45);margin:2px 0 8px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ticks li{position:relative;padding-inline-start:24px;font-size:14px;color:var(--ink-70)}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.32em;width:15px;height:15px;border-radius:50%;background:var(--teal-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c5c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat}
+.loc__img{align-self:start;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--line-soft);aspect-ratio:16/10}
+.loc__img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+table.price{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.price th{background:var(--line-soft);text-align:start;font-size:12px;font-weight:700;color:var(--ink-45);padding:10px 14px;text-transform:uppercase;letter-spacing:.06em}
+[dir="rtl"] .price th{letter-spacing:0}
+.price td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.price .r{text-align:end;white-space:nowrap}
+.price .grp td{background:#fbfcfd;font-weight:700;color:var(--teal-700);font-size:12.5px;padding:8px 14px}
+.price .sub td{font-weight:700;background:#fff}
+.price .muted{color:var(--ink-45);font-size:12.5px;font-weight:400}
+.price .tot td{background:var(--teal-700);color:#fff;font-weight:700;font-size:15px;border-top:0}
+.price .save td{background:var(--sand-100);color:#7a5a24;font-weight:600}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;break-inside:avoid}
+.box__h{font-weight:700;margin:0 0 10px;font-size:15px}
+.box--sand{background:#fffdf8;border-color:#efe3c8}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;break-inside:avoid}
+.step__n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--teal-700);color:#fff;font-weight:700;font-size:13px}
+.step__t{font-weight:700;margin:8px 0 2px;font-size:14.5px}
+.step__d{font-size:13px;color:var(--ink-70)}
+
+.terms{margin:0;padding-inline-start:20px;color:var(--ink-70);font-size:13.5px;display:grid;gap:4px}
+
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.sign__b{border:1px dashed #cbd5e1;border-radius:14px;padding:14px 16px;min-height:118px;display:flex;flex-direction:column;break-inside:avoid}
+.sign__k{font-size:12px;font-weight:700;color:var(--ink-45)}
+.sign__n{font-weight:700}
+.sign__line{margin-top:auto;border-top:1px solid #cbd5e1;padding-top:4px;font-size:12px;color:var(--ink-45);display:flex;justify-content:space-between}
+
+.doc__foot{margin-top:34px;padding:16px 44px;background:var(--teal-900);color:#cfe3e8;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.doc__foot b{color:#fff}
+.doc__foot a{color:#fff;text-decoration:none}
+
+.accept{max-width:860px;margin:18px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- editor ---------- */
+.editor{width:400px;flex:none;background:#fff;border:1px solid var(--line);border-radius:16px;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.ed__h{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2}
+.ed__sec{padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+.ed__sec>h3{margin:0 0 10px;font-size:13px;color:var(--teal-700);text-transform:uppercase;letter-spacing:.08em}
+.f{display:block;margin-bottom:10px}
+.f>span{display:block;font-size:12px;font-weight:600;color:var(--ink-45);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;font-size:14px}
+.f textarea{min-height:84px;resize:vertical;line-height:1.5}
+.f small{display:block;color:var(--ink-45);font-size:11.5px;margin-top:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.edloc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fbfcfd}
+.edloc__h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:13px}
+.x{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:13px;font-weight:600}
+.add{display:flex;gap:8px}
+.add select{flex:1;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:none}
+.only-edit{display:none}
+body.editing .only-edit{display:inline-flex}
+body.editing .only-client{display:none}
+
+/* ---------- small screens ---------- */
+@media (max-width:1100px){
+  .layout{flex-direction:column}
+  .editor{width:100%;position:static;max-height:none}
+}
+@media (max-width:720px){
+  .layout{padding:12px 10px 40px}
+  .doc{border-radius:12px}
+  .doc__top,.doc__body{padding-inline:20px}
+  .doc__foot{padding-inline:20px}
+  .head{flex-direction:column}
+  .head__right{text-align:start}
+  .meta{justify-content:start}
+  .meta dd{text-align:start}
+  .head__title{font-size:25px}
+  .parties,.cols,.sign{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .loc{grid-template-columns:1fr}
+  .loc__img{order:-1}
+  .price th:nth-child(2),.price td:nth-child(2),.price th:nth-child(3),.price td:nth-child(3){display:none}
+  .bar__txt{display:none}
+}
+
+/* ---------- print / PDF ---------- */
+@page{size:A4;margin:10mm}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.editor,.accept,.toast{display:none!important}
+  .layout{padding:0;display:block;max-width:none}
+  .doc{max-width:none;box-shadow:none;border-radius:0}
+  .doc__top,.doc__body,.doc__foot{padding-inline:6mm}
+  .sec{break-inside:auto}
+  .sec__h{break-after:avoid}
+  .loc,.box,.step,.sign__b,.kpi,tr{break-inside:avoid}
+  .loc{grid-template-columns:1fr 62mm}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .parties,.cols,.sign{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar__in">
+    <img class="bar__logo" src="../logo-dark.png" alt="Daman">
+    <span class="bar__sp"></span>
+    <div class="lang only-edit" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ar">عربي</button>
+    </div>
+    <button class="btn only-edit" type="button" id="bCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="bar__txt" data-t="copyLink"></span></button>
+    <a class="btn only-edit" id="bView" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="bar__txt" data-t="preview"></span></a>
+    <button class="btn btn--p" type="button" id="bPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="bar__txt" data-t="pdf"></span></button>
+    <a class="btn btn--wa only-client" id="bAccept1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg><span class="bar__txt" data-t="accept"></span></a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="editor" id="editor" aria-label="Quote editor"></aside>
+  <main class="stage"><article class="doc" id="doc"></article></main>
+</div>
+<div class="accept only-client" id="acceptRow"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= wording of the page itself ================= */
+var T = {
+  en:{kind:'Price quotation',no:'Quote no.',date:'Date',valid:'Valid until',to:'Prepared for',by:'Prepared by',
+      kLoc:'Locations',kSetup:'One-time setup',kMonth:'Monthly subscription',kFirst:'First payment',kFirstS:'setup + first month',kSetupS:'paid once',kMonthS:'per month',kLocS:'branches & shops',
+      sScope:'What we will set up',sPrice:'Pricing',sInc:'What is included',sSteps:'How we will work',sTerms:'Terms',sAcc:'Acceptance',
+      thItem:'Item',thQty:'Qty',thUnit:'Unit price',thTot:'Total',gOnce:'One-time',gMonth:'Monthly',
+      setupLine:'Setup, data entry, training and go-live',monthTot:'Total per month',firstTot:'First payment (setup + first month)',
+      yearLine:'Yearly payment option: pay {p} months, get 12',yearSave:'You save {s} per year',
+      incSetup:'The setup fee covers',incMonth:'The monthly subscription covers',perLoc:'per location / month',
+      client:'Client',sig:'Signature',sdate:'Date',copyLink:'Copy client link',preview:'Preview',pdf:'Download PDF',accept:'Accept on WhatsApp',
+      acceptMsg:'Hello, I have read quotation {n} and I would like to go ahead.',askMsg:'Hello, I have a question about quotation {n}.',ask:'Ask a question',
+      tag:'Sales, stock and accounts for every kind of shop',copied:'Client link copied',days:'days',
+      empty:'This quotation link is incomplete. Please ask us for a new one.'},
+  ar:{kind:'عرض سعر',no:'رقم العرض',date:'التاريخ',valid:'صالح حتى',to:'مقدَّم إلى',by:'مقدَّم من',
+      kLoc:'عدد المواقع',kSetup:'التأسيس (مرة واحدة)',kMonth:'الاشتراك الشهري',kFirst:'الدفعة الأولى',kFirstS:'التأسيس + الشهر الأول',kSetupS:'تُدفع مرة واحدة',kMonthS:'شهرياً',kLocS:'فروع ومحلات',
+      sScope:'ما سنجهّزه لكم',sPrice:'الأسعار',sInc:'ما يشمله العرض',sSteps:'مراحل العمل',sTerms:'الشروط',sAcc:'الموافقة',
+      thItem:'البند',thQty:'العدد',thUnit:'سعر الوحدة',thTot:'الإجمالي',gOnce:'مرة واحدة',gMonth:'شهرياً',
+      setupLine:'التأسيس وإدخال البيانات والتدريب والتشغيل',monthTot:'الإجمالي الشهري',firstTot:'الدفعة الأولى (التأسيس + الشهر الأول)',
+      yearLine:'خيار الدفع السنوي: ادفع {p} أشهر واحصل على 12',yearSave:'توفير {s} في السنة',
+      incSetup:'يشمل مبلغ التأسيس',incMonth:'يشمل الاشتراك الشهري',perLoc:'لكل موقع شهرياً',
+      client:'العميل',sig:'التوقيع',sdate:'التاريخ',copyLink:'نسخ رابط العميل',preview:'معاينة',pdf:'تنزيل PDF',accept:'الموافقة عبر واتساب',
+      acceptMsg:'مرحباً، اطلعت على عرض السعر {n} وأرغب في البدء.',askMsg:'مرحباً، لدي سؤال عن عرض السعر {n}.',ask:'لدي سؤال',
+      tag:'المبيعات والمخزون والحسابات لكل أنواع المحلات',copied:'تم نسخ رابط العميل',days:'يوماً',
+      empty:'رابط عرض السعر غير مكتمل. يرجى طلب رابط جديد.'}
+};
+
+/* ================= ready-made location types ================= */
+var PRESETS = {
+  laundry:{img:'laundry-orders',
+    en:{name:'Laundry chain',sub:'One central online system for all branches',feats:['Owner sees every branch live, from a phone or computer','Each branch has its own user, order numbers and branch code','Services with pictures and prices set once for all branches','Order tracking: received → ready → delivered, with pickup day','Deposit or pay on pickup; unpaid amounts go to the customer account','WhatsApp message to the customer when the order is received and ready','Central warehouse batches: branch → warehouse → branch','Branch comparison report: sales, cash, credit and expenses']},
+    ar:{name:'سلسلة مغاسل',sub:'نظام مركزي واحد عبر الإنترنت لجميع الفروع',feats:['المالك يتابع كل الفروع مباشرة من الهاتف أو الكمبيوتر','لكل فرع مستخدم وأرقام طلبات ورمز فرع خاص به','الخدمات بالصور والأسعار تُعرَّف مرة واحدة لكل الفروع','تتبع الطلب: مستلم ← جاهز ← مُسلَّم مع موعد الاستلام','عربون أو دفع عند الاستلام، والمبلغ غير المدفوع يُسجَّل على حساب الزبون','رسالة واتساب للزبون عند استلام الطلب وعند جاهزيته','دفعات المستودع المركزي: فرع ← مستودع ← فرع','تقرير مقارنة الفروع: المبيعات والنقد والدين والمصاريف']}},
+  fastfood:{img:'rest-quick',
+    en:{name:'Fast food restaurant',sub:'Fast ordering at the counter',feats:['Menu as picture cards: one tap per item','Tables with open orders, plus takeaway','Kitchen printer ticket for every order','Cashier shifts with cash count, shortage and surplus','Ingredients purchases, expenses and daily profit','Sales reports by day, item and cashier']},
+    ar:{name:'مطعم وجبات سريعة',sub:'طلب سريع على الكاشير',feats:['قائمة الطعام بطاقات مصوّرة: نقرة لكل صنف','طاولات بطلبات مفتوحة، وطلبات سفري','طباعة طلب المطبخ لكل طلب','ورديات الكاشير مع جرد الصندوق والعجز والزيادة','مشتريات المواد والمصاريف والربح اليومي','تقارير المبيعات حسب اليوم والصنف والكاشير']}},
+  restaurant:{img:'rest-tables',
+    en:{name:'Restaurant',sub:'Tables, kitchen and cashier',feats:['Tables screen: free and busy tables at a glance','Open orders per table, bill when the guests leave','Kitchen printer ticket for every order','Cashier shifts with cash count, shortage and surplus','Purchases, expenses and daily profit']},
+    ar:{name:'مطعم',sub:'الطاولات والمطبخ والكاشير',feats:['شاشة الطاولات: الفارغة والمشغولة بنظرة واحدة','طلب مفتوح لكل طاولة والفاتورة عند المغادرة','طباعة طلب المطبخ لكل طلب','ورديات الكاشير مع جرد الصندوق والعجز والزيادة','المشتريات والمصاريف والربح اليومي']}},
+  butcher:{img:'shop-sale',
+    en:{name:'Meat shop',sub:'Selling by weight',feats:['Sell by weight or by amount ("meat for $10")','Reads barcodes printed by the weighing scale','Customers on credit with full account statements','Purchases from suppliers at cost, stock per product','Daily cash, expenses and profit reports']},
+    ar:{name:'محل لحوم',sub:'البيع بالوزن',feats:['البيع بالوزن أو بالمبلغ («لحمة بـ 10 دولار»)','قراءة باركود الميزان الإلكتروني','الزبائن على الحساب مع كشف حساب كامل','المشتريات من الموردين بسعر الكلفة والمخزون لكل مادة','تقارير الصندوق والمصاريف والأرباح اليومية']}},
+  supermarket:{img:'shop-products',
+    en:{name:'Supermarket',sub:'Barcode sales and stock',feats:['Fast barcode sales, with or without a scanner','Stock for every product, low-stock alerts','Purchases from suppliers and supplier accounts','Customers on credit with account statements','Profit and sales reports']},
+    ar:{name:'سوبر ماركت',sub:'البيع بالباركود والمخزون',feats:['بيع سريع بالباركود مع قارئ أو بدونه','مخزون لكل مادة وتنبيه عند النقص','المشتريات من الموردين وحسابات الموردين','الزبائن على الحساب مع كشف حساب','تقارير الأرباح والمبيعات']}},
+  barber:{img:'barber-appointments',
+    en:{name:'Barber shop',sub:'Appointments and staff commissions',feats:['Appointments and walk-in queue','Services per barber with his commission','Cash, card and credit payments','Daily income and staff earnings']},
+    ar:{name:'صالون حلاقة',sub:'المواعيد ونسب العمال',feats:['المواعيد ودور الانتظار','الخدمات لكل حلاق مع نسبته','الدفع نقداً أو على الحساب','الدخل اليومي ومستحقات العمال']}},
+  gym:{img:'gym-checkin',
+    en:{name:'Gym',sub:'Members and subscriptions',feats:['Members with photos and subscriptions','Check-in at the door, expiry alerts','Renewals, payments and debts','Monthly income report']},
+    ar:{name:'نادي رياضي',sub:'الأعضاء والاشتراكات',feats:['الأعضاء بالصور والاشتراكات','تسجيل الدخول عند الباب وتنبيه انتهاء الاشتراك','التجديد والدفعات والديون','تقرير الدخل الشهري']}},
+  general:{img:'shop-sales',
+    en:{name:'Shop',sub:'Sales, stock and accounts',feats:['Sales and invoices','Stock and purchases','Customer and supplier accounts','Profit reports']},
+    ar:{name:'محل',sub:'المبيعات والمخزون والحسابات',feats:['المبيعات والفواتير','المخزون والمشتريات','حسابات الزبائن والموردين','تقارير الأرباح']}}
+};
+var IMGS = ['','laundry-orders','laundry-branches','laundry-order','laundry-whatsapp','rest-quick','rest-tables','rest-sales','shop-sale','shop-sales','shop-products','shop-clients','roast-weights','barber-appointments','gym-checkin','ceramic-sale'];
+
+/* ================= default texts per language ================= */
+var TEXTS = {
+  en:{
+    title:'Daman for your businesses',
+    intro:'Thank you for considering Daman. This quotation covers one system for all your businesses, set up and running with your own services, prices and staff. Your team works in Arabic or English, and you follow every branch live from your phone or computer.',
+    setupItems:['Creating the central online system and every branch with its own user and code','Entering your services, menu and products with prices and pictures','Setting up receipt printers, kitchen printer and weighing scale barcodes','WhatsApp order messages to your customers','Training for you and your staff, then go-live branch by branch','Close follow-up during the first 30 days'],
+    monthItems:['Online hosting of your system','All updates and new features','Support on WhatsApp','The phone app for the owner','One device per location; extra devices $1/month each'],
+    steps:['Agreement|You accept the quote and send us your services, menu, products and branch list','Setup|We build the system, enter your data and connect printers and WhatsApp','Training|We train you and your staff and go live branch by branch','Follow-up|We stay close for the first 30 days and adjust anything you need'],
+    terms:['Prices are in US dollars.','Setup fee: 50% on acceptance, 50% at go-live.','The monthly subscription starts at go-live and is paid in advance each month.','New branches or shops can be added at any time at the same monthly price per location.','Hardware (computers, printers, scales, scanners) is not included.','WhatsApp Business messages are subject to Meta\'s own per-message charges.','This quotation is valid until the date shown above.']
+  },
+  ar:{
+    title:'نظام ضمان لأعمالكم',
+    intro:'شكراً لاهتمامكم بنظام ضمان. يغطي هذا العرض نظاماً واحداً لجميع أعمالكم، مُجهَّزاً بخدماتكم وأسعاركم وموظفيكم وجاهزاً للعمل. يعمل فريقكم بالعربية أو الإنجليزية، وتتابعون كل فرع مباشرة من الهاتف أو الكمبيوتر.',
+    setupItems:['إنشاء النظام المركزي عبر الإنترنت وكل فرع بمستخدم ورمز خاص به','إدخال الخدمات وقائمة الطعام والمواد بالأسعار والصور','إعداد طابعات الفواتير وطابعة المطبخ وباركود الميزان','رسائل واتساب للزبائن عند استلام الطلب وجاهزيته','تدريبكم وتدريب الموظفين ثم التشغيل فرعاً بعد فرع','متابعة قريبة خلال أول 30 يوماً'],
+    monthItems:['استضافة النظام عبر الإنترنت','جميع التحديثات والميزات الجديدة','الدعم الفني عبر واتساب','تطبيق الهاتف للمالك','جهاز واحد لكل موقع، والجهاز الإضافي بدولار واحد شهرياً'],
+    steps:['الموافقة|توافقون على العرض وترسلون لنا الخدمات وقائمة الطعام والمواد وقائمة الفروع','التجهيز|نبني النظام وندخل بياناتكم ونربط الطابعات وواتساب','التدريب|ندرّبكم وندرّب الموظفين ونبدأ التشغيل فرعاً بعد فرع','المتابعة|نبقى قريبين خلال أول 30 يوماً ونعدّل ما تحتاجونه'],
+    terms:['الأسعار بالدولار الأمريكي.','مبلغ التأسيس: 50% عند الموافقة و50% عند التشغيل.','يبدأ الاشتراك الشهري من يوم التشغيل ويُدفع مقدماً كل شهر.','يمكن إضافة فروع أو محلات جديدة في أي وقت بنفس السعر الشهري لكل موقع.','الأجهزة (الكمبيوتر والطابعات والموازين وقارئات الباركود) غير مشمولة.','رسائل واتساب للأعمال تخضع لرسوم Meta الخاصة لكل رسالة.','هذا العرض صالح حتى التاريخ المذكور أعلاه.']
+  }
+};
+
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function presetLoc(key,lang,qty,price){var p=PRESETS[key];return {k:key,name:p[lang].name,sub:p[lang].sub,qty:qty,price:price,img:p.img,feats:p[lang].feats.slice()};}
+function blank(lang){
+  var t=TEXTS[lang];
+  return {v:1,lang:lang,no:'Q-'+new Date().getFullYear()+'-001',date:today(),valid:30,cur:'$',
+    client:'',company:'',contact:'',by:'Daman',byNote:'damansoft.com',wa:'971541629979',
+    title:t.title,intro:t.intro,locs:[presetLoc('general',lang,1,8)],
+    setup:500,setupItems:t.setupItems.slice(),monthItems:t.monthItems.slice(),yearPay:0,
+    steps:t.steps.slice(),terms:t.terms.slice()};
+}
+
+/* ================= link encoding (#d=...) ================= */
+function b64u(bytes){var s='';for(var i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64u(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';var s=atob(str),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;}
+function pipe(bytes,stream){return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function(a){return new Uint8Array(a);});}
+function encode(obj){
+  var raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(typeof CompressionStream==='undefined')return Promise.resolve('j'+b64u(raw));
+  return pipe(raw,new CompressionStream('deflate-raw')).then(function(z){return 'z'+b64u(z);});
+}
+function decode(str){
+  var kind=str.charAt(0),bytes=unb64u(str.slice(1));
+  var p=kind==='z'?pipe(bytes,new DecompressionStream('deflate-raw')):Promise.resolve(bytes);
+  return p.then(function(b){return JSON.parse(new TextDecoder().decode(b));});
+}
+
+/* ================= helpers ================= */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(n,q){n=Number(n)||0;var s=n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});return '<span class="num">'+esc(q.cur||'$')+s+'</span>';}
+function fmtDate(iso,lang){if(!iso)return '';var d=new Date(iso+'T12:00:00');if(isNaN(d))return esc(iso);
+  return '<span>'+d.toLocaleDateString(lang==='ar'?'ar-SY-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'})+'</span>';}
+function addDays(iso,n){var d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+(Number(n)||0));return d.toISOString().slice(0,10);}
+function lines(a){return (a||[]).filter(function(x){return String(x).trim();});}
+function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k];});}
+function waLink(q,msg){return 'https://wa.me/'+String(q.wa||'').replace(/\D/g,'')+'?text='+encodeURIComponent(msg);}
+function totals(q){
+  var month=0,count=0;(q.locs||[]).forEach(function(l){month+=(Number(l.qty)||0)*(Number(l.price)||0);count+=Number(l.qty)||0;});
+  var setup=Number(q.setup)||0,yp=Number(q.yearPay)||0;
+  return {month:month,count:count,setup:setup,first:setup+month,year:yp>0&&yp<12?month*yp:0,save:yp>0&&yp<12?month*(12-yp):0};
+}
+
+/* ================= render the quote ================= */
+function render(q){
+  var L=T[q.lang]||T.en,t=totals(q),n=0;
+  document.documentElement.lang=q.lang;document.documentElement.dir=q.lang==='ar'?'rtl':'ltr';
+  document.title=L.kind+' '+(q.no||'')+(q.company||q.client?' · '+(q.company||q.client):'')+' · Daman';
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=L[el.getAttribute('data-t')];});
+  function sec(title){n++;return '<h2 class="sec__h"><span class="sec__n">'+n+'</span>'+esc(title)+'</h2>';}
+  function ticks(a){return '<ul class="ticks">'+lines(a).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+
+  var h='<header class="doc__top"><div class="head"><div><img class="head__logo" src="../logo-dark.png" alt="Daman"><div class="head__tag">'+esc(L.tag)+'</div></div>'+
+    '<div class="head__right"><div class="head__kind">'+esc(L.kind)+'</div><h1 class="head__title">'+esc(q.title)+'</h1>'+
+    '<dl class="meta"><dt>'+L.no+'</dt><dd class="num">'+esc(q.no)+'</dd><dt>'+L.date+'</dt><dd>'+fmtDate(q.date,q.lang)+'</dd>'+
+    (Number(q.valid)>0?'<dt>'+L.valid+'</dt><dd>'+fmtDate(addDays(q.date,q.valid),q.lang)+'</dd>':'')+'</dl></div></div>'+
+    '<div class="parties"><div class="party"><div class="party__k">'+L.to+'</div><div class="party__n">'+esc(q.company||q.client||'—')+'</div>'+
+    (q.company&&q.client?'<div class="party__s">'+esc(q.client)+'</div>':'')+(q.contact?'<div class="party__s num">'+esc(q.contact)+'</div>':'')+'</div>'+
+    '<div class="party"><div class="party__k">'+L.by+'</div><div class="party__n">'+esc(q.by)+'</div>'+(q.byNote?'<div class="party__s">'+esc(q.byNote)+'</div>':'')+
+    (q.wa?'<div class="party__s num">WhatsApp +'+esc(String(q.wa).replace(/\D/g,''))+'</div>':'')+'</div></div></header>';
+
+  h+='<div class="doc__body">';
+  if(q.intro)h+='<p class="intro">'+esc(q.intro)+'</p>';
+  h+='<div class="kpis"><div class="kpi"><div class="kpi__k">'+L.kLoc+'</div><div class="kpi__v num">'+t.count+'</div><div class="kpi__s">'+L.kLocS+'</div></div>'+
+     '<div class="kpi"><div class="kpi__k">'+L.kSetup+'</div><div class="kpi__v">'+money(t.setup,q)+'</div><div class="kpi__s">'+L.kSetupS+'</div></div>'+
+     '<div class="kpi"><div class="kpi__k">'+L.kMonth+'</div><div class="kpi__v">'+money(t.month,q)+'</div><div class="kpi__s">'+L.kMonthS+'</div></div>'+
+     '<div class="kpi kpi--main"><div class="kpi__k">'+L.kFirst+'</div><div class="kpi__v">'+money(t.first,q)+'</div><div class="kpi__s">'+L.kFirstS+'</div></div></div>';
+
+  if((q.locs||[]).length){
+    h+='<section class="sec">'+sec(L.sScope);
+    q.locs.forEach(function(l){
+      h+='<div class="loc'+(l.img?'':' loc--noimg')+'"><div><div class="loc__h"><h3 class="loc__name">'+esc(l.name)+'</h3><span class="loc__qty num">× '+esc(l.qty)+'</span></div>'+
+        (l.sub?'<div class="loc__sub">'+esc(l.sub)+'</div>':'')+ticks(l.feats)+'</div>'+
+        (l.img?'<div class="loc__img"><img src="../shops/'+esc(l.img)+'.webp" alt="" loading="eager"></div>':'')+'</div>';
+    });
+    h+='</section>';
+  }
+
+  h+='<section class="sec">'+sec(L.sPrice)+'<table class="price"><thead><tr><th>'+L.thItem+'</th><th class="r">'+L.thQty+'</th><th class="r">'+L.thUnit+'</th><th class="r">'+L.thTot+'</th></tr></thead><tbody>';
+  if(t.setup){h+='<tr class="grp"><td colspan="4">'+L.gOnce+'</td></tr><tr><td>'+esc(L.setupLine)+'</td><td class="r num">1</td><td class="r">'+money(t.setup,q)+'</td><td class="r">'+money(t.setup,q)+'</td></tr>';}
+  h+='<tr class="grp"><td colspan="4">'+L.gMonth+'</td></tr>';
+  (q.locs||[]).forEach(function(l){h+='<tr><td>'+esc(l.name)+' <span class="muted">· '+L.perLoc+'</span></td><td class="r num">'+esc(l.qty)+'</td><td class="r">'+money(l.price,q)+'</td><td class="r">'+money((Number(l.qty)||0)*(Number(l.price)||0),q)+'</td></tr>';});
+  h+='<tr class="sub"><td colspan="3">'+L.monthTot+'</td><td class="r">'+money(t.month,q)+'</td></tr>';
+  if(t.year){h+='<tr class="save"><td colspan="3">'+esc(fill(L.yearLine,{p:q.yearPay}))+' <span class="muted">· '+fill(esc(L.yearSave),{s:money(t.save,q)})+'</span></td><td class="r">'+money(t.year,q)+'</td></tr>';}
+  h+='<tr class="tot"><td colspan="3">'+L.firstTot+'</td><td class="r">'+money(t.first,q)+'</td></tr></tbody></table></section>';
+
+  if(lines(q.setupItems).length||lines(q.monthItems).length){
+    h+='<section class="sec">'+sec(L.sInc)+'<div class="cols">'+
+      (lines(q.setupItems).length?'<div class="box"><h3 class="box__h">'+L.incSetup+'</h3>'+ticks(q.setupItems)+'</div>':'')+
+      (lines(q.monthItems).length?'<div class="box box--sand"><h3 class="box__h">'+L.incMonth+'</h3>'+ticks(q.monthItems)+'</div>':'')+'</div></section>';
+  }
+  if(lines(q.steps).length){
+    h+='<section class="sec">'+sec(L.sSteps)+'<ol class="steps">'+lines(q.steps).map(function(s,i){var p=s.split('|');
+      return '<li class="step"><div class="step__n num">'+(i+1)+'</div><div class="step__t">'+esc(p[0])+'</div>'+(p[1]?'<div class="step__d">'+esc(p.slice(1).join('|'))+'</div>':'')+'</li>';}).join('')+'</ol></section>';
+  }
+  if(lines(q.terms).length){h+='<section class="sec">'+sec(L.sTerms)+'<ol class="terms">'+lines(q.terms).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></section>';}
+  h+='<section class="sec">'+sec(L.sAcc)+'<div class="sign"><div class="sign__b"><div class="sign__k">'+L.client+'</div><div class="sign__n">'+esc(q.company||q.client)+'</div><div class="sign__line"><span>'+L.sig+'</span><span>'+L.sdate+'</span></div></div>'+
+     '<div class="sign__b"><div class="sign__k">Daman</div><div class="sign__n">'+esc(q.by)+'</div><div class="sign__line"><span>'+L.sig+'</span><span>'+L.sdate+'</span></div></div></div></section>';
+  h+='</div><footer class="doc__foot"><span><b>Daman</b> · <a href="https://damansoft.com">damansoft.com</a></span><span class="num">'+(q.wa?'WhatsApp +'+esc(String(q.wa).replace(/\D/g,'')):'')+'</span><span class="num">'+esc(q.no)+'</span></footer>';
+  document.getElementById('doc').innerHTML=h;
+
+  var acc=waLink(q,fill(L.acceptMsg,{n:q.no})),ask=waLink(q,fill(L.askMsg,{n:q.no}));
+  document.getElementById('bAccept1').href=acc;
+  document.getElementById('acceptRow').innerHTML='<a class="btn btn--wa" href="'+esc(acc)+'" target="_blank" rel="noopener">'+esc(L.accept)+'</a><a class="btn" href="'+esc(ask)+'" target="_blank" rel="noopener">'+esc(L.ask)+'</a><button class="btn" type="button" onclick="window.print()">'+esc(L.pdf)+'</button>';
+}
+
+/* ================= editor ================= */
+var Q=null,editing=/[?&]edit\b/.test(location.search),DRAFT='daman.quote.draft';
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},2200);}
+function clientUrl(){return encode(Q).then(function(d){return location.origin+location.pathname+'#d='+d;});}
+var saveT;function changed(){render(Q);clearTimeout(saveT);saveT=setTimeout(function(){
+  try{localStorage.setItem(DRAFT,JSON.stringify(Q));}catch(e){}
+  encode(Q).then(function(d){history.replaceState(null,'','?edit#d='+d);document.getElementById('bView').href=location.pathname+'#d='+d;});
+},300);}
+
+function field(label,key,type,extra){
+  var v=Q[key],id='f_'+key;
+  if(type==='area')return '<label class="f"><span>'+label+'</span><textarea data-k="'+key+'" data-lines="1" id="'+id+'">'+esc((v||[]).join('\n'))+'</textarea>'+(extra?'<small>'+extra+'</small>':'')+'</label>';
+  if(type==='long')return '<label class="f"><span>'+label+'</span><textarea data-k="'+key+'" id="'+id+'">'+esc(v)+'</textarea></label>';
+  return '<label class="f"><span>'+label+'</span><input data-k="'+key+'" id="'+id+'" type="'+(type||'text')+'" value="'+esc(v)+'"'+(type==='number'?' step="any" min="0"':'')+'>'+(extra?'<small>'+extra+'</small>':'')+'</label>';
+}
+function buildEditor(){
+  var ar=Q.lang==='ar',E=document.getElementById('editor');
+  var opts=Object.keys(PRESETS).map(function(k){return '<option value="'+k+'">'+esc(PRESETS[k][Q.lang].name)+'</option>';}).join('');
+  var h='<div class="ed__h"><span>'+(ar?'تعديل العرض':'Edit quote')+'</span><button class="btn btn--sm" type="button" id="bNew">'+(ar?'عرض جديد':'New quote')+'</button></div>';
+  h+='<div class="ed__sec"><h3>'+(ar?'العميل':'Client')+'</h3>'+field(ar?'اسم الشركة / المحل':'Company / shop name','company')+'<div class="row">'+field(ar?'اسم الشخص':'Contact person','client')+field(ar?'الهاتف أو البلد':'Phone or country','contact')+'</div></div>';
+  h+='<div class="ed__sec"><h3>'+(ar?'العرض':'Quote')+'</h3><div class="row3">'+field(ar?'الرقم':'Number','no')+field(ar?'التاريخ':'Date','date','date')+field(ar?'صالح (أيام)':'Valid (days)','valid','number')+'</div>'+
+     field(ar?'العنوان':'Title','title')+field(ar?'المقدمة':'Introduction','intro','long')+'</div>';
+  h+='<div class="ed__sec"><h3>'+(ar?'الفروع والمحلات':'Branches & shops')+'</h3><div id="edLocs"></div><div class="add"><select id="addSel">'+opts+'</select><button class="btn btn--sm" type="button" id="bAdd">+ '+(ar?'إضافة':'Add')+'</button></div></div>';
+  h+='<div class="ed__sec"><h3>'+(ar?'السعر':'Price')+'</h3><div class="row3">'+field(ar?'التأسيس':'Setup fee','setup','number')+field(ar?'العملة':'Currency','cur')+field(ar?'سنوي: ادفع أشهر':'Yearly: pay months','yearPay','number',ar?'0 = بدون':'0 = off')+'</div>'+
+     field(ar?'يشمل التأسيس (سطر لكل بند)':'Setup covers (one per line)','setupItems','area')+field(ar?'يشمل الاشتراك (سطر لكل بند)':'Monthly covers (one per line)','monthItems','area')+'</div>';
+  h+='<div class="ed__sec"><h3>'+(ar?'المراحل والشروط':'Steps & terms')+'</h3>'+field(ar?'المراحل':'Steps','steps','area',ar?'سطر لكل مرحلة: العنوان|الوصف':'One per line: Title|description')+field(ar?'الشروط':'Terms','terms','area')+'</div>';
+  h+='<div class="ed__sec"><h3>'+(ar?'منكم':'From you')+'</h3><div class="row">'+field(ar?'الاسم':'Name','by')+field(ar?'سطر ثانٍ':'Second line','byNote')+'</div>'+field(ar?'رقم واتساب (مع رمز البلد)':'WhatsApp number (with country code)','wa')+
+     '<button class="btn btn--sm" type="button" id="bTexts">'+(ar?'إعادة نصوص القالب بهذه اللغة':'Reset template texts in this language')+'</button></div>';
+  E.innerHTML=h;buildLocs();
+  E.querySelectorAll('[data-k]').forEach(function(el){el.addEventListener('input',function(){
+    var k=el.getAttribute('data-k');Q[k]=el.hasAttribute('data-lines')?el.value.split('\n'):(el.type==='number'?(el.value===''?0:Number(el.value)):el.value);changed();});});
+  document.getElementById('bAdd').onclick=function(){var k=document.getElementById('addSel').value;Q.locs.push(presetLoc(k,Q.lang,1,Q.locs.length?Q.locs[Q.locs.length-1].price:8));buildLocs();changed();};
+  document.getElementById('bNew').onclick=function(){if(!confirm(ar?'بدء عرض جديد؟ سيُحذف العرض الحالي من هذا المتصفح.':'Start a new quote? The current one is cleared from this browser.'))return;Q=blank(Q.lang);buildEditor();changed();};
+  document.getElementById('bTexts').onclick=function(){var t=TEXTS[Q.lang];['title','intro'].forEach(function(k){Q[k]=t[k];});['setupItems','monthItems','steps','terms'].forEach(function(k){Q[k]=t[k].slice();});
+    Q.locs=Q.locs.map(function(l){if(!PRESETS[l.k])return l;var p=presetLoc(l.k,Q.lang,l.qty,l.price);p.img=l.img;return p;});buildEditor();changed();};
+}
+function buildLocs(){
+  var ar=Q.lang==='ar',box=document.getElementById('edLocs');
+  box.innerHTML=Q.locs.map(function(l,i){
+    var imgs=IMGS.map(function(m){return '<option value="'+m+'"'+(m===l.img?' selected':'')+'>'+(m||(ar?'بدون صورة':'No picture'))+'</option>';}).join('');
+    return '<div class="edloc" data-i="'+i+'"><div class="edloc__h"><span>'+(i+1)+'. '+esc(l.name)+'</span><span>'+
+      (i>0?'<button class="x" type="button" data-up="'+i+'">↑</button> ':'')+'<button class="x" type="button" data-del="'+i+'">'+(ar?'حذف':'Remove')+'</button></span></div>'+
+      '<label class="f"><span>'+(ar?'الاسم':'Name')+'</span><input data-l="name" value="'+esc(l.name)+'"></label>'+
+      '<label class="f"><span>'+(ar?'سطر وصفي':'Subtitle')+'</span><input data-l="sub" value="'+esc(l.sub)+'"></label>'+
+      '<div class="row3"><label class="f"><span>'+(ar?'العدد':'Qty')+'</span><input data-l="qty" type="number" min="0" value="'+esc(l.qty)+'"></label>'+
+      '<label class="f"><span>'+(ar?'شهرياً للواحد':'Monthly each')+'</span><input data-l="price" type="number" min="0" step="any" value="'+esc(l.price)+'"></label>'+
+      '<label class="f"><span>'+(ar?'الصورة':'Picture')+'</span><select data-l="img">'+imgs+'</select></label></div>'+
+      '<label class="f"><span>'+(ar?'الميزات (سطر لكل ميزة)':'Features (one per line)')+'</span><textarea data-l="feats">'+esc((l.feats||[]).join('\n'))+'</textarea></label></div>';
+  }).join('');
+  box.querySelectorAll('.edloc').forEach(function(card){var i=+card.getAttribute('data-i');
+    card.querySelectorAll('[data-l]').forEach(function(el){el.addEventListener('input',function(){var k=el.getAttribute('data-l'),v=el.value;
+      Q.locs[i][k]=k==='feats'?v.split('\n'):(k==='qty'||k==='price')?(v===''?0:Number(v)):v;
+      if(k==='name')card.querySelector('.edloc__h span').textContent=(i+1)+'. '+v;changed();});});});
+  box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){Q.locs.splice(+b.getAttribute('data-del'),1);buildLocs();changed();};});
+  box.querySelectorAll('[data-up]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-up');var x=Q.locs.splice(i,1)[0];Q.locs.splice(i-1,0,x);buildLocs();changed();};});
+}
+function setLangButtons(){document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===Q.lang));});}
+
+/* ================= start ================= */
+function start(q){
+  Q=Object.assign(blank((q&&q.lang)||'en'),q||{});
+  render(Q);
+  if(editing){
+    document.body.classList.add('editing');buildEditor();setLangButtons();changed();
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){Q.lang=b.getAttribute('data-lang');setLangButtons();buildEditor();changed();};});
+    document.getElementById('bCopy').onclick=function(){clientUrl().then(function(u){
+      (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast(T[Q.lang].copied);},function(){prompt('Link',u);});});};
+  }
+}
+document.getElementById('bPrint').onclick=function(){window.print();};
+var m=location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);
+if(m){decode(m[1]).then(start,function(){if(editing)start(null);else document.getElementById('doc').innerHTML='<div class="doc__body"><p>'+T.en.empty+'</p><p dir="rtl">'+T.ar.empty+'</p></div>';});}
+else if(editing){var d=null;try{d=JSON.parse(localStorage.getItem(DRAFT));}catch(e){}start(d);}
+else{start(null);}
+window.__quote={get:function(){return Q;},encode:encode,PRESETS:PRESETS,blank:blank};
+})();
+</script>
+</body>
+</html>
